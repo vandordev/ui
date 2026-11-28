@@ -41,6 +41,8 @@ import {
 } from "react";
 import type { ComponentProps, ReactElement, ReactNode } from "react";
 
+import { motionTokens } from "./motion-tokens";
+
 const controlKey = Symbol("dialog-control");
 type DialogHandle = ReturnType<typeof Primitive.createHandle>;
 
@@ -180,13 +182,13 @@ const AnimatedElement = ({
       }
       return;
     }
-    const panelDuration = state.open ? 0.32 : 0.22;
+    const panelDuration = state.open ? motionTokens.slow : motionTokens.base;
     const animation = animate(
       [element],
       backdrop ? { opacity } : { opacity, scale, translate },
       {
-        duration: backdrop ? 0.2 : panelDuration,
-        ease: state.open ? [0.22, 1, 0.36, 1] : [0.4, 0, 1, 1],
+        duration: backdrop ? motionTokens.base : panelDuration,
+        ease: state.open ? motionTokens.easeOut : motionTokens.easeInOut,
       }
     );
     // WAAPI rejects finished when interrupted; rapid reopen/unmount is expected.
@@ -230,10 +232,15 @@ const DialogToastHost = () => {
       data-vandor-modal-toast-host=""
       data-toast-host-active={control.isOpen ? "true" : "false"}
       ref={(node) => {
-        if (!node) return;
-        if (control.isOpen && !node.dataset.toastHostOrder)
+        if (!node) {
+          return;
+        }
+        if (control.isOpen && !node.dataset.toastHostOrder) {
           node.dataset.toastHostOrder = String(performance.now());
-        if (!control.isOpen) delete node.dataset.toastHostOrder;
+        }
+        if (!control.isOpen) {
+          delete node.dataset.toastHostOrder;
+        }
       }}
       style={{ display: "contents" }}
     />

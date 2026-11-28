@@ -10,7 +10,12 @@ test("Tooltip artifacts preserve the source, consumer dependencies, alias target
     const artifact = JSON.parse(readFileSync(`public/r/${name}.json`, "utf-8"));
     assert.equal(artifact.type, item.type);
     assert.deepEqual(artifact.dependencies ?? [], item.dependencies ?? []);
-    assert.deepEqual(artifact.registryDependencies ?? [], []);
+    assert.deepEqual(
+      artifact.registryDependencies ?? [],
+      name.endsWith("-stories")
+        ? []
+        : ["https://vandor-ui.vercel.app/r/motion-tokens.json"]
+    );
     assert.equal(artifact.files.length, 1);
     const [{ content, ...metadata }] = artifact.files;
     assert.deepEqual(metadata, item.files[0]);

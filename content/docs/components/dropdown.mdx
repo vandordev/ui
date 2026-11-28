@@ -87,6 +87,20 @@ Pass a router element through `link`, for example `link: <Link href="/settings" 
 
 Overlays are rendered as siblings of the menu root, outside the popup subtree, including while closed. Keep hooks inside the returned component, not inside the render callback. Selection requests menu dismissal first; the overlay opens on the menu's completed-close callback, without a fixed timeout. A canceled close or interrupted reopen does not open the queued overlay. Controlled owners must accept the close request for the handoff to complete. Keep entry ids stable and do not remove the overlay entry while it is open. Overlay wrappers must honor the supplied controlled state, provide a title, and forward focus props.
 
+Link entries accept two extras. `badge` renders any node after the label, such as a count. `endAction: { label, icon, link }` adds a second, icon-only link beside the main link on the same row (siblings, never nested). `label` is the accessible name of that icon link.
+
+```tsx
+{
+  id: "project",
+  label: "Billing",
+  link: <Link href="/billing" />,
+  badge: <Badge size="sm">3</Badge>,
+  endAction: { label: "Open in new tab", icon: ExternalLink, link: <a href="/billing" target="_blank" /> },
+}
+```
+
+A single-choice setting uses a `radio-group` entry: `{ id, type: "radio-group", label?, value, onValueChange, items: [{ id, value, label, icon? }] }`. The menu stays controlled by your state; `onValueChange` receives the selected item's `value`.
+
 Each compact entry has only one intent: `onSelect`, `link`, or `renderOverlay`. Link entries do not accept `disabled` because Base UI LinkItem has no disabled contract; omit unavailable links or represent them as disabled action entries instead. Overlay entries always request closing and do not accept `closeOnSelect` or async callbacks.
 
 ### Async actions and failure handling

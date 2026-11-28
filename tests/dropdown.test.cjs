@@ -127,7 +127,7 @@ test("each Dropdown control produces the same live menu behavior in preview and 
       animated:
         menu
           ?.getAnimations()
-          .some((animation) => animation.effect.getTiming().duration === 180) ??
+          .some((animation) => animation.effect.getTiming().duration === 200) ??
         false,
       disabled: button.disabled,
       items: menu
@@ -218,7 +218,12 @@ test("Dropdown stories compose meaningful controls and registry artifacts match 
       readFileSync(item.files[0].path, "utf-8")
     );
     assert.equal(item.files[0].target, undefined);
-    assert.deepEqual(item.registryDependencies ?? [], []);
+    assert.deepEqual(
+      item.registryDependencies ?? [],
+      name.endsWith("-stories")
+        ? []
+        : ["https://vandor-ui.vercel.app/r/motion-tokens.json"]
+    );
     assert.ok(
       !(artifact.dependencies ?? []).some((dependency) =>
         dependency.includes("storybook")
@@ -666,7 +671,7 @@ test("Dropdown native Motion retains external closing until completion and survi
   assert.ok(
     popup
       .getAnimations()
-      .some((animation) => animation.effect.getTiming().duration === 180)
+      .some((animation) => animation.effect.getTiming().duration === 200)
   );
   await React.act(async () => {
     await frames();
@@ -1229,4 +1234,58 @@ test("Dropdown remains visible and closes immediately when native animations are
   } finally {
     HTMLElement.prototype.animate = animate;
   }
+});
+
+test("Dropdown radio-group entries reflect and report the selected value; link rows add badge and end action", async () => {
+  await ready;
+  const { Dropdown } = load();
+  const el = React.createElement;
+  const changes = [];
+  const ref = React.createRef();
+  await mount(
+    el(Dropdown, {
+      animated: false,
+      contentProps: { ref },
+      items: [
+        {
+          id: "sort",
+          items: [
+            { id: "name", label: "Name", value: "name" },
+            { id: "date", label: "Date", value: "date" },
+          ],
+          label: "Sort by",
+          onValueChange: (value) => changes.push(value),
+          type: "radio-group",
+          value: "name",
+        },
+        {
+          badge: el("span", { "data-testid": "count" }, "3"),
+          endAction: {
+            icon: () => el("svg"),
+            label: "Open billing in new tab",
+            link: el("a", { href: "/billing", target: "_blank" }),
+          },
+          id: "billing",
+          label: "Billing",
+          link: el("a", { href: "/billing" }),
+        },
+      ],
+      modal: false,
+      trigger: el("button", { type: "button" }, "Open"),
+    })
+  );
+  await React.act(() => host.querySelector("button").click());
+  const popup = ref.current;
+  const radios = [...popup.querySelectorAll('[role="menuitemradio"]')];
+  assert.deepEqual(
+    radios.map((radio) => radio.getAttribute("aria-checked")),
+    ["true", "false"]
+  );
+  await React.act(() => radios[1].click());
+  assert.deepEqual(changes, ["date"]);
+  assert.equal(popup.querySelector('[data-testid="count"]').textContent, "3");
+  const links = [...popup.querySelectorAll("a")];
+  assert.equal(links.length, 2);
+  assert.equal(links[1].getAttribute("aria-label"), "Open billing in new tab");
+  assert.ok(!links[0].contains(links[1]), "End action is a sibling link");
 });

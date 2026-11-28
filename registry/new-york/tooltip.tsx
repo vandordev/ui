@@ -32,6 +32,8 @@ import { motion, useReducedMotion } from "motion/react";
 import { createContext, useContext, useEffect, useRef } from "react";
 import type { ComponentProps, Ref } from "react";
 
+import { motionTokens } from "./motion-tokens";
+
 const ActionsContext = createContext<(() => void) | null>(null);
 
 export const TooltipProvider = ({
@@ -87,12 +89,12 @@ const MotionPopupElement = motion.create(PopupElement);
 const tooltipOffsets: Partial<
   Record<Primitive.Popup.State["side"], { x: number; y: number }>
 > = {
-  bottom: { x: 0, y: -4 },
-  left: { x: 4, y: 0 },
-  right: { x: -4, y: 0 },
-  top: { x: 0, y: 4 },
+  bottom: { x: 0, y: -6 },
+  left: { x: 6, y: 0 },
+  right: { x: -6, y: 0 },
+  top: { x: 0, y: 6 },
 };
-const visiblePose = { opacity: 1, scale: 1, x: 0, y: 0 };
+const visiblePose = { filter: "blur(0px)", opacity: 1, scale: 1, x: 0, y: 0 };
 
 const AnimatedPopup = ({
   nativeProps,
@@ -109,15 +111,21 @@ const AnimatedPopup = ({
   const unmount = useContext(ActionsContext);
   const openRef = useRef(state.open);
   openRef.current = state.open;
-  const animate = animated && !reduceMotion && !state.instant;
+  const animate = animated && !reduceMotion;
+  // Moving between neighbouring triggers is `instant` in Base UI: cross-fade quickly in place instead of
+  // popping, so the hand-off between rail items stays continuous.
+  const glide = animate && !state.instant;
   // Follow the collision-resolved side, not just the requested placement.
   const offset = tooltipOffsets[state.side] ?? { x: 0, y: 0 };
   const hiddenPose = {
+    // A touch of blur softens the entrance; it is skipped for the in-place hand-off between triggers.
+    filter: glide ? "blur(3px)" : "blur(0px)",
     opacity: 0,
-    scale: animate ? 0.98 : 1,
-    x: animate ? offset.x : 0,
-    y: animate ? offset.y : 0,
+    scale: 1,
+    x: glide ? offset.x : 0,
+    y: glide ? offset.y : 0,
   };
+  const openDuration = state.instant ? motionTokens.fast : motionTokens.base;
   useEffect(() => {
     if (!state.open && !animate) {
       unmount?.();
@@ -131,9 +139,13 @@ const AnimatedPopup = ({
       initial={animate ? hiddenPose : visiblePose}
       animate={state.open ? visiblePose : hiddenPose}
       transition={{
-        duration: Number(animate) * (state.open ? 0.22 : 0.16),
-        ease: state.open ? [0.22, 1, 0.36, 1] : [0.4, 0, 1, 1],
-        opacity: { duration: Number(animate) * (state.open ? 0.18 : 0.14) },
+        duration:
+          Number(animate) * (state.open ? openDuration : motionTokens.fast),
+        ease: state.open ? motionTokens.easeOut : motionTokens.easeInOut,
+        opacity: {
+          duration:
+            Number(animate) * (state.open ? openDuration : motionTokens.fast),
+        },
       }}
       onAnimationComplete={() => {
         if (!openRef.current) {

@@ -519,7 +519,7 @@ test("Dialog panel has a distinct scale and vertical transition with a faster ex
     .getAnimations()
     .filter((animation) => animation.playState === "running");
   assert.ok(
-    exit.every((animation) => animation.effect.getTiming().duration === 220)
+    exit.every((animation) => animation.effect.getTiming().duration === 200)
   );
   const keyframes = exit.flatMap((animation) =>
     animation.effect.getKeyframes()

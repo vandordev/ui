@@ -16,7 +16,12 @@ test("Dialog artifacts preserve registered files, dependencies, client boundary,
     assert.equal(artifact.name, item.name);
     assert.equal(artifact.type, item.type);
     assert.deepEqual(artifact.dependencies ?? [], item.dependencies ?? []);
-    assert.deepEqual(artifact.registryDependencies ?? [], []);
+    assert.deepEqual(
+      artifact.registryDependencies ?? [],
+      name.endsWith("-stories")
+        ? []
+        : ["https://vandor-ui.vercel.app/r/motion-tokens.json"]
+    );
     assert.equal(artifact.files.length, 1);
     const [file] = artifact.files;
     assert.deepEqual(
@@ -35,7 +40,8 @@ test("Dialog artifacts preserve registered files, dependencies, client boundary,
       assert.match(file.content, /^"use client";/);
       assert.match(file.content, /Copyright \(c\) 2023 shadcn/);
       assert.doesNotMatch(file.content, /from ["']@\//);
-      assert.doesNotMatch(file.content, /from ["']\./);
+      // Only the declared motion-tokens registry dependency may be imported relatively.
+      assert.doesNotMatch(file.content, /from ["']\.(?!\/motion-tokens["'])/);
       assert.ok(
         !item.files.some((entry) => entry.path.endsWith(".stories.tsx"))
       );

@@ -20,6 +20,7 @@ import type {
   RefObject,
 } from "react";
 
+import { motionTokens } from "./motion-tokens";
 import { getToastDuration, getToastSurfacePath } from "./toast-utils";
 
 const toastManager = ToastPrimitive.createToastManager<ToastData>();
@@ -440,7 +441,7 @@ const ToastCard = ({
     if (arrival && !reduceMotion) {
       void badgeMotion.start({
         scale: [1, 1.08, 1],
-        transition: { duration: 0.24 },
+        transition: { duration: motionTokens.base },
       });
     } else {
       badgeMotion.set({ scale: 1 });
@@ -537,13 +538,14 @@ const ToastCard = ({
   }, [opened, data.bodyOpened, item.id, item.transitionStatus, manager]);
   const bodyVisible = hasBody && opened;
   const path = getToastSurfacePath({ ...size, opened: bodyVisible });
-  const morphDuration = entry === "first" ? 0.32 : 0.2;
+  const morphDuration =
+    entry === "first" ? motionTokens.slow : motionTokens.base;
   const finalExitY = isTop ? -14 : 14;
   return (
     <div
       ref={swipeShell}
       data-toast-swipe-shell=""
-      className="relative transform-[translate3d(var(--toast-swipe-movement-x,0px),var(--toast-swipe-movement-y,0px),0)] transition-[opacity,transform] duration-260 ease-out data-ending-style:opacity-0 data-[swipe-direction=left]:data-ending-style:transform-[translate3d(calc(var(--toast-swipe-movement-x,0px)-100vw),var(--toast-swipe-movement-y,0px),0)] data-[swipe-direction=right]:data-ending-style:transform-[translate3d(calc(var(--toast-swipe-movement-x,0px)+100vw),var(--toast-swipe-movement-y,0px),0)] data-[swipe-direction=up]:data-ending-style:transform-[translate3d(var(--toast-swipe-movement-x,0px),calc(var(--toast-swipe-movement-y,0px)-100dvh),0)] data-[swipe-direction=down]:data-ending-style:transform-[translate3d(var(--toast-swipe-movement-x,0px),calc(var(--toast-swipe-movement-y,0px)+100dvh),0)] motion-reduce:transition-none"
+      className="relative transform-[translate3d(var(--toast-swipe-movement-x,0px),var(--toast-swipe-movement-y,0px),0)] transition-[opacity,transform] duration-(--motion-base) ease-(--ease-out) data-ending-style:opacity-0 data-[swipe-direction=left]:data-ending-style:transform-[translate3d(calc(var(--toast-swipe-movement-x,0px)-100vw),var(--toast-swipe-movement-y,0px),0)] data-[swipe-direction=right]:data-ending-style:transform-[translate3d(calc(var(--toast-swipe-movement-x,0px)+100vw),var(--toast-swipe-movement-y,0px),0)] data-[swipe-direction=up]:data-ending-style:transform-[translate3d(var(--toast-swipe-movement-x,0px),calc(var(--toast-swipe-movement-y,0px)-100dvh),0)] data-[swipe-direction=down]:data-ending-style:transform-[translate3d(var(--toast-swipe-movement-x,0px),calc(var(--toast-swipe-movement-y,0px)+100dvh),0)] motion-reduce:transition-none"
     >
       <motion.div
         data-toast-shell=""
@@ -566,8 +568,8 @@ const ToastCard = ({
             : { opacity: 1, scale: 1, x: 0, y: 0 }
         }
         transition={{
-          duration: reduceMotion ? 0 : 0.26,
-          ease: [0.22, 1, 0.36, 1],
+          duration: reduceMotion ? 0 : motionTokens.base,
+          ease: motionTokens.easeOut,
         }}
       >
         <svg
@@ -585,7 +587,7 @@ const ToastCard = ({
             animate={{ d: path }}
             transition={{
               duration: reduceMotion ? 0 : morphDuration,
-              ease: [0.22, 1, 0.36, 1],
+              ease: motionTokens.easeOut,
             }}
             fill="currentColor"
             transform={isTop ? undefined : "translate(0 1024) scale(1 -1)"}
@@ -599,7 +601,7 @@ const ToastCard = ({
             className="pointer-events-none absolute inset-0 z-10 text-neutral-50 dark:text-neutral-950"
             initial={{ opacity: 1 }}
             animate={{ opacity: 0 }}
-            transition={{ duration: reduceMotion ? 0.08 : 0.18 }}
+            transition={{ duration: reduceMotion ? 0 : motionTokens.base }}
           >
             <div
               className="absolute text-sm leading-snug font-medium"
@@ -664,7 +666,7 @@ const ToastCard = ({
               role="img"
               aria-label={`${queuedCount} queued notifications`}
               animate={badgeMotion}
-              transition={{ duration: 0.24 }}
+              transition={{ duration: motionTokens.base }}
               className="flex h-8 min-w-8 items-center justify-center gap-1 rounded-full bg-neutral-950 px-2 text-xs text-neutral-300 tabular-nums dark:bg-neutral-50 dark:text-neutral-600"
             >
               <LayersIcon aria-hidden="true" className="size-4" />
@@ -725,11 +727,11 @@ const ToastCard = ({
             </div>
           )}
           className={cn(
-            "group/toast pointer-events-auto relative w-full touch-pan-y outline-none transition-opacity duration-260 ease-out focus-visible:rounded-3xl focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 data-ending-style:opacity-0 motion-reduce:transition-none",
+            "group/toast pointer-events-auto relative w-full touch-pan-y outline-none transition-opacity duration-(--motion-base) ease-(--ease-out) focus-visible:rounded-3xl focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 data-ending-style:opacity-0 motion-reduce:transition-none",
             isTop ? "origin-top" : "origin-bottom",
             queuedCount > 0
               ? "transition-none data-ending-style:opacity-100"
-              : "duration-260"
+              : "duration-(--motion-base)"
           )}
         >
           <motion.div
@@ -743,8 +745,9 @@ const ToastCard = ({
               reduceMotion
                 ? { duration: 0 }
                 : {
-                    duration: entry === "first" ? 0.32 : 0.18,
-                    ease: [0.22, 1, 0.36, 1],
+                    duration:
+                      entry === "first" ? motionTokens.slow : motionTokens.base,
+                    ease: motionTokens.easeOut,
                   }
             }
             className={cn(
@@ -788,7 +791,9 @@ const ToastCard = ({
                     key={data.type}
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
-                    transition={{ duration: reduceMotion ? 0 : 0.15 }}
+                    transition={{
+                      duration: reduceMotion ? 0 : motionTokens.fast,
+                    }}
                   >
                     <Icon
                       className={cn(
@@ -809,7 +814,9 @@ const ToastCard = ({
                         y: reduceMotion || !arrival ? 0 : 4,
                       }}
                       animate={{ opacity: 1, y: 0 }}
-                      transition={{ duration: reduceMotion ? 0.08 : 0.18 }}
+                      transition={{
+                        duration: reduceMotion ? 0 : motionTokens.base,
+                      }}
                     >
                       {item.title}
                     </motion.span>
@@ -826,8 +833,11 @@ const ToastCard = ({
                   reduceMotion
                     ? { duration: 0 }
                     : {
-                        duration: entry === "first" ? 0.3 : 0.18,
-                        ease: [0.22, 1, 0.36, 1],
+                        duration:
+                          entry === "first"
+                            ? motionTokens.slow
+                            : motionTokens.base,
+                        ease: motionTokens.easeOut,
                       }
                 }
                 className={cn(

@@ -8,6 +8,8 @@ import { motion, useReducedMotion } from "motion/react";
 import { createContext, useContext, useEffect, useRef } from "react";
 import type { ComponentProps } from "react";
 
+import { motionTokens } from "./motion-tokens";
+
 const ActionsContext = createContext<(() => void) | null>(null);
 
 export const Popover = <Payload,>({
@@ -92,8 +94,10 @@ const AnimatedPopup = ({
         scale: animate && !state.open ? 0.97 : 1,
       }}
       transition={{
-        duration: Number(animate) * (state.open ? 0.18 : 0.12),
-        ease: [0.22, 1, 0.36, 1],
+        duration:
+          Number(animate) *
+          (state.open ? motionTokens.base : motionTokens.fast),
+        ease: motionTokens.easeOut,
       }}
       onAnimationComplete={() => {
         if (!openRef.current) {

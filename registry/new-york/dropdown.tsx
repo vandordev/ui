@@ -39,6 +39,8 @@ import type {
   SVGProps,
 } from "react";
 
+import { motionTokens } from "./motion-tokens";
+
 export const DropdownRoot = Primitive.Root;
 export const DropdownSub = Primitive.SubmenuRoot;
 export const DropdownGroup = Primitive.Group;
@@ -79,8 +81,8 @@ const AnimatedPopup = ({
       [element],
       { opacity, scale },
       {
-        duration: state.open ? 0.18 : 0.12,
-        ease: [0.22, 1, 0.36, 1],
+        duration: state.open ? motionTokens.base : motionTokens.fast,
+        ease: motionTokens.easeOut,
       }
     );
     for (const nativeAnimation of element.getAnimations()) {
@@ -178,7 +180,7 @@ export const DropdownSubContent = ({
 );
 
 const itemClass =
-  "relative flex cursor-default items-center gap-1.5 rounded-md px-1.5 py-1 text-sm outline-none select-none data-highlighted:bg-accent data-highlighted:text-accent-foreground data-disabled:pointer-events-none data-disabled:opacity-50 data-inset:ps-7 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4";
+  "relative flex cursor-pointer items-center gap-1.5 rounded-md px-1.5 py-1 text-sm outline-none select-none data-highlighted:bg-accent data-highlighted:text-accent-foreground data-disabled:pointer-events-none data-disabled:opacity-50 data-inset:ps-7 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4";
 const destructiveClass =
   "data-[variant=destructive]:text-destructive data-[variant=destructive]:data-highlighted:bg-destructive/10 data-[variant=destructive]:data-highlighted:text-destructive";
 
@@ -331,6 +333,14 @@ export interface DropdownLink extends Omit<DropdownEntryBase, "disabled"> {
   type?: "item";
   shortcut?: string;
   link: ReactElement;
+  /** Shown after the label. */
+  badge?: ReactNode;
+  /** A second, icon-only link on the same row (a sibling item, never nested in the main link). */
+  endAction?: {
+    label: string;
+    icon: ComponentType<SVGProps<SVGSVGElement>>;
+    link: ReactElement;
+  };
   closeOnSelect?: boolean;
   disabled?: never;
   variant?: never;
@@ -367,13 +377,53 @@ export interface DropdownDivider {
   id: string;
   type: "separator";
 }
+export interface DropdownRadioOption extends DropdownEntryBase {
+  value: string;
+}
+export interface DropdownRadioChoice {
+  id: string;
+  type: "radio-group";
+  label?: string;
+  value: string;
+  onValueChange: (value: string) => void;
+  items: readonly DropdownRadioOption[];
+}
 export type DropdownEntry =
+  | DropdownRadioChoice
   | DropdownAction
   | DropdownLink
   | DropdownOverlay
   | DropdownItemGroup
   | DropdownSubmenu
   | DropdownDivider;
+
+const DropdownRadioEntry = ({
+  item,
+  busy,
+}: {
+  item: DropdownRadioChoice;
+  busy: boolean;
+}) => (
+  <DropdownGroup>
+    {item.label !== undefined && <DropdownLabel>{item.label}</DropdownLabel>}
+    <DropdownRadioGroup
+      value={item.value}
+      onValueChange={(value) => item.onValueChange(String(value))}
+    >
+      {item.items.map(({ id, value, label, icon: Icon, disabled }) => (
+        <DropdownRadioItem
+          key={id}
+          value={value}
+          disabled={disabled || busy}
+          label={label}
+        >
+          {Icon && <Icon aria-hidden="true" />}
+          <span className="min-w-0 flex-1 break-words">{label}</span>
+        </DropdownRadioItem>
+      ))}
+    </DropdownRadioGroup>
+  </DropdownGroup>
+);
 
 const DropdownItems = ({
   items,
@@ -402,6 +452,15 @@ const DropdownItems = ({
       const key = JSON.stringify(itemPath);
       if (item.type === "separator") {
         return <DropdownSeparator key={item.id} />;
+      }
+      if (item.type === "radio-group") {
+        return (
+          <DropdownRadioEntry
+            key={item.id}
+            item={item}
+            busy={pending !== null}
+          />
+        );
       }
       if (item.type === "group") {
         return (
@@ -471,7 +530,7 @@ const DropdownItems = ({
             </DropdownItem>
           );
         }
-        return (
+        const main = (
           <DropdownLinkItem
             key={item.id}
             label={item.label}
@@ -497,12 +556,40 @@ const DropdownItems = ({
                 }
               });
             }}
+            className={item.endAction ? "min-w-0 flex-1" : undefined}
           >
             {label}
+            {item.badge}
             {item.shortcut && (
               <DropdownShortcut>{item.shortcut}</DropdownShortcut>
             )}
           </DropdownLinkItem>
+        );
+        if (!item.endAction) {
+          return main;
+        }
+        const {
+          icon: EndIcon,
+          label: endLabel,
+          link: endLink,
+        } = item.endAction;
+        return (
+          <div
+            key={item.id}
+            role="presentation"
+            className="flex items-center gap-0.5"
+          >
+            {main}
+            <DropdownLinkItem
+              label={endLabel}
+              render={endLink}
+              aria-label={endLabel}
+              closeOnClick={item.closeOnSelect ?? true}
+              className="shrink-0 px-1.5 py-1.5 text-muted-foreground"
+            >
+              <EndIcon aria-hidden="true" />
+            </DropdownLinkItem>
+          </div>
         );
       }
       return (

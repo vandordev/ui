@@ -26,6 +26,7 @@
 
 Used by every "port" task:
 
+0. (Adapted in Batch 2) Oriskin forked Valcentra, which forked Vandor via ozone-core _before_ the ozone upstream, so copying files drops Vandor work (e.g. Select labels). Port with a 3-way merge: base `valcentra@1856af7:packages/ui/src/components/<rel>`, theirs Oriskin (translated), ours Vandor, all oxfmt-normalized, `git merge-file`. Steps 1–2 then reduce to resolving conflicts.
 1. `diff -w -B registry/new-york/<f> $O/ui/<f>` (or `$O/autocomplete|data-grid/...`); classify hunks: formatting (ignore), motion tokens, styling, behavior, API.
 2. Apply non-formatting hunks; keep Vandor-only code. Translate per Global Constraints.
 3. If the file now imports `./motion-tokens`, add `"https://vandor-ui.vercel.app/r/motion-tokens.json"` to the item's `registryDependencies` in `registry.json`.
