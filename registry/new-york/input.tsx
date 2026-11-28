@@ -13,7 +13,7 @@ export type InputProps = Omit<ComponentProps<"input">, "children"> & {
 };
 
 export const fieldSurfaceClassName =
-  "bg-input/6 shadow-[inset_0_2px_3px_rgb(42_36_32/0.22),0_1px_0_rgb(255_255_255/0.7)] dark:bg-input/20 dark:shadow-[inset_0_2px_3px_rgb(0_0_0/0.65),0_1px_0_rgb(255_255_255/0.04)]";
+  "bg-input/6 shadow-[inset_0_1px_3px_rgb(42_36_32/0.17),0_1px_0_rgb(255_255_255/0.7)] dark:bg-input/20 dark:shadow-[inset_0_1px_3px_rgb(0_0_0/0.58),0_1px_0_rgb(255_255_255/0.04)]";
 
 const floatingLabelClassName =
   "pointer-events-none absolute top-1/2 left-3 z-10 max-w-[calc(100%-1.5rem)] origin-left -translate-y-1/2 truncate text-sm text-muted-foreground transition-[top,scale,color] duration-(--motion-fast) peer-focus:top-0 peer-focus:scale-75 peer-focus:text-foreground peer-autofill:top-0 peer-autofill:scale-75 peer-autofill:text-foreground data-[floating=true]:top-0 data-[floating=true]:scale-75 data-[floating=true]:text-foreground motion-reduce:transition-none";

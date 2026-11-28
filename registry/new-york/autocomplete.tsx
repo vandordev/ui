@@ -27,7 +27,7 @@ import { motionTokens } from "./motion-tokens";
 
 // Same field surface as Input's fieldSurfaceClassName; kept local so Autocomplete installs without Input.
 const surface =
-  "bg-input/6 shadow-[inset_0_2px_3px_rgb(42_36_32/0.22),0_1px_0_rgb(255_255_255/0.7)] dark:bg-input/20 dark:shadow-[inset_0_2px_3px_rgb(0_0_0/0.65),0_1px_0_rgb(255_255_255/0.04)]";
+  "bg-input/6 shadow-[inset_0_1px_3px_rgb(42_36_32/0.17),0_1px_0_rgb(255_255_255/0.7)] dark:bg-input/20 dark:shadow-[inset_0_1px_3px_rgb(0_0_0/0.58),0_1px_0_rgb(255_255_255/0.04)]";
 const control =
   "min-h-9 w-full min-w-0 rounded-md border border-input px-3 text-sm text-foreground outline-none transition-[color,box-shadow] focus-within:border-ring focus-within:ring-[3px] focus-within:ring-ring/50 data-disabled:cursor-not-allowed data-disabled:opacity-50 data-invalid:border-destructive data-invalid:ring-[3px] data-invalid:ring-destructive/20 dark:data-invalid:ring-destructive/40 motion-reduce:transition-none";
 const action =
