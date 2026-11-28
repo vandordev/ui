@@ -271,11 +271,11 @@ Use `registry/new-york/button.stories.tsx` as the initial reference:
 - Distribute stories as a separate `<registry-name>-stories` item following
   `registry-distribution.md`. Ordinary component installation remains stories-free.
 
-### Verification without a Storybook server
+### Verification without the Storybook UI
 
-This project has no Storybook server. Storybook UI/browser verification is not a
-required acceptance gate, and its absence does not require an exception approval.
-Do not install or start a Storybook server merely to satisfy this requirement.
+The local Storybook (`pnpm storybook`) is an optional development aid, not a
+required acceptance gate. Do not start it merely to satisfy this requirement;
+follow the server rules in `frontend-workflow.md`.
 
 Instead, typecheck the stories against actual Storybook React types and public
 component imports. Use `composeStories` or `composeStory` for focused rendering or
@@ -284,7 +284,7 @@ states without claiming that these checks prove visual appearance. Validate
 generated artifacts and consumer installation according to the distribution guide.
 Keep meaningful regression checks in the repository and running in CI.
 
-Record "Storybook UI not verified: this project has no Storybook server" in the
+When the Storybook UI was not checked, record "Storybook UI not verified" in the
 handoff. Website/playground browser verification requirements remain unchanged.
 
 ## 8. Verification and acceptance
@@ -362,8 +362,8 @@ and a working website do not establish consumer installability.
       with the public API; their optional registry item and setup guidance are complete.
 - [ ] Props, defaults, behavior, limitations, and attribution are accurate.
 - [ ] Fresh automated checks and browser evidence cover the applicable risks.
-- [ ] Stories pass applicable non-UI checks; Storybook UI verification is explicitly
-      reported as not performed and is not a completion blocker without a server.
+- [ ] Stories pass applicable non-UI checks; Storybook UI verification is reported
+      when not performed and is not a completion blocker.
 - [ ] Handoff separates verified results from remaining limitations or blockers.
 
 Do not present a minimally wired component as polished or fully complete while

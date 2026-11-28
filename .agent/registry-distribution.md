@@ -128,8 +128,8 @@ copies. Real default/divergent/src CLI, compiler and checksum gates remain requi
   packaging, and confirm an existing customized component remains unchanged.
 - Generate stories artifacts through `npm run registry:build`. Check manifest/source
   parity, consumer compilation, and meaningful story composition as applicable.
-  A Storybook server and Storybook UI verification are not required in this project;
-  report that limitation without claiming visual verification.
+  Storybook UI verification (local `pnpm storybook`) is not required; when not
+  performed, report that limitation without claiming visual verification.
 - Provide executable separate-install guidance and story discovery/CSS/theme setup
   in the component docs. Never imply the standard shadcn CLI offers an interactive
   "also install stories" prompt; an optional combined command, if provided, must
