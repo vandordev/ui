@@ -12,6 +12,7 @@ export const ROUTES = {
   LLMS_MD: "/llms.md",
   MANIFEST: "/manifest.webmanifest",
   MCP: "/mcp",
+  PREVIEW: "/preview",
   OG: "/og",
   OPENAPI: "/openapi.json",
   REGISTRY: "/r/registry.json",
