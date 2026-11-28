@@ -66,7 +66,8 @@ test("DataGrid dependency closure has no feature catalog, stories, cycles or inc
     "data-grid-stories",
   ])
     assert.equal(visited.has(name), false, name);
-  assert.ok(files.size < 25, "Small foundation graph, not a feature catalog");
+  // 25 = the previous 24-file foundation plus the shared motion-tokens module.
+  assert.ok(files.size <= 25, "Small foundation graph, not a feature catalog");
   const schema = readFileSync("registry/new-york/data-grid-schema.ts", "utf8");
   assert.equal(/from ["'](?:react|@tanstack\/react)/.test(schema), false);
   const stories = registry.items.find(

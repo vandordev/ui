@@ -23,11 +23,13 @@ import type {
 } from "./autocomplete-types";
 import { groupAutocompleteItems } from "./autocomplete-utils";
 import { FieldOutline } from "./field-outline";
+import { motionTokens } from "./motion-tokens";
 
+// Same field surface as Input's fieldSurfaceClassName; kept local so Autocomplete installs without Input.
 const surface =
-  "bg-background bg-linear-to-b from-white/10 to-black/10 dark:bg-input/30";
+  "bg-input/6 shadow-[inset_0_1px_2px_rgb(42_36_32/0.12),0_1px_0_rgb(255_255_255/0.7)] dark:bg-input/20 dark:shadow-[inset_0_1px_2px_rgb(0_0_0/0.5),0_1px_0_rgb(255_255_255/0.04)]";
 const control =
-  "min-h-9 w-full min-w-0 rounded-md border border-input px-3 text-sm text-foreground shadow-xs outline-none transition-[color,box-shadow] focus-within:border-ring focus-within:ring-[3px] focus-within:ring-ring/50 data-disabled:cursor-not-allowed data-disabled:opacity-50 data-invalid:border-destructive data-invalid:ring-[3px] data-invalid:ring-destructive/20 dark:data-invalid:ring-destructive/40 motion-reduce:transition-none";
+  "min-h-9 w-full min-w-0 rounded-md border border-input px-3 text-sm text-foreground outline-none transition-[color,box-shadow] focus-within:border-ring focus-within:ring-[3px] focus-within:ring-ring/50 data-disabled:cursor-not-allowed data-disabled:opacity-50 data-invalid:border-destructive data-invalid:ring-[3px] data-invalid:ring-destructive/20 dark:data-invalid:ring-destructive/40 motion-reduce:transition-none";
 const action =
   "inline-flex size-7 shrink-0 items-center justify-center rounded-sm text-muted-foreground outline-none hover:bg-accent hover:text-accent-foreground focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 [&_svg]:size-4";
 
@@ -225,8 +227,12 @@ export const AutocompleteContent = ({
                 scale: animated && !state.open ? 0.96 : 1,
               }}
               transition={{
-                duration: animated ? (state.open ? 0.18 : 0.12) : 0,
-                ease: [0.22, 1, 0.36, 1],
+                duration: animated
+                  ? state.open
+                    ? motionTokens.base
+                    : motionTokens.fast
+                  : 0,
+                ease: motionTokens.easeOut,
               }}
               onAnimationComplete={() => {
                 if (!state.open) {
