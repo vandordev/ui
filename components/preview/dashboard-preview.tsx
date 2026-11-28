@@ -111,7 +111,11 @@ const statusOptions = [
   { label: "Failed", value: "failed" },
 ];
 
-export const DashboardPreview = () => {
+export const DashboardPreview = ({
+  embedded = false,
+}: {
+  embedded?: boolean;
+}) => {
   const [active, setActive] = useState("overview");
   const [query, setQuery] = useState("");
   const [status, setStatus] = useState("");
@@ -135,7 +139,13 @@ export const DashboardPreview = () => {
   );
 
   return (
-    <div className="h-[calc(100svh-var(--header-height)-3rem)] min-h-[40rem] px-2 pb-2">
+    <div
+      className={
+        embedded
+          ? "h-[44rem]"
+          : "h-[calc(100svh-var(--header-height)-3rem)] min-h-[40rem] px-2 pb-2"
+      }
+    >
       <AppShell
         brand={{ icon: <LayoutGridIcon />, name: "Acme Pay" }}
         navigation={navigation.map((item) => ({
@@ -156,7 +166,7 @@ export const DashboardPreview = () => {
           name: "Ada Lovelace",
         }}
         inset
-        className="h-full min-h-0 rounded-xl border border-border [&_[data-slot=app-shell-sidebar]]:h-full [&_[data-slot=app-shell-header]]:static [&_[data-slot=app-shell-main]]:overflow-y-auto"
+        className="h-full min-h-0 rounded-xl border border-border md:h-full [&_[data-slot=app-shell-sidebar]]:h-full [&_[data-slot=app-shell-header]]:static [&_[data-slot=app-shell-main]]:overflow-y-auto"
       >
         <PageContainer className="flex flex-col gap-4">
           <PageHeader

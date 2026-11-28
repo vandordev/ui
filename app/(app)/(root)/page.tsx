@@ -1,6 +1,6 @@
 import { CommandBox } from "@/components/command-box";
-import { HomeComponentGallery } from "@/components/home-component-gallery";
 import { HomeCtas } from "@/components/home-ctas";
+import { HomePreviews } from "@/components/home-previews";
 import { PageTransition } from "@/components/page-transition";
 import { ROUTES } from "@/constants/routes";
 import { SITE } from "@/constants/site";
@@ -32,7 +32,7 @@ export default function IndexPage() {
         </section>
 
         <section className="container-wrapper pb-8 lg:pb-12">
-          <HomeComponentGallery />
+          <HomePreviews />
         </section>
       </PageTransition>
     </>

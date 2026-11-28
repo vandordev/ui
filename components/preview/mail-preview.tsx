@@ -114,7 +114,7 @@ const labelVariant = {
   work: "outline",
 } as const;
 
-export const MailPreview = () => {
+export const MailPreview = ({ embedded = false }: { embedded?: boolean }) => {
   const [folder, setFolder] = useState("inbox");
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState<"all" | "unread">("all");
@@ -145,7 +145,13 @@ export const MailPreview = () => {
   };
 
   return (
-    <div className="h-[calc(100svh-var(--header-height)-3rem)] min-h-[40rem] px-2 pb-2">
+    <div
+      className={
+        embedded
+          ? "h-[44rem]"
+          : "h-[calc(100svh-var(--header-height)-3rem)] min-h-[40rem] px-2 pb-2"
+      }
+    >
       <AppShell
         brand={{ icon: <InboxIcon />, name: "Mail" }}
         navigation={folders.map((item) => ({
@@ -155,7 +161,7 @@ export const MailPreview = () => {
         }))}
         showHeader={false}
         inset
-        className="h-full min-h-0 rounded-xl border border-border [&_[data-slot=app-shell-sidebar]]:h-full [&_[data-slot=app-shell-main]]:overflow-hidden"
+        className="h-full min-h-0 rounded-xl border border-border md:h-full [&_[data-slot=app-shell-sidebar]]:h-full [&_[data-slot=app-shell-main]]:overflow-hidden"
       >
         <div className="grid h-full min-h-0 md:grid-cols-[22rem_1fr]">
           <section
