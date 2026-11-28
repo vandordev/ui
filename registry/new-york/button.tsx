@@ -11,9 +11,10 @@ import type * as React from "react";
 import { cloneElement, isValidElement } from "react";
 
 import { LoadingArc } from "./loading-arc";
+import { motionTokens } from "./motion-tokens";
 
 const buttonVariants = cva(
-  "inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-md text-sm font-medium whitespace-nowrap transition-[background-color,color,border-color,box-shadow,filter] duration-200 ease-out motion-reduce:transition-none [&:active:not([disabled]):not([aria-disabled=true])]:brightness-90 outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "relative isolate inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-md text-sm font-medium whitespace-nowrap transition-[background-color,color,border-color,box-shadow,filter] duration-(--motion-base) ease-(--ease-out) motion-reduce:transition-none [&:active:not([disabled]):not([aria-disabled=true])]:brightness-90 before:pointer-events-none before:absolute before:inset-x-[calc(var(--press)*min(4px,6%))] before:inset-y-[calc(var(--press)*min(1.5px,6%))] before:-z-10 before:rounded-[inherit] before:border before:border-transparent before:transition-[background-color,border-color,box-shadow] before:duration-(--motion-base) before:ease-(--ease-out) motion-reduce:before:transition-none [--press:0] outline-none focus-visible:before:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:before:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     defaultVariants: {
       size: "default",
@@ -32,16 +33,16 @@ const buttonVariants = cva(
       },
       variant: {
         default:
-          "border border-primary border-t-primary/70 bg-primary bg-linear-to-b from-white/10 to-black/20 text-primary-foreground hover:bg-primary/90",
+          "text-primary-foreground before:border-primary before:bg-primary before:shadow-xs hover:before:bg-primary/90",
         destructive:
-          "border border-destructive border-t-destructive/70 bg-destructive bg-linear-to-b from-white/10 to-black/10 text-destructive-foreground hover:bg-destructive/90 focus-visible:ring-destructive/20 dark:bg-destructive/60 dark:focus-visible:ring-destructive/40",
+          "text-destructive-foreground before:border-destructive before:bg-destructive before:shadow-xs hover:before:bg-destructive/90 focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40",
         ghost:
-          "hover:bg-accent hover:text-accent-foreground dark:hover:bg-accent/50",
+          "hover:text-accent-foreground hover:before:bg-accent dark:hover:before:bg-accent/50",
         link: "text-primary underline-offset-4 hover:underline",
         outline:
-          "border bg-background hover:bg-accent hover:text-accent-foreground dark:border-input dark:bg-input/30 dark:hover:bg-input/50",
+          "before:border-input before:bg-card before:shadow-xs hover:text-accent-foreground hover:before:bg-accent dark:before:bg-input/30 dark:hover:before:bg-input/50",
         secondary:
-          "border border-input bg-secondary bg-linear-to-b from-white/10 to-black/10 text-secondary-foreground hover:bg-secondary/80",
+          "text-secondary-foreground before:border-input before:bg-secondary before:shadow-xs hover:before:bg-secondary/80",
       },
     },
   }
@@ -79,8 +80,9 @@ const Button = ({
   isLoading = false,
   children,
   disabled,
-  whileTap = { scale: 0.96 },
-  transition = { duration: 0.12, ease: "easeOut" },
+  // motion drives --press, which only insets the ::before box layer (see buttonVariants): the content never moves.
+  whileTap = { "--press": 1 },
+  transition = { duration: motionTokens.fast, ease: motionTokens.easeOut },
   ...props
 }: ButtonProps) => {
   const shouldReduceMotion = useReducedMotion();

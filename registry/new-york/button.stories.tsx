@@ -80,6 +80,21 @@ export const Variants: Story = {
   ),
 };
 
+export const Outline: Story = {
+  args: { variant: "outline" },
+  render: (args) => (
+    <div className="flex flex-wrap items-center justify-center gap-3">
+      <Button {...args}>Outline</Button>
+      <Button {...args} disabled>
+        Disabled outline
+      </Button>
+      <Button {...args} isLoading>
+        Saving
+      </Button>
+    </div>
+  ),
+};
+
 export const Sizes: Story = {
   argTypes: {
     "aria-label": { control: false },

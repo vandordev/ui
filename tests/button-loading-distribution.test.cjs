@@ -13,7 +13,9 @@ const jiti = createJiti(__filename, {
 
 test("Button installs only the licensed default spinner and keeps its loading API", () => {
   const item = registry.items.find((entry) => entry.name === "button");
-  assert.deepEqual(item.registryDependencies ?? [], []);
+  assert.deepEqual(item.registryDependencies, [
+    "https://vandor-ui.vercel.app/r/motion-tokens.json",
+  ]);
   assert.deepEqual(
     item.files.map((file) => file.path),
     ["registry/new-york/button.tsx", "registry/new-york/loading-arc.tsx"]

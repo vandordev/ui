@@ -11,7 +11,7 @@ export const InputGroup = ({ className, ...props }: ComponentProps<"div">) => (
   <div
     data-slot="input-group"
     className={cn(
-      "group/input-group flex w-full min-w-0 flex-wrap items-stretch rounded-md border border-input shadow-xs outline-none focus-within:border-ring focus-within:ring-[3px] focus-within:ring-ring/50 has-[:disabled]:cursor-not-allowed has-[:disabled]:opacity-50 has-[[aria-invalid=true]]:border-destructive",
+      "group/input-group flex w-full min-w-0 flex-wrap items-stretch rounded-md border border-input outline-none focus-within:border-ring focus-within:ring-[3px] focus-within:ring-ring/50 has-[:disabled]:cursor-not-allowed has-[:disabled]:opacity-50 has-[[aria-invalid=true]]:border-destructive",
       "has-[[data-slot=floating-input]]:not-has-[[data-align=block-start]]:border-t-transparent",
       "has-[[data-slot=floating-input]]:focus-within:ring-0",
       fieldSurfaceClassName,

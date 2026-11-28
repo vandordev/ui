@@ -13,13 +13,13 @@ export type InputProps = Omit<ComponentProps<"input">, "children"> & {
 };
 
 export const fieldSurfaceClassName =
-  "bg-background bg-linear-to-b from-white/10 to-black/10 dark:bg-input/30";
+  "bg-input/6 shadow-[inset_0_1px_2px_rgb(42_36_32/0.12),0_1px_0_rgb(255_255_255/0.7)] dark:bg-input/20 dark:shadow-[inset_0_1px_2px_rgb(0_0_0/0.5),0_1px_0_rgb(255_255_255/0.04)]";
 
 const floatingLabelClassName =
-  "pointer-events-none absolute top-1/2 left-3 z-10 max-w-[calc(100%-1.5rem)] origin-left -translate-y-1/2 truncate text-sm text-muted-foreground transition-[top,scale,color] duration-150 peer-focus:top-0 peer-focus:scale-75 peer-focus:text-foreground peer-autofill:top-0 peer-autofill:scale-75 peer-autofill:text-foreground data-[floating=true]:top-0 data-[floating=true]:scale-75 data-[floating=true]:text-foreground motion-reduce:transition-none";
+  "pointer-events-none absolute top-1/2 left-3 z-10 max-w-[calc(100%-1.5rem)] origin-left -translate-y-1/2 truncate text-sm text-muted-foreground transition-[top,scale,color] duration-(--motion-fast) peer-focus:top-0 peer-focus:scale-75 peer-focus:text-foreground peer-autofill:top-0 peer-autofill:scale-75 peer-autofill:text-foreground data-[floating=true]:top-0 data-[floating=true]:scale-75 data-[floating=true]:text-foreground motion-reduce:transition-none";
 
 const fieldClassName =
-  "h-9 w-full min-w-0 rounded-md border border-input px-3 text-sm text-foreground shadow-xs outline-none transition-[color,box-shadow] placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 motion-reduce:transition-none";
+  "h-9 w-full min-w-0 rounded-md border border-input px-3 text-sm text-foreground outline-none transition-[color,box-shadow] placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 motion-reduce:transition-none";
 
 const InputIcon = ({
   icon,
@@ -95,7 +95,7 @@ const InputOutline = ({
       icon && "pl-9"
     )}
   >
-    <legend className="invisible block h-3 overflow-hidden whitespace-nowrap p-0 text-[10.5px] leading-3 transition-[max-width] duration-150 motion-reduce:transition-none">
+    <legend className="invisible block h-3 overflow-hidden whitespace-nowrap p-0 text-[10.5px] leading-3 transition-[max-width] duration-(--motion-fast) motion-reduce:transition-none">
       <span className="px-1">{label}</span>
     </legend>
   </fieldset>

@@ -24,7 +24,9 @@ test("registry Button declares cn directly without a utils registry dependency",
     "cn",
     "motion",
   ]);
-  assert.deepEqual(item.registryDependencies ?? [], []);
+  assert.deepEqual(item.registryDependencies, [
+    "https://vandor-ui.vercel.app/r/motion-tokens.json",
+  ]);
   assert.ok(item.files.some((file) => file.path.endsWith("/loading-arc.tsx")));
 });
 
@@ -183,4 +185,54 @@ test("Base UI render can target a navigation link without nesting a button", () 
   assert.ok(html.includes('href="/docs"'));
   assert.ok(html.includes(">Browse</a>"));
   assert.ok(!html.includes("<button"));
+});
+
+const pressJiti = createJiti(__filename, {
+  alias: {
+    "@": process.cwd(),
+    "motion/react": require.resolve("./fixtures/motion-react-stub.cjs"),
+  },
+  fsCache: false,
+  jsx: { runtime: "automatic" },
+  moduleCache: false,
+});
+
+const motionStub = require("./fixtures/motion-react-stub.cjs").__motionStub;
+
+const renderPress = (props) => {
+  const { Button } = pressJiti("../registry/new-york/button.tsx");
+  const { motionTokens } = pressJiti("../registry/new-york/motion-tokens.ts");
+  motionStub.calls.length = 0;
+  renderToStaticMarkup(React.createElement(Button, props, "Save"));
+  return { call: motionStub.calls.at(-1), motionTokens, stub: motionStub };
+};
+
+test("Button presses by insetting its surface layer, not by scaling content", () => {
+  const { call, motionTokens } = renderPress({});
+  assert.deepEqual(call.whileTap, { "--press": 1 });
+  assert.deepEqual(call.transition, {
+    duration: motionTokens.fast,
+    ease: motionTokens.easeOut,
+  });
+  const { buttonVariants } = pressJiti("../registry/new-york/button.tsx");
+  const classes = buttonVariants();
+  assert.match(
+    classes,
+    /before:inset-x-\[calc\(var\(--press\)\*min\(4px,6%\)\)\]/
+  );
+  assert.match(classes, /\[--press:0\]/);
+  assert.match(classes, /duration-\(--motion-base\)/);
+  assert.doesNotMatch(classes, /bg-linear-to-b/);
+});
+
+test("disabled, loading and reduced-motion Buttons get no press feedback", () => {
+  assert.equal(renderPress({ disabled: true }).call.whileTap, undefined);
+  assert.equal(renderPress({ isLoading: true }).call.whileTap, undefined);
+  const { stub } = renderPress({});
+  stub.reducedMotion = true;
+  try {
+    assert.equal(renderPress({}).call.whileTap, undefined);
+  } finally {
+    stub.reducedMotion = false;
+  }
 });

@@ -29,6 +29,8 @@ import { cn } from "cn";
 import { motion, useReducedMotion } from "motion/react";
 import type { ComponentProps } from "react";
 
+import { motionTokens } from "./motion-tokens";
+
 export type CheckboxProps = Omit<
   ComponentProps<typeof CheckboxPrimitive.Root>,
   "children"
@@ -51,7 +53,7 @@ export const Checkbox = ({
       data-slot="checkbox"
       className={(state) =>
         cn(
-          "peer relative flex size-4 shrink-0 items-center justify-center rounded-[4px] border border-input outline-none transition-colors duration-150 motion-reduce:transition-none after:absolute after:-inset-x-3 after:-inset-y-2 focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 data-disabled:cursor-not-allowed data-disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 data-checked:border-primary data-checked:bg-primary data-checked:text-primary-foreground data-indeterminate:border-primary data-indeterminate:bg-primary data-indeterminate:text-primary-foreground dark:bg-input/30 dark:data-checked:bg-primary dark:data-indeterminate:bg-primary",
+          "peer relative flex size-4 shrink-0 items-center justify-center rounded-[4px] border border-input outline-none transition-colors duration-(--motion-fast) motion-reduce:transition-none after:absolute after:-inset-x-3 after:-inset-y-2 focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 data-disabled:cursor-not-allowed data-disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 data-checked:border-primary data-checked:bg-primary data-checked:text-primary-foreground data-indeterminate:border-primary data-indeterminate:bg-primary data-indeterminate:text-primary-foreground dark:bg-input/30 dark:data-checked:bg-primary dark:data-indeterminate:bg-primary",
           typeof className === "function" ? className(state) : className
         )
       }
@@ -61,7 +63,9 @@ export const Checkbox = ({
         data-slot="checkbox-indicator"
         render={(indicatorProps, state) => {
           const visible = state.checked || state.indeterminate;
-          const strokeDuration = visible ? 0.22 : 0.14;
+          const strokeDuration = visible
+            ? motionTokens.base
+            : motionTokens.fast;
           return (
             <span
               {...indicatorProps}
@@ -90,13 +94,14 @@ export const Checkbox = ({
                     }}
                     transition={{
                       d: {
-                        duration: shouldAnimate ? 0.18 : 0,
-                        ease: [0.22, 1, 0.36, 1],
+                        duration: shouldAnimate ? motionTokens.base : 0,
+                        ease: motionTokens.easeOut,
                       },
                       // Keep the stroke visible during withdrawal. Hide the
                       // round-cap dot only after the path has drawn back to zero.
                       opacity: {
-                        delay: shouldAnimate && !visible ? 0.14 : 0,
+                        delay:
+                          shouldAnimate && !visible ? motionTokens.fast : 0,
                         duration: 0,
                       },
                       pathLength: {

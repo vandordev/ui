@@ -667,6 +667,9 @@
     {
       "name": "checkbox",
       "type": "registry:ui",
+      "registryDependencies": [
+        "https://vandor-ui.vercel.app/r/motion-tokens.json"
+      ],
       "title": "Checkbox",
       "description": "A shadcn Base UI Checkbox with fluid Motion indicator transitions, mixed state, and reduced-motion support.",
       "dependencies": ["@base-ui/react@^1.8.0", "cn", "motion@^12.38.0"],
@@ -689,6 +692,9 @@
     {
       "name": "switch",
       "type": "registry:ui",
+      "registryDependencies": [
+        "https://vandor-ui.vercel.app/r/motion-tokens.json"
+      ],
       "title": "Switch",
       "description": "A shadcn Base UI Switch with smooth Motion thumb transitions and reduced-motion support.",
       "dependencies": ["@base-ui/react@^1.8.0", "cn", "motion@^12.38.0"],
@@ -873,6 +879,9 @@
     {
       "name": "select",
       "type": "registry:ui",
+      "registryDependencies": [
+        "https://vandor-ui.vercel.app/r/motion-tokens.json"
+      ],
       "title": "Select",
       "description": "A Base UI Select with smooth Motion-powered reveal and exit transitions and reduced-motion support.",
       "dependencies": ["@base-ui/react", "cn", "lucide-react", "motion"],
@@ -917,6 +926,9 @@
     {
       "name": "button",
       "type": "registry:ui",
+      "registryDependencies": [
+        "https://vandor-ui.vercel.app/r/motion-tokens.json"
+      ],
       "title": "Button",
       "description": "A shadcn-based Button with subtle press feedback powered by Motion, using the new-york style and Base UI primitives.",
       "cssVars": {
@@ -1216,6 +1228,9 @@
     {
       "name": "input",
       "type": "registry:ui",
+      "registryDependencies": [
+        "https://vandor-ui.vercel.app/r/motion-tokens.json"
+      ],
       "title": "Input",
       "description": "A native input with optional floating or static labels and icon adornments.",
       "dependencies": ["cn"],

@@ -15,6 +15,7 @@ import type {
 } from "react";
 
 import { FieldOutline } from "./field-outline";
+import { motionTokens } from "./motion-tokens";
 
 const PopupElement = ({
   nativeProps,
@@ -98,7 +99,7 @@ const SelectTrigger = ({
       data-slot="select-trigger"
       data-size={size}
       className={cn(
-        "flex w-fit cursor-pointer items-center justify-between gap-2 rounded-md border border-input bg-background bg-linear-to-b from-white/10 to-black/10 px-3 py-2 text-sm whitespace-nowrap outline-none transition-[background-color,border-color,box-shadow] duration-200 ease-out select-none hover:not-disabled:not-data-disabled:not-aria-disabled:bg-accent/50 focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 data-disabled:cursor-not-allowed aria-disabled:cursor-not-allowed aria-invalid:border-destructive aria-invalid:ring-destructive/20 data-[size=default]:h-9 data-[size=sm]:h-8 motion-reduce:transition-none [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
+        "relative isolate flex w-fit cursor-pointer items-center justify-between gap-2 rounded-md px-3 py-2 text-sm whitespace-nowrap outline-none select-none before:pointer-events-none before:absolute before:inset-x-[calc(var(--press)*min(4px,6%))] before:inset-y-[calc(var(--press)*min(1.5px,6%))] before:-z-10 before:rounded-[inherit] before:border before:border-input before:bg-input/6 before:shadow-[inset_0_1px_2px_rgb(42_36_32/0.12),0_1px_0_rgb(255_255_255/0.7)] before:transition-[background-color,border-color,box-shadow] before:duration-(--motion-base) before:ease-(--ease-out) dark:before:bg-input/20 dark:before:shadow-[inset_0_1px_2px_rgb(0_0_0/0.5),0_1px_0_rgb(255_255_255/0.04)] hover:not-disabled:not-data-disabled:not-aria-disabled:before:bg-accent/50 [--press:0] focus-visible:before:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 data-disabled:cursor-not-allowed aria-disabled:cursor-not-allowed aria-invalid:before:border-destructive aria-invalid:ring-destructive/20 data-[size=default]:h-9 data-[size=sm]:h-8 motion-reduce:before:transition-none [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
         className
       )}
       {...props}
@@ -107,23 +108,26 @@ const SelectTrigger = ({
           nativeProps={triggerProps}
           state={state}
           render={render}
-          animate={{ filter: "brightness(1)", scale: 1 }}
+          animate={{ "--press": 0, filter: "brightness(1)" }}
           whileTap={
             state.disabled ||
             state.readOnly ||
             triggerProps["aria-disabled"] === true ||
             triggerProps["aria-disabled"] === "true"
               ? undefined
-              : { filter: "brightness(0.9)", scale: reduceMotion ? 1 : 0.96 }
+              : { "--press": reduceMotion ? 0 : 1, filter: "brightness(0.9)" }
           }
-          transition={{ duration: reduceMotion ? 0 : 0.12, ease: "easeOut" }}
+          transition={{
+            duration: reduceMotion ? 0 : motionTokens.fast,
+            ease: motionTokens.easeOut,
+          }}
         >
           {triggerProps.children}
         </MotionTriggerElement>
       )}
     >
       {children}
-      <SelectPrimitive.Icon className="text-muted-foreground transition-transform duration-200 ease-out data-popup-open:rotate-180 motion-reduce:transition-none">
+      <SelectPrimitive.Icon className="text-muted-foreground transition-transform duration-(--motion-base) ease-(--ease-out) data-popup-open:rotate-180 motion-reduce:transition-none">
         <ChevronDownIcon aria-hidden="true" />
       </SelectPrimitive.Icon>
     </SelectPrimitive.Trigger>
@@ -183,8 +187,8 @@ const SelectContent = ({
               transition={{
                 duration:
                   (!animated || reduceMotion ? 0 : 1) *
-                  (state.open ? 0.18 : 0.12),
-                ease: [0.22, 1, 0.36, 1],
+                  (state.open ? motionTokens.base : motionTokens.fast),
+                ease: motionTokens.easeOut,
               }}
               onAnimationComplete={() => {
                 if (!state.open) {
@@ -429,7 +433,7 @@ const Select = <
           className={cn(
             "w-full",
             labelStyle === "floating" &&
-              "border-transparent shadow-none focus-visible:ring-0",
+              "before:border-transparent before:shadow-none focus-visible:ring-0",
             triggerProps?.className
           )}
           size={size}

@@ -162,3 +162,49 @@ test("Select playground code escapes placeholders and preserves size, animation 
   assert.ok(code.includes("<Select"));
   assert.ok(code.includes("data={items}"));
 });
+
+const pressJiti = createJiti(__filename, {
+  alias: {
+    "@": process.cwd(),
+    "motion/react": require.resolve("./fixtures/motion-react-stub.cjs"),
+  },
+  fsCache: false,
+  jsx: { runtime: "automatic" },
+  moduleCache: false,
+});
+const motionStub = require("./fixtures/motion-react-stub.cjs").__motionStub;
+
+const renderTriggerMotion = (props) => {
+  const { Select } = pressJiti("../registry/new-york/select.tsx");
+  motionStub.calls.length = 0;
+  const html = renderToStaticMarkup(
+    el(Select, {
+      "aria-label": "Fruit",
+      data: [{ label: "Apple", value: "apple" }],
+      ...props,
+    })
+  );
+  return { call: motionStub.calls.find((call) => "whileTap" in call), html };
+};
+
+test("Select trigger presses its surface layer with motion tokens", () => {
+  const { motionTokens } = pressJiti("../registry/new-york/motion-tokens.ts");
+  const { call, html } = renderTriggerMotion({});
+  assert.deepEqual(call.animate, { "--press": 0, filter: "brightness(1)" });
+  assert.deepEqual(call.whileTap, { "--press": 1, filter: "brightness(0.9)" });
+  assert.equal(call.transition.duration, motionTokens.fast);
+  assert.match(html, /\[--press:0\]/);
+  assert.match(
+    html,
+    /duration-\(--motion-base\) ease-\(--ease-out\) data-popup-open:rotate-180/
+  );
+});
+
+test("disabled Select and floating labels get no press feedback or doubled border", () => {
+  assert.equal(
+    renderTriggerMotion({ disabled: true }).call.whileTap,
+    undefined
+  );
+  const { html } = renderTriggerMotion({ label: "Fruit" });
+  assert.match(html, /before:border-transparent before:shadow-none/);
+});
