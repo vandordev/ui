@@ -30,30 +30,30 @@
       "color-destructive-text": "var(--destructive-text)"
     },
     "light": {
-      "success": "oklch(0.45 0.11 155)",
-      "success-foreground": "oklch(0.985 0 0)",
-      "success-text": "oklch(0.39 0.10 155)",
-      "info": "oklch(0.47 0.14 255)",
-      "info-foreground": "oklch(0.985 0 0)",
-      "info-text": "oklch(0.42 0.13 255)",
-      "warning": "oklch(0.80 0.15 80)",
-      "warning-foreground": "oklch(0.25 0.04 70)",
-      "warning-text": "oklch(0.42 0.09 70)",
-      "destructive-foreground": "oklch(0.985 0 0)",
-      "destructive-text": "oklch(0.48 0.18 27)"
+      "success": "#127535",
+      "success-foreground": "#ffffff",
+      "success-text": "#127535",
+      "info": "#1d4ed8",
+      "info-foreground": "#ffffff",
+      "info-text": "#1d4ed8",
+      "warning": "#955705",
+      "warning-foreground": "#ffffff",
+      "warning-text": "#955705",
+      "destructive-foreground": "#ffffff",
+      "destructive-text": "#b91c1c"
     },
     "dark": {
-      "success": "oklch(0.72 0.14 155)",
-      "success-foreground": "oklch(0.20 0.02 155)",
-      "success-text": "oklch(0.80 0.12 155)",
-      "info": "oklch(0.72 0.12 255)",
-      "info-foreground": "oklch(0.20 0.02 255)",
-      "info-text": "oklch(0.80 0.10 255)",
-      "warning": "oklch(0.80 0.15 80)",
-      "warning-foreground": "oklch(0.25 0.04 70)",
-      "warning-text": "oklch(0.84 0.12 80)",
-      "destructive-foreground": "oklch(0.20 0.02 27)",
-      "destructive-text": "oklch(0.80 0.13 27)"
+      "success": "#5fd28b",
+      "success-foreground": "#143222",
+      "success-text": "#5fd28b",
+      "info": "#86a9ff",
+      "info-foreground": "#18264a",
+      "info-text": "#86a9ff",
+      "warning": "#f2b552",
+      "warning-foreground": "#3a2a10",
+      "warning-text": "#f2b552",
+      "destructive-foreground": "#3d1717",
+      "destructive-text": "#ff8a8a"
     }
   },
   "type": "registry:ui"

@@ -1,0 +1,32 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "motion-tokens",
+  "title": "Motion Tokens",
+  "description": "Shared motion durations and easings as CSS variables plus a JS mirror for Motion. Installed automatically by components that animate.",
+  "files": [
+    {
+      "path": "registry/new-york/motion-tokens.ts",
+      "content": "// JS mirror of the --motion-* / --ease-* CSS variables (seconds), for Motion animations. Keep both in sync.\nexport const motionTokens = {\n  base: 0.2,\n  easeInOut: [0.65, 0, 0.35, 1],\n  easeOut: [0.22, 1, 0.36, 1],\n  fast: 0.12,\n  slow: 0.32,\n} as const;\n",
+      "type": "registry:ui"
+    }
+  ],
+  "cssVars": {
+    "light": {
+      "motion-fast": "120ms",
+      "motion-base": "200ms",
+      "motion-slow": "320ms",
+      "ease-out": "cubic-bezier(0.22, 1, 0.36, 1)",
+      "ease-in-out": "cubic-bezier(0.65, 0, 0.35, 1)"
+    }
+  },
+  "css": {
+    "@media (prefers-reduced-motion: reduce)": {
+      ":root": {
+        "--motion-fast": "0ms",
+        "--motion-base": "0ms",
+        "--motion-slow": "0ms"
+      }
+    }
+  },
+  "type": "registry:item"
+}

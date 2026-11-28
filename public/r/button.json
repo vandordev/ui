@@ -26,10 +26,10 @@
       "color-destructive-foreground": "var(--destructive-foreground)"
     },
     "light": {
-      "destructive-foreground": "oklch(0.985 0 0)"
+      "destructive-foreground": "#ffffff"
     },
     "dark": {
-      "destructive-foreground": "oklch(0.20 0.02 27)"
+      "destructive-foreground": "#3d1717"
     }
   },
   "type": "registry:ui"
