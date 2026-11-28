@@ -338,7 +338,7 @@ export const AppShell = ({
           <>
             <span
               aria-hidden="true"
-              className="flex size-5 shrink-0 items-center justify-center"
+              className="flex size-4 shrink-0 items-center justify-center"
             >
               {item.icon ?? item.label.slice(0, 1)}
             </span>
@@ -357,7 +357,7 @@ export const AppShell = ({
           "aria-current": item.active ? ("page" as const) : undefined,
           "aria-label": item.label,
           className: cn(
-            "h-10 w-full justify-start gap-3 overflow-hidden px-1.5",
+            "h-8 w-full justify-start gap-2 overflow-hidden px-2 text-xs max-md:h-10",
             item.active &&
               "bg-background text-foreground hover:bg-background hover:text-foreground dark:hover:bg-background"
           ),
