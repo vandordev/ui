@@ -108,14 +108,9 @@ export const DatePicker = (props: DatePickerProps) => {
           id={triggerId}
           disabled={disabled}
           aria-labelledby={`${triggerId}-label ${triggerId}-value`}
-          render={
-            <Button
-              variant="outline"
-              whileTap={motion ? { scale: 0.96 } : false}
-            />
-          }
+          render={<Button variant="outline" />}
           className={cn(
-            "inline-flex h-9 min-w-0 items-center justify-start gap-2 rounded-md border border-input bg-background px-3 text-sm font-normal shadow-xs outline-none hover:bg-accent focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 dark:bg-input/30",
+            "min-w-0 justify-start font-normal disabled:pointer-events-none",
             className
           )}
         >
@@ -154,7 +149,6 @@ export const DatePicker = (props: DatePickerProps) => {
             <Button
               type="button"
               variant="ghost"
-              whileTap={motion ? { scale: 0.96 } : false}
               className="m-2 mt-0 w-auto"
               onClick={() => {
                 selectDate();

@@ -11,7 +11,7 @@ export const appShellProps: Record<string, PropDefinition> = {
     defaultValue: "Required",
     description:
       "Brand shown in the default desktop sidebar header. name also labels the mobile drawer when sidebarHeader is absent. href turns the desktop brand into a link.",
-    type: "{ name: string; icon?: ReactNode; href?: string }",
+    type: "{ name: string; icon?: ReactNode; label?: ReactNode; href?: string }",
   },
   children: {
     defaultValue: "Required",
@@ -49,6 +49,12 @@ export const appShellProps: Record<string, PropDefinition> = {
       "Content after the navigation trigger and optional search button in the top header.",
     type: "ReactNode",
   },
+  inset: {
+    defaultValue: "false",
+    description:
+      'Content sits in a rounded panel on the sidebar surface. The desktop collapse toggle moves into the sidebar and search stays in the header. On desktop the panel scrolls instead of the window, so route scroll reset must target [data-scroll-restoration-id="app-shell-main"].',
+    type: "boolean",
+  },
   labels: {
     defaultValue: "English labels",
     description:
@@ -58,7 +64,7 @@ export const appShellProps: Record<string, PropDefinition> = {
   navigation: {
     defaultValue: "Required",
     description:
-      "Ordered navigation. Each item requires a unique id and label. Optional icon, href, onClick, active, disabled, dividerAfter and renderControl configure the item. An empty array is supported.",
+      "Ordered navigation. Each item requires a unique id and label. Optional icon, href, onClick, active, disabled, dividerAfter, renderControl and tooltip configure the item. Set tooltip: false for non-interactive renderControl rows such as headings, so the collapsed rail shows no tooltip. An empty array is supported.",
     type: "readonly AppShellNavigationItem[]",
   },
   navigationContext: {
@@ -93,7 +99,7 @@ export const appShellProps: Record<string, PropDefinition> = {
   showHeader: {
     defaultValue: "true",
     description:
-      "Show the topbar. Headerless mode retains sidebar controls and a right-side mobile drawer; header/actions/search UI is hidden, not relocated.",
+      "Show the topbar. With a topbar the desktop collapse toggle sits in the header; headerless mode moves it into the sidebar identity row and uses a right-side mobile drawer. Header/actions/search UI is hidden, not relocated.",
     type: "boolean",
   },
   sidebarFooter: {

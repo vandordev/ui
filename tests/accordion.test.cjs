@@ -72,7 +72,12 @@ test("Accordion icon controls reproduce the preview and portable stories wire th
     const artifact = JSON.parse(readFileSync(`public/r/${name}.json`, "utf-8"));
     const item = registry.items.find((entry) => entry.name === name);
     assert.deepEqual(artifact.dependencies ?? [], item.dependencies ?? []);
-    assert.deepEqual(artifact.registryDependencies ?? [], []);
+    assert.deepEqual(
+      artifact.registryDependencies ?? [],
+      name.endsWith("-stories")
+        ? []
+        : ["https://vandor-ui.vercel.app/r/motion-tokens.json"]
+    );
     for (const file of artifact.files) {
       assert.equal(file.content, readFileSync(file.path, "utf-8"));
       assert.equal(file.target, undefined);

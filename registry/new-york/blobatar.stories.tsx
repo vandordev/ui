@@ -9,6 +9,7 @@ const meta = {
     blobatar: { control: false },
     followPointer: { control: "boolean" },
     name: { control: "text" },
+    pointerSettle: { control: "number" },
     pointerTravel: { control: { max: 4, min: 1, step: 0.5, type: "range" } },
     ref: { control: false },
     size: { control: { max: 128, min: 24, step: 1, type: "range" } },
@@ -32,7 +33,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 export const Playground: Story = {};
 export const PointerTracking: Story = {
-  args: { followPointer: true, size: 128 },
+  args: { followPointer: true, pointerSettle: 90, size: 128 },
 };
 export const Sizes: Story = {
   argTypes: { size: { control: false } },

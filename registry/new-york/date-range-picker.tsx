@@ -210,7 +210,6 @@ export const DateRangePicker = (props: DateRangePickerProps) => {
   const canApply =
     !blocked && (clearedDraft || isSelectableDateRange(draft, disabledDates));
   const shownValue = getShownValue(committed, dateFormat, locale, placeholder);
-  const whileTap = motion ? { scale: 0.96 } : false;
 
   return (
     <div data-slot="date-range-picker" className="grid min-w-0 gap-1.5">
@@ -226,9 +225,9 @@ export const DateRangePicker = (props: DateRangePickerProps) => {
           id={triggerId}
           disabled={disabled}
           aria-labelledby={`${triggerId}-label ${triggerId}-value`}
-          render={<Button variant="outline" whileTap={whileTap} />}
+          render={<Button variant="outline" />}
           className={cn(
-            "inline-flex h-9 min-w-0 items-center justify-start gap-2 rounded-md border border-input bg-background px-3 text-sm font-normal shadow-xs outline-none hover:bg-accent focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 dark:bg-input/30",
+            "min-w-0 justify-start font-normal disabled:pointer-events-none",
             className
           )}
         >
@@ -258,7 +257,6 @@ export const DateRangePicker = (props: DateRangePickerProps) => {
                     type="button"
                     variant="ghost"
                     size="sm"
-                    whileTap={whileTap}
                     className="justify-start whitespace-nowrap"
                     disabled={blocked}
                     onClick={() => {
@@ -304,7 +302,6 @@ export const DateRangePicker = (props: DateRangePickerProps) => {
               <Button
                 type="button"
                 variant="ghost"
-                whileTap={whileTap}
                 disabled={blocked}
                 onClick={() => {
                   if (blocked) {
@@ -320,7 +317,6 @@ export const DateRangePicker = (props: DateRangePickerProps) => {
             <Button
               type="button"
               variant="outline"
-              whileTap={whileTap}
               onClick={() => setOpen(false)}
             >
               {cancelLabel}
@@ -328,7 +324,6 @@ export const DateRangePicker = (props: DateRangePickerProps) => {
             <Button
               type="button"
               disabled={!canApply}
-              whileTap={whileTap}
               onClick={() => {
                 if (!canApply) {
                   return;

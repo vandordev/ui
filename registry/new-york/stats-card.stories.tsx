@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { Activity, CircleCheck, Pause, Wallet } from "lucide-react";
 import { useState } from "react";
+import { expect, userEvent, waitFor, within } from "storybook/test";
 
 import { StatsCard } from "./stats-card";
 import type { StatsCardProps } from "./stats-card";
@@ -174,4 +175,45 @@ const UpdatingExample = (args: StatsCardProps) => {
 export const UpdatingValues: Story = {
   argTypes: { items: { control: false } },
   render: (args) => <UpdatingExample {...args} />,
+};
+
+/** A card that mounts with no value shows the final value once data arrives, in both motion modes. */
+export const MissingThenValue: Story = {
+  argTypes: { items: { control: false } },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await userEvent.click(canvas.getByRole("button", { name: "Load value" }));
+    // Visible (non sr-only) value: the plain span in reduced motion, the animated span otherwise.
+    const visible = () =>
+      [...(canvasElement.querySelector("dd > div")?.children ?? [])]
+        .filter((node) => !node.classList.contains("sr-only"))
+        .map((node) => node.textContent)
+        .join("");
+    await waitFor(() => expect(visible()).toBe("1.248"), { timeout: 2000 });
+  },
+  render: function MissingThenValueExample(args) {
+    const [target, setTarget] = useState<number | null>(null);
+    return (
+      <div className="flex flex-col gap-4">
+        <StatsCard
+          {...args}
+          items={[
+            {
+              icon: Wallet,
+              key: "late",
+              title: "Late value",
+              value: { target },
+            },
+          ]}
+        />
+        <button
+          type="button"
+          className="w-fit rounded-md border border-border px-3 py-1 text-sm"
+          onClick={() => setTarget(1248)}
+        >
+          Load value
+        </button>
+      </div>
+    );
+  },
 };

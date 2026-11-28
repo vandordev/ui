@@ -51,7 +51,10 @@ const EmptyMedia = ({
 const EmptyTitle = ({ className, ...props }: React.ComponentProps<"div">) => (
   <div
     data-slot="empty-title"
-    className={cn("text-sm font-medium tracking-tight", className)}
+    className={cn(
+      "text-lg leading-snug font-semibold tracking-tight",
+      className
+    )}
     {...props}
   />
 );

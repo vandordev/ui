@@ -33,6 +33,12 @@ test("Tabs artifacts, stories and generated demos compile with a divergent UI al
         artifact.files[0].content
       );
     }
+    // Registry dependency installed next to Tabs by the CLI.
+    writeFileSync(
+      path.join(ui, "motion-tokens.ts"),
+      JSON.parse(readFileSync("public/r/motion-tokens.json", "utf-8")).files[0]
+        .content
+    );
     const { getTabsCode, getTabsDefaults } = createJiti(__filename, {
       alias: { "@": project },
       fsCache: false,

@@ -20,7 +20,7 @@ import { PageContainer } from "@/components/ui/page-container";
 </main>;
 ```
 
-PageContainer controls the width of page content and applies responsive padding: 16px below `sm`, 24px from `sm`, and 48px from `lg`. It is not an app shell or Card: it adds no background, border, shadow, header, sidebar, height, or scrolling behavior.
+PageContainer controls the width of page content and applies responsive padding: 16px below `sm`, 24px from `sm`, and 40px horizontal / 32px vertical from `lg`. It is full width by default. It is not an app shell or Card: it adds no background, border, shadow, header, sidebar, height, or scrolling behavior.
 
 ## Examples
 
@@ -30,7 +30,7 @@ PageContainer controls the width of page content and applies responsive padding:
   <PageContainerDemo />
 </ComponentPreview>
 
-The default `lg` caps the outer width at 72rem. Use `sm` (42rem) for focused content, `md` (56rem) for settings, or `xl` (80rem) for wider pages. These are fixed maximum widths, not viewport breakpoints, and include the horizontal gutters under Tailwind's border-box reset. Sizes larger than a preview's available width can look identical.
+The default `full` has no width cap. Pass `size` to cap reading-heavy pages: `sm` (42rem) for focused content, `md` (56rem) for forms and settings, `lg` (72rem) or `xl` (80rem) for wider pages. These are fixed maximum widths, not viewport breakpoints, and include the horizontal gutters under Tailwind's border-box reset. Sizes larger than a preview's available width can look identical.
 
 ### Full-width content
 
@@ -41,13 +41,17 @@ The default `lg` caps the outer width at 72rem. Use `sm` (42rem) for focused con
   <PageContainerFullDemo />
 </ComponentPreview>
 
-`size="full"` removes the width cap but keeps the padding. Use it for dashboards and wide tables, or when content should sit equally far from the sidebar and header. With capped sizes, horizontal centering can add extra space on the left and right even though the padding is equal. The example owns its table's horizontal scrolling; PageContainer never clips content or installs an overflow policy.
+`size="full"` (the default) has no width cap but keeps the padding. Use it for dashboards and wide tables, or when content should sit equally far from the sidebar and header. With capped sizes, horizontal centering can add extra space on the left and right even though the padding is equal. The example owns its table's horizontal scrolling; PageContainer never clips content or installs an overflow policy.
 
 ### Padding and overrides
 
-Padding on every side is 1rem below 640px, 1.5rem from 640px, and 2rem from 1024px with Tailwind's default spacing and breakpoints (`p-4 sm:p-6 lg:p-8`). It follows your Tailwind configuration. Avoid adding page padding on a parent unless you want that extra inset.
+Padding is 1rem on every side below 640px, 1.5rem from 640px, and from 1024px 2.5rem horizontally and 2rem vertically with Tailwind's default spacing and breakpoints (`p-4 sm:p-6 lg:px-10 lg:py-8`). It follows your Tailwind configuration. Avoid adding page padding on a parent unless you want that extra inset.
 
 To remove all padding at every breakpoint, use `className="p-0 sm:p-0 lg:p-0"`. To remove only vertical padding, use `className="py-0 sm:py-0 lg:py-0"`; horizontal-only overrides work the same way with `px-*`. A base class alone does not override responsive classes. `className="max-w-5xl"` overrides the selected width cap. Existing pages that supplied their own vertical spacing may need those classes removed or adjusted.
+
+### Migration
+
+The default `size` changed from `lg` to `full`, and large-screen padding changed from `lg:p-12` to `lg:px-10 lg:py-8`. Pass `size="lg"` to keep the previous 72rem cap.
 
 ### Consumer setup and optional stories
 

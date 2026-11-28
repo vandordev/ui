@@ -158,7 +158,12 @@ test("StatsCard artifacts preserve source and stories remain optional", () => {
     const artifact = JSON.parse(readFileSync(`public/r/${name}.json`, "utf-8"));
     assert.equal(artifact.type, item.type);
     assert.deepEqual(artifact.dependencies ?? [], item.dependencies ?? []);
-    assert.deepEqual(artifact.registryDependencies ?? [], []);
+    assert.deepEqual(
+      artifact.registryDependencies ?? [],
+      name.endsWith("-stories")
+        ? []
+        : ["https://vandor-ui.vercel.app/r/motion-tokens.json"]
+    );
     assert.equal(artifact.files.length, item.files.length);
     for (const file of artifact.files) {
       assert.equal(file.target, undefined);
@@ -192,7 +197,7 @@ test("StatsCard generated demos and distributed stories typecheck against artifa
   );
   const base = path.join(process.cwd(), "tests/.virtual-stats-card-consumer");
   const sources = new Map();
-  for (const name of ["stats-card", "stats-card-stories"]) {
+  for (const name of ["motion-tokens", "stats-card", "stats-card-stories"]) {
     const artifact = JSON.parse(readFileSync(`public/r/${name}.json`, "utf-8"));
     for (const file of artifact.files) {
       sources.set(path.join(base, path.basename(file.path)), file.content);

@@ -42,6 +42,8 @@ import type {
   WeekNumberProps,
 } from "react-day-picker";
 
+import { motionTokens } from "./motion-tokens";
+
 type NavigationVariant =
   | "default"
   | "secondary"
@@ -63,7 +65,7 @@ const navigationVariants: Record<NavigationVariant, string> = {
     "border border-input bg-secondary text-secondary-foreground hover:bg-secondary/80",
 };
 const calendarButtonClasses =
-  "inline-flex shrink-0 cursor-pointer items-center justify-center rounded-md text-sm outline-none transition-colors duration-150 motion-reduce:transition-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0";
+  "inline-flex shrink-0 cursor-pointer items-center justify-center rounded-md text-sm outline-none transition-colors duration-(--motion-fast) motion-reduce:transition-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0";
 
 type CalendarProps = DayPickerProps & {
   buttonVariant?: NavigationVariant;
@@ -104,8 +106,8 @@ const CalendarMonth = ({
       node,
       { opacity: [0.65, 1], x: [direction * 8, 0] },
       {
-        duration: 0.2,
-        ease: [0.22, 1, 0.36, 1],
+        duration: motionTokens.base,
+        ease: motionTokens.easeOut,
       }
     );
     return () => {
@@ -159,7 +161,7 @@ const CalendarNativeButton = ({
           ? { scale: 0.96 }
           : undefined
       }
-      transition={{ duration: 0.12, ease: "easeOut" }}
+      transition={{ duration: motionTokens.fast, ease: motionTokens.easeOut }}
     />
   );
 };
@@ -363,8 +365,8 @@ const CalendarDayButton = ({
           scale: single || endpoint || !enabled || reduced ? 1 : 0.92,
         }}
         transition={{
-          duration: enabled && !reduced ? 0.16 : 0,
-          ease: [0.22, 1, 0.36, 1],
+          duration: enabled && !reduced ? motionTokens.fast : 0,
+          ease: motionTokens.easeOut,
         }}
         className="pointer-events-none absolute inset-0 -z-10 rounded-[inherit] bg-primary"
       />

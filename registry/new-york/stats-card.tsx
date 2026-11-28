@@ -1,6 +1,5 @@
 "use client";
 
-// Adapted from Valcentra's StatsCard. Uses local supporting styles, not website UI.
 import { cn } from "cn";
 import type { LucideIcon } from "lucide-react";
 import {
@@ -13,6 +12,8 @@ import {
 import { useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
 
+// Adapted from Zenith's StatsCard. Uses local supporting styles, not website UI.
+import { motionTokens } from "./motion-tokens";
 import { StatsCardBadge } from "./stats-card-badge";
 import type { StatsCardBadgeVariant } from "./stats-card-badge";
 import { getStatsCardLayout } from "./stats-card-layout";
@@ -72,6 +73,8 @@ const AnimatedStatsValue = ({
   useEffect(() => {
     if (target === null) {
       motionValue.set(0);
+      // The mount pass is over even without a value, so a later target is set directly.
+      hasStarted.current = true;
       setHasMounted(true);
       return;
     }
@@ -81,13 +84,16 @@ const AnimatedStatsValue = ({
       setHasMounted(true);
       return;
     }
-    if (!hasStarted.current) {
-      motionValue.set(0);
-      hasStarted.current = true;
+    if (hasStarted.current) {
+      // Count-up runs once on mount; later data changes never animate.
+      motionValue.set(target);
+      return;
     }
+    motionValue.set(0);
+    hasStarted.current = true;
     const controls = animate(motionValue, target, {
-      duration: 1.2,
-      ease: "easeOut",
+      duration: motionTokens.slow,
+      ease: motionTokens.easeOut,
     });
     setHasMounted(true);
     return () => controls.stop();
@@ -169,7 +175,7 @@ export const StatsCard = ({ ariaLabel, items, className }: StatsCardProps) => {
                     {item.title}
                   </dt>
                   <dd className="min-w-0">
-                    <div className="text-2xl font-semibold tracking-tight tabular-nums wrap-anywhere">
+                    <div className="text-2xl leading-tight font-semibold tracking-tight tabular-nums wrap-anywhere">
                       <StatsValue value={item.value} />
                     </div>
                     {(hasCaption || item.badge) && (

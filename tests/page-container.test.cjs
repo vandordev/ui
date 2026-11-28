@@ -58,18 +58,18 @@ test("PageContainer controls generate the same markup as the typed preview and r
   defaults.children = "Changed";
   defaults.size = "full";
   assert.equal(getPageContainerDefaults().children, "Page content");
-  assert.equal(getPageContainerDefaults().size, "lg");
+  assert.equal(getPageContainerDefaults().size, "full");
 });
 
-test("PageContainer defaults to equal responsive padding and full size removes only the width cap", () => {
+test("PageContainer defaults to full width with responsive padding", () => {
   const { PageContainer } = jiti("../registry/new-york/page-container.tsx");
   for (const size of [undefined, "full"]) {
     const element = PageContainer({ size });
     const classes = element.props.className.split(/\s+/);
-    for (const name of ["mx-auto", "p-4", "sm:p-6", "lg:p-12"]) {
+    for (const name of ["mx-auto", "p-4", "sm:p-6", "lg:px-10", "lg:py-8"]) {
       assert.ok(classes.includes(name), `Missing layout class: ${name}`);
     }
-    assert.ok(classes.includes(size === "full" ? "max-w-none" : "max-w-6xl"));
+    assert.ok(classes.includes("max-w-none"));
   }
 });
 
@@ -99,7 +99,7 @@ test("PageContainer preserves native props and ref and lets callers override lay
   assert.match(element.props.className, /max-w-none/);
   assert.doesNotMatch(
     element.props.className,
-    /max-w-6xl|\bp-4\b|sm:p-6|lg:p-12/
+    /max-w-6xl|\bp-4\b|sm:p-6|lg:px-10|lg:py-8/
   );
 });
 
@@ -133,7 +133,7 @@ test("PageContainer artifacts remain stories-free and portable stories compose s
     renderToStaticMarkup(stories.Playground({ size: "sm" })),
     /max-w-2xl/
   );
-  for (const name of ["Sizes", "FullWidth", "LongContent"]) {
+  for (const name of ["Sizes", "Constrained", "LongContent"]) {
     assert.match(
       renderToStaticMarkup(stories[name]()),
       /data-slot="page-container"/

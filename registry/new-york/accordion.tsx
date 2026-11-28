@@ -9,11 +9,13 @@ import { motion, useReducedMotion } from "motion/react";
 import { createContext, useContext, useEffect, useRef, useState } from "react";
 import type { ComponentProps, ReactNode } from "react";
 
+import { motionTokens } from "./motion-tokens";
+
 const panelContext = createContext({
   hiddenUntilFound: false,
   keepMounted: false,
 });
-const transition = { duration: 0.24, ease: [0.22, 1, 0.36, 1] as const };
+const transition = { duration: motionTokens.base, ease: motionTokens.easeOut };
 
 const PanelElement = ({
   nativeProps,

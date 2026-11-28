@@ -52,6 +52,12 @@ export const pageHeaderProps = {
       "Page heading rendered as an h1. This is not the native header title attribute.",
     type: "string",
   },
+  titleAs: {
+    defaultValue: '"h1"',
+    description:
+      'Heading element. Use "h2" below an existing page heading, or "div" for an illustrative header (such as a decorative product mock) that must not add a heading.',
+    type: '"h1" | "h2" | "div"',
+  },
 } satisfies Record<string, PropDefinition>;
 
 export const pageHeaderPlaygroundDefinitions = {

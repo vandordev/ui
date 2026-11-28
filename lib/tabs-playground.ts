@@ -140,6 +140,12 @@ export const tabsProps = {
       "Tab-bar direction. Panel mode also controls keyboard navigation and panel placement.",
     type: '"horizontal" | "vertical"',
   },
+  size: {
+    defaultValue: '"default"',
+    description:
+      "Trigger density. sm uses a compact height, padding and 14px icons for toolbars and secondary panels.",
+    type: '"default" | "sm"',
+  },
   value: {
     defaultValue: "Not set",
     description:

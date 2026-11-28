@@ -23,11 +23,13 @@ export type BlobatarProps = Omit<React.ComponentProps<"span">, "children"> & {
   alt?: string;
   /** Width and height in pixels. Explicit style can override them. */
   size?: number;
-  /** Follow a fine pointer. Requires motion.css and gaze.css; forces inline SVG. */
+  /** Follow a fine pointer. Forces inline SVG. */
   followPointer?: boolean;
   /** Eye excursion in SVG viewBox units, not screen pixels. */
   pointerTravel?: number;
-  /** Generator options. Motion requires blobatar/motion.css. */
+  /** Gaze settling time in milliseconds. */
+  pointerSettle?: number;
+  /** Generator options. */
   blobatar?: BlobatarAppearance;
 };
 
@@ -38,6 +40,7 @@ export const Blobatar = ({
   size = 40,
   followPointer = false,
   pointerTravel = 3,
+  pointerSettle,
   blobatar,
   className,
   style,
@@ -45,6 +48,7 @@ export const Blobatar = ({
 }: BlobatarProps) => {
   const { ref: gazeRef } = useGaze({
     lookAt: followPointer ? "pointer" : null,
+    settle: pointerSettle,
     travel: pointerTravel,
   });
   return (

@@ -30,6 +30,7 @@ const meta = {
     keepMounted: { control: "boolean" },
     onValueChange: { control: false },
     orientation: { control: "select", options: ["horizontal", "vertical"] },
+    size: { control: "select", options: ["default", "sm"] },
     value: { control: false },
     variant: { control: "select", options: ["underline", "pill", "segmented"] },
   },
@@ -52,6 +53,10 @@ type Story = StoryObj<typeof meta>;
 export const Playground: Story = {};
 export const Pill: Story = { args: { variant: "pill" } };
 export const Segmented: Story = { args: { variant: "segmented" } };
+/** Compact trigger for dense bars such as the dashboard header. */
+export const SegmentedSmall: Story = {
+  args: { size: "sm", variant: "segmented" },
+};
 export const Vertical: Story = { args: { orientation: "vertical" } };
 export const RTL: Story = { args: { dir: "rtl" } };
 export const WithoutMotion: Story = { args: { animated: false } };

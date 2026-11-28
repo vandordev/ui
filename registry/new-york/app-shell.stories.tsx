@@ -19,6 +19,7 @@ const meta = {
     collapsed: { control: "boolean" },
     defaultCollapsed: { control: false },
     header: { control: false },
+    inset: { control: "boolean" },
     navigation: { control: false },
     navigationContext: { control: false },
     navigationLabel: { control: "text" },
@@ -384,4 +385,120 @@ export const ReducedMotion: Story = {
     },
   },
   render: Hierarchy.render,
+};
+export const HeaderlessControlled: Story = {
+  ...Controlled,
+  args: { showHeader: false },
+};
+export const HeaderlessCustomHeader: Story = {
+  ...WorkspaceAndAccount,
+  args: { showHeader: false },
+};
+export const HeaderlessLongContent: Story = {
+  ...LongContent,
+  args: { ...LongContent.args, showHeader: false },
+};
+
+const contextItems = [
+  { active: true, icon: <FolderIcon />, id: "overview", label: "Overview" },
+  { icon: <SettingsIcon />, id: "settings", label: "Settings" },
+];
+const ContextShell = ({
+  title,
+  ...args
+}: React.ComponentProps<typeof AppShell> & { title: string }) => {
+  const [inside, setInside] = useState(true);
+  return (
+    <AppShell
+      {...args}
+      navigation={
+        inside
+          ? contextItems
+          : [
+              {
+                active: true,
+                icon: <BotIcon />,
+                id: "orgs",
+                label: "Organization",
+                onClick: () => setInside(true),
+              },
+            ]
+      }
+      navigationContext={{
+        depth: inside ? 1 : 0,
+        key: inside ? "organization" : "global",
+      }}
+      sidebarContext={
+        inside
+          ? {
+              back: {
+                label: "All organizations",
+                render: ({ collapsed }) => (
+                  <Button
+                    variant="ghost"
+                    size={collapsed ? "icon" : "sm"}
+                    aria-label="All organizations"
+                    className={collapsed ? undefined : "-ml-2"}
+                    onClick={() => setInside(false)}
+                  >
+                    <ArrowLeftIcon aria-hidden="true" />
+                    {!collapsed && "All organizations"}
+                  </Button>
+                ),
+              },
+              title,
+            }
+          : undefined
+      }
+    >
+      <div className="p-4 sm:p-6 lg:px-10 lg:py-8">
+        <p className="mt-4 text-sm text-muted-foreground">
+          Organization content.
+        </p>
+      </div>
+    </AppShell>
+  );
+};
+export const ContextPanel: Story = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "Back control slides to the global panel (reverse); selecting Organization enters again (forward).",
+      },
+    },
+  },
+  render: (args) => <ContextShell {...args} title="Acme Store" />,
+};
+export const ContextPanelCollapsed: Story = {
+  args: { collapsed: true },
+  render: (args) => <ContextShell {...args} title="Acme Store" />,
+};
+export const ContextPanelLongTitle: Story = {
+  render: (args) => (
+    <ContextShell
+      {...args}
+      title="International Consolidated Trading Organization of the Northern Region"
+    />
+  ),
+};
+
+/** Linear-style: content in a rounded panel on the sidebar surface; toggle lives in the sidebar, search in the header. */
+export const Inset: Story = { ...NavigationAndSearch, args: { inset: true } };
+export const InsetCollapsed: Story = {
+  ...NavigationAndSearch,
+  args: { defaultCollapsed: true, inset: true },
+};
+/** The panel, not the window, scrolls on desktop; the slim header stays put. */
+export const InsetLongContent: Story = {
+  ...LongContent,
+  args: { ...LongContent.args, inset: true },
+};
+export const InsetCustomHeader: Story = {
+  ...WorkspaceAndAccount,
+  args: { inset: true },
+};
+export const InsetMobile: Story = {
+  ...Inset,
+  globals: { viewport: { isRotated: false, value: "mobile1" } },
 };

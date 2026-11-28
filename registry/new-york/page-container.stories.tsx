@@ -9,7 +9,7 @@ const meta = {
     ref: { control: false },
     size: { control: "select", options: ["sm", "md", "lg", "xl", "full"] },
   },
-  args: { children: "Page content", size: "lg" },
+  args: { children: "Page content", size: "full" },
   component: PageContainer,
   parameters: { layout: "fullscreen" },
   render: ({ children, ...args }) => (
@@ -25,7 +25,8 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
-export const FullWidth: Story = { args: { size: "full" } };
+/** Full width is the default; constrain reading-heavy pages such as forms. */
+export const Constrained: Story = { args: { size: "md" } };
 export const LongContent: Story = {
   args: {
     children:

@@ -77,6 +77,12 @@ export const blobatarProps = {
       "Stable identity for local generation. NFC-normalized, trimmed, and lowercased by default.",
     type: "string",
   },
+  pointerSettle: {
+    defaultValue: "Library default",
+    description:
+      "Smoothing of the eyes' pursuit of the pointer, frame-rate independent. 0 removes smoothing. Only used when followPointer is enabled.",
+    type: "number",
+  },
   pointerTravel: {
     control: {
       enabledBy: "followPointer",

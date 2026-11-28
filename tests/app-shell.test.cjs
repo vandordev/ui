@@ -140,8 +140,12 @@ test("AppShell desktop toggle stays beside the brand or workspace header and exp
         row.textContent.includes(sidebarHeader ? "Workspace" : "Acme"),
         "Sidebar header keeps the identity"
       );
-      const toggle = row.querySelector('[aria-label="Collapse sidebar"]');
-      assert.ok(Boolean(toggle), "Desktop toggle belongs in the identity row");
+      // With a topbar the toggle sits in the header; headerless shells move it into the identity row.
+      const owner = showHeader
+        ? host.querySelector('[data-slot="app-shell-header"]')
+        : row;
+      const toggle = owner.querySelector('[aria-label="Collapse sidebar"]');
+      assert.ok(Boolean(toggle), "Desktop toggle belongs to its owner row");
       assert.ok(
         toggle.closest("a") === null,
         "Toggle must not be nested in a brand link"
@@ -152,7 +156,7 @@ test("AppShell desktop toggle stays beside the brand or workspace header and exp
       );
       await render({ collapsed: true, showHeader, sidebarHeader });
       assert.ok(
-        Boolean(sidebar.querySelector('[aria-label="Expand sidebar"]')),
+        Boolean(host.querySelector('[aria-label="Expand sidebar"]')),
         "Compact rail retains its expand control"
       );
     }
@@ -203,10 +207,9 @@ test("AppShell linked brand remains independently available in the collapsed sid
       "Collapsing must not remove the brand destination"
     );
     assert.equal(link.getAttribute("aria-label"), "Acme");
-    assert.ok(
-      Boolean(sidebar.querySelector('[aria-label="Expand sidebar"]')),
-      "Brand link is separate from expansion"
-    );
+    const expand = host.querySelector('[aria-label="Expand sidebar"]');
+    assert.ok(Boolean(expand), "Brand link is separate from expansion");
+    assert.ok(!link.contains(expand), "Expansion is not inside the brand link");
     assert.ok(
       link.querySelector("button") === null,
       "Brand link must not wrap the toggle"

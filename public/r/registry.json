@@ -28,6 +28,7 @@
       "description": "Responsive application layout with animated icon-rail collapse, contextual navigation transitions and a mobile drawer.",
       "dependencies": ["cn@^0.4.0", "lucide-react", "motion@^12.38.0"],
       "registryDependencies": [
+        "https://vandor-ui.vercel.app/r/motion-tokens.json",
         "https://vandor-ui.vercel.app/r/button.json",
         "https://vandor-ui.vercel.app/r/drawer.json",
         "https://vandor-ui.vercel.app/r/dropdown.json",
@@ -173,6 +174,9 @@
     {
       "name": "tabs",
       "type": "registry:ui",
+      "registryDependencies": [
+        "https://vandor-ui.vercel.app/r/motion-tokens.json"
+      ],
       "title": "Tabs",
       "description": "Item-based panels and router-native navigation with smooth Motion indicators and three variants.",
       "dependencies": ["@base-ui/react@^1.8.0", "cn@^0.4.0", "motion@^12.38.0"],
@@ -530,6 +534,9 @@
     {
       "name": "stats-card",
       "type": "registry:ui",
+      "registryDependencies": [
+        "https://vandor-ui.vercel.app/r/motion-tokens.json"
+      ],
       "title": "StatsCard",
       "description": "A responsive statistics group with animated numbers, exact display values, captions, and badges.",
       "dependencies": ["cn", "lucide-react", "motion@^12.38.0"],
@@ -878,6 +885,9 @@
     {
       "name": "accordion",
       "type": "registry:ui",
+      "registryDependencies": [
+        "https://vandor-ui.vercel.app/r/motion-tokens.json"
+      ],
       "title": "Accordion",
       "description": "A Base UI Accordion with Motion-powered height, fade, and chevron transitions and reduced-motion support.",
       "dependencies": ["@base-ui/react", "cn", "lucide-react", "motion"],
@@ -1434,6 +1444,9 @@
     {
       "name": "calendar",
       "type": "registry:ui",
+      "registryDependencies": [
+        "https://vandor-ui.vercel.app/r/motion-tokens.json"
+      ],
       "title": "Calendar",
       "description": "A keyboard-accessible calendar with single, multiple, and range selection.",
       "dependencies": [

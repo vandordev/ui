@@ -7,7 +7,15 @@ import { motion, useReducedMotion } from "motion/react";
 import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import type { ComponentProps, ReactElement, ReactNode, RefObject } from "react";
 
+import { motionTokens } from "./motion-tokens";
+
 type TabsVariant = "underline" | "pill" | "segmented";
+// Segmented ≈ --radius-sm (12.8px rounded-lg minus the 4px list padding), concentric with the list.
+const indicatorRadius: Record<TabsVariant, number> = {
+  pill: 6,
+  segmented: 9,
+  underline: 0,
+};
 
 interface TabsPanelItem<Value extends string = string> {
   value: Value;
@@ -34,6 +42,8 @@ type TabsCommonProps = Omit<
   "children" | "defaultValue" | "ref"
 > & {
   variant?: TabsVariant;
+  /** `sm` is the compact trigger for dense bars, such as an app header. */
+  size?: "default" | "sm";
   orientation?: "horizontal" | "vertical";
   animated?: boolean;
   listClassName?: string;
@@ -68,7 +78,12 @@ type TabsProps<Value extends string = string> =
   | TabsPanelProps<Value>
   | TabsNavigationProps;
 
-const transition = { duration: 0.24, ease: [0.22, 1, 0.36, 1] as const };
+const transition = { duration: motionTokens.base, ease: motionTokens.easeOut };
+
+// Overflowing tabs scroll sideways. A thin bar keeps the height jump small when it appears in a narrow
+// or resizing container (a classic bar adds ~15px and arrows); wheel, touch and keyboard still scroll.
+const scrollerClassName =
+  "max-w-full overflow-x-auto overflow-y-hidden p-1 [scrollbar-width:thin]";
 
 const listClasses = (variant: TabsVariant, vertical: boolean) =>
   cn(
@@ -82,10 +97,19 @@ const listClasses = (variant: TabsVariant, vertical: boolean) =>
     variant === "segmented" && "gap-1 rounded-lg bg-muted p-1"
   );
 
-const triggerClasses = (variant: TabsVariant) =>
+const triggerClasses = (
+  variant: TabsVariant,
+  size: "default" | "sm" = "default"
+) =>
   cn(
-    "relative inline-flex min-h-9 shrink-0 items-center justify-center gap-2 px-3 py-2 text-sm font-medium whitespace-nowrap text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50 data-active:text-foreground data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
-    variant === "underline" ? "rounded-sm" : "rounded-md"
+    "relative inline-flex shrink-0 items-center justify-center gap-2 font-medium whitespace-nowrap text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50 data-active:text-foreground data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
+    size === "sm"
+      ? "min-h-7 px-2.5 py-1 text-xs [&_svg]:size-3.5"
+      : "min-h-9 px-3 py-2 text-sm",
+    // Segmented triggers sit concentric inside the list: rounded-lg minus its 4px padding is rounded-sm.
+    variant === "underline" || variant === "segmented"
+      ? "rounded-sm"
+      : "rounded-md"
   );
 
 const Indicator = ({
@@ -107,7 +131,11 @@ const Indicator = ({
     y: number;
     width: number;
     height: number;
+    /** Glide only when the active tab changed; a resize (window, animating sidebar, font swap) snaps,
+     * otherwise the indicator trails its tab and settles after the container stops moving. */
+    glide: boolean;
   } | null>(null);
+  const lastActive = useRef<Element | null>(null);
   useLayoutEffect(() => {
     const list = ref.current?.parentElement;
     if (!list) {
@@ -119,9 +147,12 @@ const Indicator = ({
     }
     const measure = () => {
       const active = list.querySelector<HTMLElement>(
-        '[data-slot="tabs-trigger"][aria-selected="true"], [data-slot="tabs-link"][aria-current="page"]'
+        // Links use data-active (the item's own `active`), not aria-current: a router Link also sets
+        // aria-current on every route it matches, so a parent tab ("Semua") would win document order.
+        '[data-slot="tabs-trigger"][aria-selected="true"], [data-slot="tabs-link"][data-active]'
       );
       if (!active) {
+        lastActive.current = null;
         setBox(null);
         return;
       }
@@ -153,7 +184,11 @@ const Indicator = ({
           height = 2;
         }
       }
+      const glide =
+        lastActive.current !== null && lastActive.current !== active;
+      lastActive.current = active;
       const next = {
+        glide,
         height,
         width,
         x,
@@ -182,7 +217,7 @@ const Indicator = ({
     };
     const mutations = new win.MutationObserver(observeSize);
     mutations.observe(list, {
-      attributeFilter: ["aria-selected", "aria-current", "dir"],
+      attributeFilter: ["aria-selected", "aria-current", "data-active", "dir"],
       attributes: true,
       characterData: true,
       childList: true,
@@ -213,8 +248,8 @@ const Indicator = ({
             height: box.height,
             width: box.width,
           }}
-          transition={enabled ? transition : { duration: 0 }}
-          rx={variant === "underline" ? 0 : 6}
+          transition={enabled && box.glide ? transition : { duration: 0 }}
+          rx={indicatorRadius[variant]}
           className={cn(
             variant === "underline" && "fill-foreground",
             variant === "pill" && "fill-accent",
@@ -248,15 +283,17 @@ const TabButton = ({
 const NavigationItem = ({
   item,
   variant,
+  size,
 }: {
   item: TabsLinkItem;
   variant: TabsVariant;
+  size?: "default" | "sm";
 }) => {
   const link = useRender({
     defaultTagName: "a",
     props: {
       "aria-current": item.active ? "page" : undefined,
-      className: cn(triggerClasses(variant), "z-10 w-full"),
+      className: cn(triggerClasses(variant, size), "z-10 w-full"),
       "data-active": item.active ? "" : undefined,
       "data-slot": "tabs-link",
     },
@@ -283,7 +320,9 @@ const PanelBody = ({
       initial={enabled && hydrated.current ? { opacity: 0 } : false}
       animate={{ opacity: hidden ? 0 : 1 }}
       transition={
-        enabled ? { duration: 0.16, ease: transition.ease } : { duration: 0 }
+        enabled
+          ? { duration: motionTokens.fast, ease: transition.ease }
+          : { duration: 0 }
       }
     >
       {children}
@@ -311,6 +350,7 @@ const Tabs = <Value extends string = string>(props: TabsProps<Value>) => {
     const {
       items,
       variant = "underline",
+      size,
       orientation = "horizontal",
       animated = true,
       className,
@@ -325,10 +365,7 @@ const Tabs = <Value extends string = string>(props: TabsProps<Value>) => {
         data-orientation={orientation}
         className={cn("max-w-full", className)}
       >
-        <div
-          className="max-w-full overflow-x-auto overflow-y-hidden p-1"
-          style={{ overflowY: "hidden" }}
-        >
+        <div className={scrollerClassName} style={{ overflowY: "hidden" }}>
           <div
             data-slot="tabs-list"
             className={cn(
@@ -341,6 +378,7 @@ const Tabs = <Value extends string = string>(props: TabsProps<Value>) => {
                 key={item.key ?? item.link.key ?? index}
                 item={item}
                 variant={variant}
+                size={size}
               />
             ))}
             <Indicator
@@ -357,6 +395,7 @@ const Tabs = <Value extends string = string>(props: TabsProps<Value>) => {
   const {
     items,
     variant = "underline",
+    size,
     orientation = "horizontal",
     animated = true,
     activationMode = "manual",
@@ -387,7 +426,7 @@ const Tabs = <Value extends string = string>(props: TabsProps<Value>) => {
       )}
     >
       <div
-        className="max-w-full shrink-0 overflow-x-auto overflow-y-hidden p-1"
+        className={cn(scrollerClassName, "shrink-0")}
         style={{ overflowY: "hidden" }}
       >
         <TabsPrimitive.List
@@ -407,7 +446,7 @@ const Tabs = <Value extends string = string>(props: TabsProps<Value>) => {
               id={`${id}-tab-${encodeURIComponent(item.value)}`}
               disabled={item.disabled}
               data-slot="tabs-trigger"
-              className={triggerClasses(variant)}
+              className={triggerClasses(variant, size)}
               render={(nativeProps, state) => (
                 <TabButton
                   nativeProps={{

@@ -15,14 +15,14 @@ export type PageContainerProps = ComponentProps<"div"> & {
 
 export const PageContainer = ({
   className,
-  size = "lg",
+  size = "full",
   ...props
 }: PageContainerProps) => (
   <div
     data-slot="page-container"
     data-size={size}
     className={cn(
-      "mx-auto w-full min-w-0 p-4 sm:p-6 lg:p-12",
+      "mx-auto w-full min-w-0 p-4 sm:p-6 lg:px-10 lg:py-8",
       widths[size],
       className
     )}

@@ -25,12 +25,12 @@ export const pageContainerProps = {
   },
   size: {
     control: {
-      initialValue: "lg" as PageContainerSize,
+      initialValue: "full" as PageContainerSize,
       kind: "select",
       label: "Size",
       options: ["sm", "md", "lg", "xl", "full"] satisfies PageContainerSize[],
     },
-    defaultValue: '"lg"',
+    defaultValue: '"full"',
     description:
       "Maximum outer width: sm 42rem, md 56rem, lg 72rem, xl 80rem; full has no cap. Gutters are included in this width.",
     type: '"sm" | "md" | "lg" | "xl" | "full"',
@@ -45,7 +45,7 @@ export type PageContainerPlaygroundValues = ReturnType<
 
 export const getPageContainerCode = (values: PageContainerPlaygroundValues) => {
   const size =
-    values.size === "lg" ? "" : ` size=${JSON.stringify(values.size)}`;
+    values.size === "full" ? "" : ` size=${JSON.stringify(values.size)}`;
   return `import { PageContainer } from "@/components/ui/page-container";
 
 export const PageContainerDemo = () => (

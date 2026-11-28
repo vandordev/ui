@@ -101,7 +101,9 @@ test("Calendar artifacts match source and stories stay optional", () => {
       assert.equal(item.files[0].target, undefined);
     } else {
       assert.ok(!item.files.some((file) => file.path.endsWith(".stories.tsx")));
-      assert.deepEqual(item.registryDependencies ?? [], []);
+      assert.deepEqual(item.registryDependencies, [
+        "https://vandor-ui.vercel.app/r/motion-tokens.json",
+      ]);
       assert.equal(item.files[0].target, undefined);
       assert.ok(item.dependencies.includes("motion"));
       assert.ok(item.dependencies.includes("react-day-picker@^10.0.2"));

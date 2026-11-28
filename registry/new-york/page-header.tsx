@@ -10,6 +10,8 @@ export type PageHeaderProps = Omit<
   breadcrumb?: ReactNode;
   status?: ReactNode;
   actions?: ReactNode;
+  /** Title element; use "div" when the header is illustrative (e.g. a decorative product mock) and must not add a page heading. */
+  titleAs?: "h1" | "h2" | "div";
 };
 
 const hasContent = (value: ReactNode) =>
@@ -24,13 +26,14 @@ export const PageHeader = ({
   breadcrumb,
   status,
   actions,
+  titleAs: Title = "h1",
   className,
   ...props
 }: PageHeaderProps) => (
   <header
     data-slot="page-header"
     className={cn(
-      "flex min-w-0 flex-col gap-4 border-b border-border pb-6 md:flex-row md:items-end md:justify-between md:gap-6",
+      "flex min-w-0 flex-col gap-4 border-b border-border pb-5 md:flex-row md:items-end md:justify-between md:gap-6",
       className
     )}
     {...props}
@@ -45,9 +48,9 @@ export const PageHeader = ({
         </div>
       ) : null}
       <div className="flex min-w-0 flex-wrap items-center gap-2">
-        <h1 className="min-w-0 text-2xl font-semibold tracking-tight wrap-break-word">
+        <Title className="min-w-0 text-2xl leading-tight font-semibold tracking-tight wrap-break-word">
           {title}
-        </h1>
+        </Title>
         {hasContent(status) ? (
           <div data-slot="page-header-status" className="min-w-0 text-sm">
             {status}

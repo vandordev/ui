@@ -146,20 +146,31 @@ The hierarchy can have more than two levels. Your application supplies each pane
 
 ### Navigation item contract
 
-| Property        | Behavior                                                                                                                                                                     |
-| --------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `id`, `label`   | Required unique identity and accessible label for a standard item.                                                                                                           |
-| `icon`          | Optional decorative React node; the first label character is the fallback.                                                                                                   |
-| `href`          | Uses a native anchor unless disabled. Use `renderControl` for router-specific Link components.                                                                               |
-| `onClick`       | Called synchronously on selection; mobile navigation closes immediately, without awaiting async work.                                                                        |
-| `active`        | Adds selected styling and `aria-current="page"`; the application determines the active item.                                                                                 |
-| `disabled`      | Standard item becomes a disabled button, including when it has an href.                                                                                                      |
-| `dividerAfter`  | Adds a separator after a standard or custom item.                                                                                                                            |
-| `renderControl` | Returns one ReactElement control receiving `{ collapsed, closeNavigation }`. The shell composes it as a tooltip trigger on collapsed desktop only, without a button wrapper. |
+| Property        | Behavior                                                                                                                                                                                    |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `id`, `label`   | Required unique identity and accessible label for a standard item.                                                                                                                          |
+| `icon`          | Optional decorative React node; the first label character is the fallback.                                                                                                                  |
+| `href`          | Uses a native anchor unless disabled. Use `renderControl` for router-specific Link components.                                                                                              |
+| `onClick`       | Called synchronously on selection; mobile navigation closes immediately, without awaiting async work.                                                                                       |
+| `active`        | Adds selected styling and `aria-current="page"`; the application determines the active item.                                                                                                |
+| `disabled`      | Standard item becomes a disabled button, including when it has an href.                                                                                                                     |
+| `dividerAfter`  | Adds a separator after a standard or custom item.                                                                                                                                           |
+| `renderControl` | Returns the control, receiving `{ collapsed, closeNavigation }`. An element is composed as a tooltip trigger on collapsed desktop only, without a button wrapper; other nodes render as-is. |
+| `tooltip`       | Set `false` for non-interactive `renderControl` rows (such as section headings) so the collapsed rail shows no tooltip. Defaults to `true`.                                                 |
 
 With `renderControl`, the consumer owns the label, icon, active/disabled behavior, click callback, and mobile closing. The item-level `href`, `onClick`, `active`, and `disabled` do not apply automatically. `id` and `dividerAfter` still apply. Use `closeNavigation()` after a custom selection when dismissal is appropriate.
 
 The returned native element or router Link must forward received props, handlers and ref to one focusable root. Fragments, multiple roots and components dropping these props are unsupported. This replaces the previous arbitrary-node contract. Preserve native href/modifier semantics and compose caller cancellation when deciding whether to close navigation. Tooltips use hover and keyboard focus; expanded/mobile navigation has no redundant tooltip.
+
+### Inset layout and brand label
+
+`inset` places content in a rounded panel on the sidebar surface. The desktop collapse toggle moves into the sidebar identity row (as it does without a header), search stays in the header, and on desktop the panel scrolls instead of the window: point route scroll reset at `[data-scroll-restoration-id="app-shell-main"]`.
+
+`brand.label` replaces the visible text beside the brand icon, for example a wordmark, while `brand.name` stays the accessible name.
+
+### Migration
+
+With the default topbar, the desktop collapse toggle now sits in the header instead of the sidebar identity row; headerless and inset shells keep it in the sidebar. `renderControl` may return any node; only elements receive the collapsed tooltip.
 
 ### Optional search
 
