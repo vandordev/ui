@@ -48,7 +48,7 @@ export const RadioGroupItem = ({
       data-slot="radio-group-item"
       className={(state) =>
         cn(
-          "peer relative flex size-4 shrink-0 items-center justify-center rounded-full border border-input outline-none transition-colors duration-(--motion-fast) motion-reduce:transition-none after:absolute after:-inset-x-3 after:-inset-y-2 focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 data-disabled:cursor-not-allowed data-disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 data-checked:border-primary data-checked:bg-primary data-checked:text-primary-foreground dark:bg-input/30 dark:data-checked:bg-primary",
+          "peer relative flex size-4 shrink-0 items-center justify-center rounded-full border border-input outline-none transition-colors duration-(--motion-fast) motion-reduce:transition-none after:absolute after:-inset-x-3 after:-inset-y-2 focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 data-disabled:cursor-not-allowed data-disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 data-checked:border-primary data-checked:bg-primary data-checked:text-primary-foreground dark:data-checked:bg-primary bg-input/6 shadow-[inset_0_1px_2px_rgb(42_36_32/0.12)] data-checked:shadow-none dark:bg-input/20 dark:shadow-[inset_0_1px_2px_rgb(0_0_0/0.5)]",
           typeof className === "function" ? className(state) : className
         )
       }

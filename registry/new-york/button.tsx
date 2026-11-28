@@ -14,7 +14,7 @@ import { LoadingArc } from "./loading-arc";
 import { motionTokens } from "./motion-tokens";
 
 const buttonVariants = cva(
-  "relative isolate inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-md text-sm font-medium whitespace-nowrap transition-[background-color,color,border-color,box-shadow,filter] duration-(--motion-base) ease-(--ease-out) motion-reduce:transition-none [&:active:not([disabled]):not([aria-disabled=true])]:brightness-90 before:pointer-events-none before:absolute before:inset-x-[calc(var(--press)*min(4px,6%))] before:inset-y-[calc(var(--press)*min(1.5px,6%))] before:-z-10 before:rounded-[inherit] before:border before:border-transparent before:transition-[background-color,border-color,box-shadow] before:duration-(--motion-base) before:ease-(--ease-out) motion-reduce:before:transition-none [--press:0] outline-none focus-visible:before:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:before:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "relative isolate inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-md text-sm font-medium whitespace-nowrap transition-[background-color,color,border-color,box-shadow,filter] duration-(--motion-base) ease-(--ease-out) motion-reduce:transition-none [&:active:not([disabled]):not([aria-disabled=true])]:brightness-90 before:pointer-events-none before:absolute before:inset-x-[calc(var(--press)*min(4px,6%))] before:inset-y-[calc(var(--press)*min(1.5px,6%))] before:-z-10 before:rounded-[inherit] before:border before:border-transparent before:transition-[background-color,border-color,box-shadow] before:duration-(--motion-base) before:ease-(--ease-out) motion-reduce:before:transition-none [--press:0] [--button-edge:inset_0_1px_2px_rgb(0_0_0/0.28),0_1px_0_rgb(255_255_255/0.55)] dark:[--button-edge:inset_0_1px_2px_rgb(0_0_0/0.5),0_1px_0_rgb(255_255_255/0.05)] outline-none focus-visible:before:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:before:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     defaultVariants: {
       size: "default",
@@ -33,16 +33,16 @@ const buttonVariants = cva(
       },
       variant: {
         default:
-          "text-primary-foreground before:border-primary before:bg-primary before:shadow-xs hover:before:bg-primary/90",
+          "text-primary-foreground before:border-primary before:bg-primary before:shadow-(--button-edge) hover:before:bg-primary/90",
         destructive:
-          "text-destructive-foreground before:border-destructive before:bg-destructive before:shadow-xs hover:before:bg-destructive/90 focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40",
+          "text-destructive-foreground before:border-destructive before:bg-destructive before:shadow-(--button-edge) hover:before:bg-destructive/90 focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40",
         ghost:
           "hover:text-accent-foreground hover:before:bg-accent dark:hover:before:bg-accent/50",
         link: "text-primary underline-offset-4 hover:underline",
         outline:
-          "before:border-input before:bg-card before:shadow-xs hover:text-accent-foreground hover:before:bg-accent dark:before:bg-input/30 dark:hover:before:bg-input/50",
+          "before:border-input before:bg-card before:shadow-(--button-edge) hover:text-accent-foreground hover:before:bg-accent dark:before:bg-input/30 dark:hover:before:bg-input/50",
         secondary:
-          "text-secondary-foreground before:border-input before:bg-secondary before:shadow-xs hover:before:bg-secondary/80",
+          "text-secondary-foreground before:border-input before:bg-secondary before:shadow-(--button-edge) hover:before:bg-secondary/80",
       },
     },
   }
