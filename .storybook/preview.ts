@@ -9,6 +9,9 @@ const preview: Preview = {
         "dark",
         globals.theme === "dark"
       );
+      // The site layout owns the page background; in Storybook the canvas must follow the theme tokens.
+      document.body.style.background = "var(--background)";
+      document.body.style.color = "var(--foreground)";
       return Story();
     },
   ],
@@ -19,7 +22,7 @@ const preview: Preview = {
     },
   },
   initialGlobals: { theme: "light" },
-  parameters: { layout: "centered" },
+  parameters: { backgrounds: { disabled: true }, layout: "centered" },
 };
 
 export default preview;
