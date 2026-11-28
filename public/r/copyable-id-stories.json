@@ -1,0 +1,14 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "copyable-id-stories",
+  "title": "Copyable ID Stories",
+  "description": "Optional portable Copyable ID stories. Install Copyable ID first; no component or Storybook configuration is overwritten.",
+  "files": [
+    {
+      "path": "registry/new-york/copyable-id.stories.tsx",
+      "content": "import type { Meta, StoryObj } from \"@storybook/react\";\nimport { expect, userEvent, waitFor, within } from \"storybook/test\";\n\nimport { CopyableId } from \"./copyable-id\";\n\nconst meta = {\n  argTypes: {\n    truncate: { control: \"inline-radio\", options: [\"none\", \"middle\"] },\n  },\n  args: { label: \"organization ID\", value: \"org_01HZX9\" },\n  component: CopyableId,\n  parameters: { layout: \"centered\" },\n  title: \"Vandor UI/Copyable ID\",\n} satisfies Meta<typeof CopyableId>;\nexport default meta;\ntype Story = StoryObj<typeof meta>;\n\nexport const Short: Story = {};\nexport const LongMiddleTruncated: Story = {\n  args: {\n    label: \"payment ID\",\n    truncate: \"middle\",\n    value: \"pay_01HZX9K3M7Q2V8N4R6T1W5Y0AB\",\n  },\n  decorators: [\n    (Story) => (\n      <div className=\"w-48\">\n        <Story />\n      </div>\n    ),\n  ],\n};\nexport const LongNoTruncate: Story = {\n  args: {\n    label: \"payment ID\",\n    value: \"pay_01HZX9K3M7Q2V8N4R6T1W5Y0AB01HZX9K3M7Q2V8N4R6T1W5Y0AB\",\n  },\n  decorators: [\n    (Story) => (\n      <div className=\"w-48\">\n        <Story />\n      </div>\n    ),\n  ],\n};\nexport const CustomDisplay: Story = {\n  args: { display: \"•••• 1234\", label: \"account number\", value: \"1234\" },\n};\nexport const Copied: Story = {\n  play: async ({ canvasElement }) => {\n    const button = within(canvasElement).getByRole(\"button\");\n    // setup() installs user-event's clipboard stub, so the story does not depend on browser clipboard permission.\n    await userEvent.setup().click(button);\n    await waitFor(() =>\n      expect(button).toHaveAccessibleName(\"organization ID copied\")\n    );\n  },\n};\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:item"
+}

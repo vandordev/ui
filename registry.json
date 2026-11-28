@@ -1657,6 +1657,189 @@
           "target": "components/date-time/date-time.stories.tsx"
         }
       ]
+    },
+    {
+      "name": "display-heading",
+      "type": "registry:ui",
+      "title": "Display Heading",
+      "description": "A large, tight display headline for auth layouts, empty landing areas and marketing titles.",
+      "dependencies": ["cn"],
+      "files": [
+        {
+          "path": "registry/new-york/display-heading.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "display-heading-stories",
+      "type": "registry:item",
+      "title": "Display Heading Stories",
+      "description": "Optional portable Display Heading stories. Install Display Heading first; no component or Storybook configuration is overwritten.",
+      "files": [
+        {
+          "path": "registry/new-york/display-heading.stories.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "table",
+      "type": "registry:ui",
+      "title": "Table",
+      "description": "Semantic table primitives with quiet dividers; consumers own data, links and overflow.",
+      "dependencies": ["cn"],
+      "files": [
+        {
+          "path": "registry/new-york/table.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "table-stories",
+      "type": "registry:item",
+      "title": "Table Stories",
+      "description": "Optional portable Table stories. Install Table first; no component or Storybook configuration is overwritten.",
+      "files": [
+        {
+          "path": "registry/new-york/table.stories.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "money",
+      "type": "registry:ui",
+      "title": "Money",
+      "description": "Exact currency display from integer minor units, formatted with Intl and tabular figures.",
+      "dependencies": ["cn"],
+      "files": [
+        {
+          "path": "registry/new-york/money.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "money-stories",
+      "type": "registry:item",
+      "title": "Money Stories",
+      "description": "Optional portable Money stories. Install Money first; no component or Storybook configuration is overwritten.",
+      "files": [
+        {
+          "path": "registry/new-york/money.stories.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "copyable-id",
+      "type": "registry:ui",
+      "title": "Copyable ID",
+      "description": "A monospace identifier with a copy button, optional middle truncation and announced feedback.",
+      "registryDependencies": ["https://vandor-ui.vercel.app/r/button.json"],
+      "dependencies": ["cn", "lucide-react@1.11.0"],
+      "files": [
+        {
+          "path": "registry/new-york/copyable-id.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "copyable-id-stories",
+      "type": "registry:item",
+      "title": "Copyable ID Stories",
+      "description": "Optional portable Copyable ID stories. Install Copyable ID first; no component or Storybook configuration is overwritten.",
+      "files": [
+        {
+          "path": "registry/new-york/copyable-id.stories.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "json-view",
+      "type": "registry:ui",
+      "title": "JSON View",
+      "description": "A read-only, copyable JSON block that collapses long payloads behind a Show all toggle.",
+      "registryDependencies": [
+        "https://vandor-ui.vercel.app/r/button.json",
+        "https://vandor-ui.vercel.app/r/copyable-id.json"
+      ],
+      "dependencies": ["cn"],
+      "files": [
+        {
+          "path": "registry/new-york/json-view.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "json-view-stories",
+      "type": "registry:item",
+      "title": "JSON View Stories",
+      "description": "Optional portable JSON View stories. Install JSON View first; no component or Storybook configuration is overwritten.",
+      "files": [
+        {
+          "path": "registry/new-york/json-view.stories.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "qr-code",
+      "type": "registry:ui",
+      "title": "QR Code",
+      "description": "A locally encoded, theme-independent SVG QR code with UTF-8 byte mode and an accessible name.",
+      "dependencies": ["qrcode-generator@^2.0.4"],
+      "files": [
+        {
+          "path": "registry/new-york/qr-code.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "qr-code-stories",
+      "type": "registry:item",
+      "title": "QR Code Stories",
+      "description": "Optional portable QR Code stories. Install QR Code first; no component or Storybook configuration is overwritten.",
+      "files": [
+        {
+          "path": "registry/new-york/qr-code.stories.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "radio-group",
+      "type": "registry:ui",
+      "title": "Radio Group",
+      "description": "A Base UI radio group with an animated indicator that respects reduced motion.",
+      "registryDependencies": [
+        "https://vandor-ui.vercel.app/r/motion-tokens.json"
+      ],
+      "dependencies": ["@base-ui/react@^1.8.0", "cn", "motion@^12.38.0"],
+      "files": [
+        {
+          "path": "registry/new-york/radio-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "radio-group-stories",
+      "type": "registry:item",
+      "title": "Radio Group Stories",
+      "description": "Optional portable Radio Group stories. Install Radio Group first; no component or Storybook configuration is overwritten.",
+      "files": [
+        {
+          "path": "registry/new-york/radio-group.stories.tsx",
+          "type": "registry:ui"
+        }
+      ]
     }
   ]
 }

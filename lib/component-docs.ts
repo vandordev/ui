@@ -37,6 +37,11 @@ import {
   getCheckboxDefaults,
 } from "@/lib/checkbox-playground";
 import {
+  copyableIdProps,
+  getCopyableIdCode,
+  getCopyableIdDefaults,
+} from "@/lib/copyable-id-playground";
+import {
   dataGridProps,
   getDataGridCode,
   getDataGridDefaults,
@@ -51,6 +56,11 @@ import {
   getDialogCode,
   getDialogDefaults,
 } from "@/lib/dialog-playground";
+import {
+  displayHeadingProps,
+  getDisplayHeadingCode,
+  getDisplayHeadingDefaults,
+} from "@/lib/display-heading-playground";
 import {
   drawerProps,
   getDrawerCode,
@@ -81,10 +91,20 @@ import {
   inputPlaygroundCode,
 } from "@/lib/input-component-props";
 import {
+  jsonViewProps,
+  getJsonViewCode,
+  getJsonViewDefaults,
+} from "@/lib/json-view-playground";
+import {
   getLoadingCode,
   getLoadingDefaults,
   loadingProps,
 } from "@/lib/loading-playground";
+import {
+  moneyProps,
+  getMoneyCode,
+  getMoneyDefaults,
+} from "@/lib/money-playground";
 import {
   getPageContainerCode,
   getPageContainerDefaults,
@@ -102,6 +122,16 @@ import {
   popoverProps,
 } from "@/lib/popover-playground";
 import {
+  qrCodeProps,
+  getQrCodeCode,
+  getQrCodeDefaults,
+} from "@/lib/qr-code-playground";
+import {
+  radioGroupProps,
+  getRadioGroupCode,
+  getRadioGroupDefaults,
+} from "@/lib/radio-group-playground";
+import {
   getSelectCode,
   getSelectDefaults,
   selectProps,
@@ -116,6 +146,11 @@ import {
   getSwitchCode,
   getSwitchDefaults,
 } from "@/lib/switch-playground";
+import {
+  tableProps,
+  getTableCode,
+  getTableDefaults,
+} from "@/lib/table-playground";
 import { tabsProps, getTabsCode, getTabsDefaults } from "@/lib/tabs-playground";
 import {
   getToastCode,
@@ -195,6 +230,10 @@ export const componentDocDefinitions: Record<string, ComponentDocDefinition> = {
     playground: { code: getCheckboxCode(getCheckboxDefaults()) },
     props: checkboxProps,
   },
+  "copyable-id": {
+    playground: { code: getCopyableIdCode(getCopyableIdDefaults()) },
+    props: copyableIdProps,
+  },
   "date-picker": {
     nativePropsDescription:
       "DatePicker uses a restricted props API and does not forward arbitrary native attributes, refs or event handlers. id labels the trigger; className styles the trigger. Native form name, required and input submission are not supported.",
@@ -223,6 +262,10 @@ export const componentDocDefinitions: Record<string, ComponentDocDefinition> = {
     playground: { code: getDialogCode(getDialogDefaults()) },
     props: dialogProps,
   },
+  "display-heading": {
+    playground: { code: getDisplayHeadingCode(getDisplayHeadingDefaults()) },
+    props: displayHeadingProps,
+  },
   drawer: {
     playground: { code: getDrawerCode(getDrawerDefaults()) },
     props: drawerProps,
@@ -245,9 +288,17 @@ export const componentDocDefinitions: Record<string, ComponentDocDefinition> = {
     playground: { code: getFrameCode(getFrameDefaults()) },
     props: frameProps,
   },
+  "json-view": {
+    playground: { code: getJsonViewCode(getJsonViewDefaults()) },
+    props: jsonViewProps,
+  },
   loading: {
     playground: { code: getLoadingCode(getLoadingDefaults()) },
     props: loadingProps,
+  },
+  money: {
+    playground: { code: getMoneyCode(getMoneyDefaults()) },
+    props: moneyProps,
   },
   "page-container": {
     playground: { code: getPageContainerCode(getPageContainerDefaults()) },
@@ -262,6 +313,14 @@ export const componentDocDefinitions: Record<string, ComponentDocDefinition> = {
   popover: {
     playground: { code: getPopoverCode(getPopoverDefaults()) },
     props: popoverProps,
+  },
+  "qr-code": {
+    playground: { code: getQrCodeCode(getQrCodeDefaults()) },
+    props: qrCodeProps,
+  },
+  "radio-group": {
+    playground: { code: getRadioGroupCode(getRadioGroupDefaults()) },
+    props: radioGroupProps,
   },
   select: {
     playground: { code: getSelectCode(getSelectDefaults()) },
@@ -278,6 +337,10 @@ export const componentDocDefinitions: Record<string, ComponentDocDefinition> = {
       "Switch forwards Base UI Root props, handlers, state-aware className/style and React 19 refs. Children are reserved for the thumb. The default root is a span with switch semantics and a native input; use an enclosing label or Base UI Field.",
     playground: { code: getSwitchCode(getSwitchDefaults()) },
     props: switchProps,
+  },
+  table: {
+    playground: { code: getTableCode(getTableDefaults()) },
+    props: tableProps,
   },
   tabs: {
     nativePropsDescription:

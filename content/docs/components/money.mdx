@@ -1,0 +1,46 @@
+---
+title: Money
+description: Exact currency display from integer minor units, formatted with Intl and tabular figures.
+component: money
+---
+
+import { ComponentPreview } from "@/components/component-preview";
+import { MoneyDemo } from "@/examples/money-demo";
+
+## Usage
+
+```tsx
+import { Money } from "@/components/ui/money";
+
+<Money amount="125000000" currency="IDR" locale="id-ID" />;
+```
+
+Pass amounts as integer minor units in a string (`"1999"` is $19.99). The value is converted with `BigInt`, so it stays exact beyond `Number.MAX_SAFE_INTEGER` and is never rounded through a float. `formatMoney(amount, currency, sign?, locale?)` returns the same text for places that need a string. Requires React 19, Tailwind CSS 4 and `cn`; formatting uses the platform's `Intl.NumberFormat`.
+
+## Examples
+
+### Totals and refunds
+
+`sign="negative"` renders a refund as a deduction even when the stored amount is positive. Zero is never shown as negative. The locale controls grouping, decimals and symbol placement; the currency controls the number of decimals.
+
+<ComponentPreview name="money-demo" title="money-demo.tsx">
+  <MoneyDemo />
+</ComponentPreview>
+
+## Behavior & Accessibility
+
+- Malformed amounts (not an integer string) and unsupported currency codes render an em dash (—) instead of throwing.
+- Negative values use a true minus sign (−) before the localized amount. Text uses `tabular-nums` so digits align in columns, and `whitespace-nowrap` so an amount never wraps.
+- IDR is treated as whole rupiah (no decimals) even though the ICU data lists two minor digits. Other currencies follow `Intl`.
+
+## Storybook Stories (Optional)
+
+Install Money first, then add its portable stories to your existing React Storybook:
+
+```bash
+npx shadcn@latest add https://vandor-ui.vercel.app/r/money-stories.json
+```
+
+This adds only `money.stories.tsx` beside Money in your configured UI directory. It does not reinstall Money, add packages, or modify `.storybook/`. Review overwrite prompts for existing stories. Supply `@storybook/react` matching your Storybook version and React; stories are typechecked and composed against Storybook React 10.6.9. No extra example dependencies are required.
+
+Include `../components/ui/**/*.stories.@(js|jsx|mjs|ts|tsx)` in `.storybook/main.ts`, adjusted for your UI directory. Import your application's Tailwind/global stylesheet in `.storybook/preview.ts` and include the UI/stories directory in Tailwind source scanning. Stories inherit your theme and decorators.

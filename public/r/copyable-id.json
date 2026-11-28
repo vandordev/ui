@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "copyable-id",
+  "title": "Copyable ID",
+  "description": "A monospace identifier with a copy button, optional middle truncation and announced feedback.",
+  "dependencies": [
+    "cn",
+    "lucide-react@1.11.0"
+  ],
+  "registryDependencies": [
+    "https://vandor-ui.vercel.app/r/button.json"
+  ],
+  "files": [
+    {
+      "path": "registry/new-york/copyable-id.tsx",
+      "content": "\"use client\";\n\nimport { cn } from \"cn\";\nimport { CheckIcon, CopyIcon } from \"lucide-react\";\nimport { useEffect, useRef, useState } from \"react\";\n\nimport { Button } from \"./button\";\n\nconst COPIED_MS = 1500;\n\nexport interface CopyLabels {\n  copy?: (label: string) => string;\n  copied?: (label: string) => string;\n}\n\nconst copyLabel = (label: string) => `Copy ${label}`;\nconst copiedLabel = (label: string) => `${label} copied`;\n\nexport interface CopyButtonProps {\n  value: string;\n  /** Names what is copied; becomes the accessible label. */\n  label: string;\n  /** Localized accessible names. Defaults: \"Copy {label}\" and \"{label} copied\". */\n  labels?: CopyLabels;\n  className?: string;\n}\n\nexport const CopyButton = ({\n  value,\n  label,\n  labels,\n  className,\n}: CopyButtonProps) => {\n  const copiedText = (labels?.copied ?? copiedLabel)(label);\n  const [copied, setCopied] = useState(false);\n  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);\n  useEffect(\n    () => () => {\n      if (timer.current) {\n        clearTimeout(timer.current);\n      }\n    },\n    []\n  );\n  const copy = async () => {\n    try {\n      await navigator.clipboard.writeText(value);\n    } catch {\n      // Clipboard unavailable or denied: stay silent, the value remains selectable.\n      return;\n    }\n    setCopied(true);\n    if (timer.current) {\n      clearTimeout(timer.current);\n    }\n    timer.current = setTimeout(() => setCopied(false), COPIED_MS);\n  };\n  return (\n    <>\n      <Button\n        type=\"button\"\n        variant=\"ghost\"\n        size=\"icon-xs\"\n        aria-label={copied ? copiedText : (labels?.copy ?? copyLabel)(label)}\n        onClick={copy}\n        className={className}\n      >\n        {copied ? (\n          <CheckIcon aria-hidden=\"true\" />\n        ) : (\n          <CopyIcon aria-hidden=\"true\" />\n        )}\n      </Button>\n      <span role=\"status\" className=\"sr-only\">\n        {copied ? copiedText : \"\"}\n      </span>\n    </>\n  );\n};\n\nexport interface CopyableIdProps {\n  value: string;\n  label: string;\n  truncate?: \"middle\" | \"none\";\n  /** Shown instead of `value` (the copied text is always `value`). */\n  display?: string;\n  labels?: CopyLabels;\n}\n\nconst middle = (text: string) =>\n  text.length > 20 ? `${text.slice(0, 10)}…${text.slice(-6)}` : text;\n\nexport const CopyableId = ({\n  value,\n  label,\n  truncate = \"none\",\n  display,\n  labels,\n}: CopyableIdProps) => {\n  const shown = display ?? value;\n  return (\n    <span\n      data-slot=\"copyable-id\"\n      className=\"inline-flex max-w-full min-w-0 items-center gap-1 align-middle\"\n    >\n      <span\n        title={value}\n        className={cn(\n          \"min-w-0 font-mono text-xs\",\n          truncate === \"none\" && \"wrap-anywhere\"\n        )}\n      >\n        {truncate === \"middle\" ? middle(shown) : shown}\n      </span>\n      <CopyButton value={value} label={label} labels={labels} />\n    </span>\n  );\n};\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

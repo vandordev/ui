@@ -1,0 +1,14 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "qr-code-stories",
+  "title": "QR Code Stories",
+  "description": "Optional portable QR Code stories. Install QR Code first; no component or Storybook configuration is overwritten.",
+  "files": [
+    {
+      "path": "registry/new-york/qr-code.stories.tsx",
+      "content": "import type { Meta, StoryObj } from \"@storybook/react\";\n\nimport { QrCode } from \"./qr-code\";\n\nconst meta = {\n  argTypes: {\n    label: { control: \"text\" },\n    size: { control: { max: 480, min: 96, step: 8, type: \"range\" } },\n    value: { control: \"text\" },\n  },\n  args: {\n    label: \"QR code that opens the payment page\",\n    size: 192,\n    value:\n      \"https://checkout.example.test/pay/0f3c1c0e-5a1b-4a52-9c3e-7d2f6a1b8e44\",\n  },\n  component: QrCode,\n  parameters: { layout: \"centered\" },\n  title: \"Vandor UI/QR Code\",\n} satisfies Meta<typeof QrCode>;\n\nexport default meta;\ntype Story = StoryObj<typeof meta>;\nexport const Playground: Story = {};\nexport const Small: Story = { args: { size: 120 } };\nexport const Large: Story = { args: { size: 320 } };\nexport const LongValue: Story = {\n  args: { value: `https://checkout.example.test/pay/${\"a\".repeat(400)}` },\n};\nexport const Qris: Story = {\n  args: {\n    label: \"QRIS code to pay Rp 25.000\",\n    value:\n      \"00020101021226570011ID.DANA.WWW0118936009153000000015802ID5910Coffee Bar6013Jakarta Pusat6304ABCD\",\n  },\n};\nexport const Unicode: Story = {\n  args: { value: \"Iced latte — Rp 25.000 ✓ 日本語 😀 café\" },\n};\nexport const Responsive: Story = {\n  args: { className: \"h-auto w-full max-w-72\" },\n  render: (args) => <QrCode {...args} />,\n};\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:item"
+}

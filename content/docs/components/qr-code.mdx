@@ -1,0 +1,49 @@
+---
+title: QR Code
+description: A locally encoded, theme-independent SVG QR code with UTF-8 byte mode and an accessible name.
+component: qr-code
+---
+
+import { ComponentPreview } from "@/components/component-preview";
+import { QrCodeDemo } from "@/examples/qr-code-demo";
+
+## Usage
+
+```tsx
+import { QrCode } from "@/components/ui/qr-code";
+
+<QrCode
+  value="https://example.com/pay/inv_2041"
+  label="QR code that opens the payment page"
+/>;
+```
+
+QrCode encodes `value` locally with `qrcode-generator` (error correction M, UTF-8 byte mode) and renders crisp SVG modules. Nothing is sent over the network. Requires React 19 and `qrcode-generator`.
+
+## Examples
+
+### Payment link
+
+Make the code fluid with classes such as `h-auto w-full max-w-48`; the SVG keeps its square aspect ratio. Pair it with visible text that says what scanning does.
+
+<ComponentPreview name="qr-code-demo" title="qr-code-demo.tsx">
+  <QrCodeDemo />
+</ComponentPreview>
+
+## Behavior & Accessibility
+
+- The SVG has `role="img"` and `label` as its accessible name. Describe what the code opens or pays, not its contents.
+- Colors are fixed black modules on white with a four-module quiet zone, in both themes, because scanners need dark-on-light contrast. Do not recolor it with theme tokens.
+- The encoder replaces the library's default byte conversion with UTF-8, so non-ASCII text such as "café" or emoji round-trips correctly. Very long values produce dense codes; keep URLs short.
+
+## Storybook Stories (Optional)
+
+Install QR Code first, then add its portable stories to your existing React Storybook:
+
+```bash
+npx shadcn@latest add https://vandor-ui.vercel.app/r/qr-code-stories.json
+```
+
+This adds only `qr-code.stories.tsx` beside QR Code in your configured UI directory. It does not reinstall QR Code, add packages, or modify `.storybook/`. Review overwrite prompts for existing stories. Supply `@storybook/react` matching your Storybook version and React; stories are typechecked and composed against Storybook React 10.6.9. No extra example dependencies are required.
+
+Include `../components/ui/**/*.stories.@(js|jsx|mjs|ts|tsx)` in `.storybook/main.ts`, adjusted for your UI directory. Import your application's Tailwind/global stylesheet in `.storybook/preview.ts` and include the UI/stories directory in Tailwind source scanning. Stories inherit your theme and decorators.

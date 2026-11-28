@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "money",
+  "title": "Money",
+  "description": "Exact currency display from integer minor units, formatted with Intl and tabular figures.",
+  "dependencies": [
+    "cn"
+  ],
+  "files": [
+    {
+      "path": "registry/new-york/money.tsx",
+      "content": "/* eslint-disable unicorn/prefer-bigint-literals -- tsconfig targets ES2017, where bigint literals (0n) do not compile. */\nimport { cn } from \"cn\";\n\nexport interface MoneyProps {\n  /** Integer minor units as an exact decimal string, e.g. \"125000000\". */\n  amount: string;\n  /** ISO 4217 code. */\n  currency: string;\n  /** \"negative\" renders the magnitude as a deduction (refunds); \"auto\" follows the amount's own sign. */\n  sign?: \"auto\" | \"negative\";\n  /** BCP 47 locale for grouping, decimals and symbol placement. */\n  locale?: string;\n  className?: string;\n}\n\nconst placeholder = \"—\";\n\n// IDR is whole rupiah in practice, although ICU lists two minor digits.\n/** Minor-unit exponent of a currency (IDR 0, USD 2); null when unsupported. */\nexport const exponentOf = (currency: string): number | null => {\n  if (currency === \"IDR\") {\n    return 0;\n  }\n  try {\n    return (\n      new Intl.NumberFormat(\"en-US\", {\n        currency,\n        style: \"currency\",\n      }).resolvedOptions().maximumFractionDigits ?? null\n    );\n  } catch {\n    return null;\n  }\n};\n\nexport const formatMoney = (\n  amount: string,\n  currency: string,\n  sign: \"auto\" | \"negative\" = \"auto\",\n  locale = \"en-US\"\n): string => {\n  if (!/^-?\\d+$/.test(amount)) {\n    return placeholder;\n  }\n  const exponent = exponentOf(currency);\n  if (exponent === null) {\n    return placeholder;\n  }\n  const minor = BigInt(amount);\n  const magnitude = minor < BigInt(0) ? -minor : minor;\n  const scale = BigInt(10) ** BigInt(exponent);\n  // Exact decimal string: Intl formats numeric strings without a float round-trip.\n  const decimal =\n    exponent === 0\n      ? `${magnitude}`\n      : `${magnitude / scale}.${String(magnitude % scale).padStart(exponent, \"0\")}`;\n  // Intl accepts numeric strings; the template type is just wider than StringNumericLiteral.\n  const text = new Intl.NumberFormat(locale, {\n    currency,\n    maximumFractionDigits: exponent,\n    minimumFractionDigits: exponent,\n    style: \"currency\",\n  }).format(decimal as Intl.StringNumericLiteral);\n  const negative =\n    magnitude !== BigInt(0) && (sign === \"negative\" || minor < BigInt(0));\n  return negative ? `−${text}` : text;\n};\n\nexport const Money = ({\n  amount,\n  currency,\n  sign = \"auto\",\n  locale,\n  className,\n}: MoneyProps) => (\n  <span\n    data-slot=\"money\"\n    className={cn(\"tabular-nums whitespace-nowrap\", className)}\n  >\n    {formatMoney(amount, currency, sign, locale)}\n  </span>\n);\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

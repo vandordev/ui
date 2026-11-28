@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "display-heading",
+  "title": "Display Heading",
+  "description": "A large, tight display headline for auth layouts, empty landing areas and marketing titles.",
+  "dependencies": [
+    "cn"
+  ],
+  "files": [
+    {
+      "path": "registry/new-york/display-heading.tsx",
+      "content": "import { cn } from \"cn\";\nimport type { ReactNode } from \"react\";\n\nexport interface DisplayHeadingProps {\n  as?: \"h1\" | \"h2\";\n  children: ReactNode;\n  className?: string;\n}\n\n/** Display headline (sans, semibold, tight) for auth layouts and landing titles. Keep it ≥ 18px. */\nexport const DisplayHeading = ({\n  as: Tag = \"h1\",\n  children,\n  className,\n}: DisplayHeadingProps) => (\n  <Tag\n    data-slot=\"display-heading\"\n    className={cn(\n      \"text-4xl leading-tight font-semibold tracking-tight text-balance wrap-break-word\",\n      className\n    )}\n  >\n    {children}\n  </Tag>\n);\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

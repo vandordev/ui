@@ -1,0 +1,14 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "money-stories",
+  "title": "Money Stories",
+  "description": "Optional portable Money stories. Install Money first; no component or Storybook configuration is overwritten.",
+  "files": [
+    {
+      "path": "registry/new-york/money.stories.tsx",
+      "content": "import type { Meta, StoryObj } from \"@storybook/react\";\n\nimport { Money } from \"./money\";\n\nconst meta = {\n  argTypes: {\n    locale: { control: \"text\" },\n    sign: { control: \"inline-radio\", options: [\"auto\", \"negative\"] },\n  },\n  args: { amount: \"125000000\", currency: \"IDR\", locale: \"id-ID\" },\n  component: Money,\n  parameters: { layout: \"centered\" },\n  title: \"Vandor UI/Money\",\n} satisfies Meta<typeof Money>;\nexport default meta;\ntype Story = StoryObj<typeof meta>;\n\nexport const Idr: Story = {};\nexport const IdrZero: Story = { args: { amount: \"0\" } };\nexport const UsdTwoDecimals: Story = {\n  args: { amount: \"1999\", currency: \"USD\", locale: \"en-US\" },\n};\nexport const NegativeRefund: Story = {\n  args: { amount: \"25000000\", sign: \"negative\" },\n};\nexport const NegativeInput: Story = { args: { amount: \"-25000000\" } };\nexport const BeyondSafeInteger: Story = {\n  args: { amount: \"9007199254740993\" },\n  parameters: {\n    docs: {\n      description: {\n        story: \"Exact beyond 2^53: must read Rp 9.007.199.254.740.993.\",\n      },\n    },\n  },\n};\nexport const InvalidAmount: Story = { args: { amount: \"abc\" } };\nexport const InvalidCurrency: Story = { args: { currency: \"XXX1\" } };\nexport const TabularFigures: Story = {\n  parameters: {\n    docs: { description: { story: \"Digits must align in columns.\" } },\n  },\n  render: () => (\n    <div className=\"flex flex-col items-end gap-1 text-lg\">\n      <Money amount=\"111111111\" currency=\"IDR\" locale=\"id-ID\" />\n      <Money amount=\"100000000\" currency=\"IDR\" locale=\"id-ID\" />\n      <Money amount=\"888888888\" currency=\"IDR\" locale=\"id-ID\" />\n    </div>\n  ),\n};\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:item"
+}

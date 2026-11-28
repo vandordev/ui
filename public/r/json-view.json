@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "json-view",
+  "title": "JSON View",
+  "description": "A read-only, copyable JSON block that collapses long payloads behind a Show all toggle.",
+  "dependencies": [
+    "cn"
+  ],
+  "registryDependencies": [
+    "https://vandor-ui.vercel.app/r/button.json",
+    "https://vandor-ui.vercel.app/r/copyable-id.json"
+  ],
+  "files": [
+    {
+      "path": "registry/new-york/json-view.tsx",
+      "content": "\"use client\";\n\nimport { cn } from \"cn\";\nimport { useLayoutEffect, useRef, useState } from \"react\";\n\nimport { Button } from \"./button\";\nimport { CopyButton } from \"./copyable-id\";\nimport type { CopyLabels } from \"./copyable-id\";\n\nexport interface JsonViewProps {\n  value: unknown;\n  /** Accessible name of the region and the copy button. */\n  label: string;\n  /** Collapse past this height in px (default 240). */\n  maxHeight?: number;\n  /** Localized text. Defaults: \"Show all\", \"Show less\", and the CopyButton defaults. */\n  labels?: CopyLabels & { expand?: string; collapse?: string };\n  className?: string;\n}\n\nconst stringify = (value: unknown) => {\n  try {\n    return JSON.stringify(value, null, 2) ?? \"null\";\n  } catch {\n    // Circular or non-serializable input.\n    return \"—\";\n  }\n};\n\nexport const JsonView = ({\n  value,\n  label,\n  maxHeight = 240,\n  labels,\n  className,\n}: JsonViewProps) => {\n  const text = stringify(value);\n  const ref = useRef<HTMLPreElement>(null);\n  const [overflowing, setOverflowing] = useState(false);\n  const [expanded, setExpanded] = useState(false);\n  useLayoutEffect(() => {\n    setOverflowing((ref.current?.scrollHeight ?? 0) > maxHeight);\n  }, [text, maxHeight]);\n  const collapsed = overflowing && !expanded;\n  return (\n    <div\n      data-slot=\"json-view\"\n      role=\"group\"\n      aria-label={label}\n      className={cn(\n        \"relative min-w-0 rounded-md border border-border bg-muted/50\",\n        className\n      )}\n    >\n      <div className=\"absolute top-1 right-1 z-10\">\n        <CopyButton value={text} label={label} labels={labels} />\n      </div>\n      <pre\n        ref={ref}\n        // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- the clipped region must be keyboard-scrollable\n        tabIndex={0}\n        style={collapsed ? { maxHeight } : undefined}\n        className={cn(\n          \"overflow-x-auto p-3 pr-10 font-mono text-xs leading-relaxed outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50\",\n          collapsed && \"overflow-y-hidden\"\n        )}\n      >\n        {text}\n      </pre>\n      {collapsed && (\n        <div\n          aria-hidden=\"true\"\n          className=\"pointer-events-none absolute inset-x-0 bottom-9 h-10 bg-linear-to-t from-muted to-transparent\"\n        />\n      )}\n      {overflowing && (\n        <div className=\"border-t border-border p-1\">\n          <Button\n            type=\"button\"\n            variant=\"ghost\"\n            size=\"xs\"\n            aria-expanded={expanded}\n            onClick={() => setExpanded(!expanded)}\n          >\n            {expanded\n              ? (labels?.collapse ?? \"Show less\")\n              : (labels?.expand ?? \"Show all\")}\n          </Button>\n        </div>\n      )}\n    </div>\n  );\n};\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

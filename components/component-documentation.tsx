@@ -9,23 +9,30 @@ import { ButtonPlayground } from "@/components/button-playground";
 import { CheckboxPlayground } from "@/components/checkbox-playground";
 import { CodeCollapsibleWrapper } from "@/components/code-collapsible-wrapper";
 import { ComponentDependencies } from "@/components/component-dependencies";
+import { CopyableIdPlayground } from "@/components/copyable-id-playground";
 import { DataGridPlayground } from "@/components/data-grid-playground";
 import { DateTimePlayground } from "@/components/date-time-playground";
 import { DialogPlayground } from "@/components/dialog-playground";
+import { DisplayHeadingPlayground } from "@/components/display-heading-playground";
 import { DrawerPlayground } from "@/components/drawer-playground";
 import { DropdownPlayground } from "@/components/dropdown-playground";
 import { EmptyPlayground } from "@/components/empty-playground";
 import { ErrorStatePlayground } from "@/components/error-state-playground";
 import { FramePlayground } from "@/components/frame-playground";
 import { InputFamilyPlayground } from "@/components/input-family-playground";
+import { JsonViewPlayground } from "@/components/json-view-playground";
 import { LoadingPlayground } from "@/components/loading-playground";
+import { MoneyPlayground } from "@/components/money-playground";
 import { PageContainerPlayground } from "@/components/page-container-playground";
 import { PageHeaderPlayground } from "@/components/page-header-playground";
 import { PopoverPlayground } from "@/components/popover-playground";
 import { PropsReference } from "@/components/props-reference";
+import { QrCodePlayground } from "@/components/qr-code-playground";
+import { RadioGroupPlayground } from "@/components/radio-group-playground";
 import { SelectPlayground } from "@/components/select-playground";
 import { StatsCardPlayground } from "@/components/stats-card-playground";
 import { SwitchPlayground } from "@/components/switch-playground";
+import { TablePlayground } from "@/components/table-playground";
 import { TabsPlayground } from "@/components/tabs-playground";
 import { ToastPlayground } from "@/components/toast-playground";
 import { TooltipPlayground } from "@/components/tooltip-playground";
@@ -40,6 +47,7 @@ const playgrounds: Record<string, () => ReactNode> = {
   button: ButtonPlayground,
   calendar: () => <InputFamilyPlayground component="calendar" />,
   checkbox: CheckboxPlayground,
+  "copyable-id": CopyableIdPlayground,
   "data-grid": DataGridPlayground,
   "date-picker": () => <InputFamilyPlayground component="date-picker" />,
   "date-range-picker": () => (
@@ -53,6 +61,7 @@ const playgrounds: Record<string, () => ReactNode> = {
     <InputFamilyPlayground component="date-time-range-picker" />
   ),
   dialog: DialogPlayground,
+  "display-heading": DisplayHeadingPlayground,
   drawer: DrawerPlayground,
   dropdown: DropdownPlayground,
   empty: EmptyPlayground,
@@ -66,13 +75,18 @@ const playgrounds: Record<string, () => ReactNode> = {
   "input-phone": () => <InputFamilyPlayground component="input-phone" />,
   "input-search": () => <InputFamilyPlayground component="input-search" />,
   "input-secret": () => <InputFamilyPlayground component="input-secret" />,
+  "json-view": JsonViewPlayground,
   loading: LoadingPlayground,
+  money: MoneyPlayground,
   "page-container": PageContainerPlayground,
   "page-header": PageHeaderPlayground,
   popover: PopoverPlayground,
+  "qr-code": QrCodePlayground,
+  "radio-group": RadioGroupPlayground,
   select: SelectPlayground,
   "stats-card": StatsCardPlayground,
   switch: SwitchPlayground,
+  table: TablePlayground,
   tabs: TabsPlayground,
   textarea: () => <InputFamilyPlayground component="textarea" />,
   toast: ToastPlayground,

@@ -1,0 +1,52 @@
+---
+title: Copyable ID
+description: A monospace identifier with a copy button, optional middle truncation and announced feedback.
+component: copyable-id
+---
+
+import { ComponentPreview } from "@/components/component-preview";
+import { CopyableIdDemo } from "@/examples/copyable-id-demo";
+
+## Usage
+
+```tsx
+"use client";
+
+import { CopyableId } from "@/components/ui/copyable-id";
+
+<CopyableId
+  value="pay_01HZX9KQ3M7V2T8R4N6P"
+  label="payment ID"
+  truncate="middle"
+/>;
+```
+
+The `label` names what is copied and builds the accessible name of the copy button. `CopyButton` is exported separately for copying values that are not shown inline. Installs [Button](/docs/components/button) as a registry dependency; also requires `lucide-react` and `cn`.
+
+## Examples
+
+### IDs and masked values
+
+Use `truncate="middle"` for long identifiers; the full value stays in the `title` tooltip and is what gets copied. `display` shows a different text, such as a masked account number, while copying the real value.
+
+<ComponentPreview name="copyable-id-demo" title="copyable-id-demo.tsx">
+  <CopyableIdDemo />
+</ComponentPreview>
+
+## Behavior & Accessibility
+
+- The button is named `Copy {label}`. After a successful copy it shows a check icon for 1.5 s, renames itself `{label} copied`, and a polite live region announces it. Pass `labels={{ copy, copied }}` to localize both.
+- When the Clipboard API is unavailable or permission is denied, the button stays silent and the visible value remains selectable text.
+- Do not use CopyableId for secrets that should not appear on screen; use [InputSecret](/docs/components/input-secret) instead.
+
+## Storybook Stories (Optional)
+
+Install Copyable ID first, then add its portable stories to your existing React Storybook:
+
+```bash
+npx shadcn@latest add https://vandor-ui.vercel.app/r/copyable-id-stories.json
+```
+
+This adds only `copyable-id.stories.tsx` beside Copyable ID in your configured UI directory. It does not reinstall Copyable ID, add packages, or modify `.storybook/`. Review overwrite prompts for existing stories. Supply `@storybook/react` matching your Storybook version and React; stories are typechecked and composed against Storybook React 10.6.9. The play function also uses `storybook/test` from your `storybook` package.
+
+Include `../components/ui/**/*.stories.@(js|jsx|mjs|ts|tsx)` in `.storybook/main.ts`, adjusted for your UI directory. Import your application's Tailwind/global stylesheet in `.storybook/preview.ts` and include the UI/stories directory in Tailwind source scanning. Stories inherit your theme and decorators.

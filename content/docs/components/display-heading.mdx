@@ -1,0 +1,46 @@
+---
+title: Display Heading
+description: A large, tight display headline for auth layouts, empty landing areas and marketing titles.
+component: display-heading
+---
+
+import { ComponentPreview } from "@/components/component-preview";
+import { DisplayHeadingDemo } from "@/examples/display-heading-demo";
+
+## Usage
+
+```tsx
+import { DisplayHeading } from "@/components/ui/display-heading";
+
+<DisplayHeading>Sign in to your workspace</DisplayHeading>;
+```
+
+DisplayHeading renders an `h1` by default with a large, tight, balanced headline. It has no client directive and works in Server Components. Requires React 19, Tailwind CSS 4 and `cn`.
+
+## Examples
+
+### Auth headline
+
+Pair the heading with a short supporting line. Use `as="h2"` when the page already has an `h1`; the visual size stays the same.
+
+<ComponentPreview name="display-heading-demo" title="display-heading-demo.tsx">
+  <DisplayHeadingDemo />
+</ComponentPreview>
+
+## Behavior & Accessibility
+
+- Renders a real heading element (`h1` or `h2`), so it participates in the document outline. It adds no landmark or interactive behavior.
+- `text-balance` keeps lines even, and `wrap-break-word` breaks long unbroken words instead of overflowing narrow screens.
+- Keep display text at 18px or larger when overriding the size with `className`; smaller text should use a regular heading.
+
+## Storybook Stories (Optional)
+
+Install Display Heading first, then add its portable stories to your existing React Storybook:
+
+```bash
+npx shadcn@latest add https://vandor-ui.vercel.app/r/display-heading-stories.json
+```
+
+This adds only `display-heading.stories.tsx` beside Display Heading in your configured UI directory. It does not reinstall Display Heading, add packages, or modify `.storybook/`. Review overwrite prompts for existing stories. Supply `@storybook/react` matching your Storybook version and React; stories are typechecked and composed against Storybook React 10.6.9. No extra example dependencies are required.
+
+Include `../components/ui/**/*.stories.@(js|jsx|mjs|ts|tsx)` in `.storybook/main.ts`, adjusted for your UI directory. Import your application's Tailwind/global stylesheet in `.storybook/preview.ts` and include the UI/stories directory in Tailwind source scanning. Stories inherit your theme and decorators.

@@ -1,0 +1,66 @@
+---
+title: Table
+description: Semantic table primitives with quiet dividers; consumers own data, links and overflow.
+component: table
+---
+
+import { ComponentPreview } from "@/components/component-preview";
+import { TableDemo } from "@/examples/table-demo";
+
+## Usage
+
+```tsx
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
+
+<Table>
+  <TableHeader>
+    <TableRow>
+      <TableHead>Invoice</TableHead>
+      <TableHead className="text-right">Amount</TableHead>
+    </TableRow>
+  </TableHeader>
+  <TableBody>
+    <TableRow>
+      <TableCell>INV-001</TableCell>
+      <TableCell className="text-right">$250.00</TableCell>
+    </TableRow>
+  </TableBody>
+</Table>;
+```
+
+Each part renders its native element (`table`, `caption`, `thead`, `tbody`, `tfoot`, `tr`, `th`, `td`) and forwards native props. There is no client directive, sorting, selection or pagination; use [DataGrid](/docs/components/data-grid) for interactive data. Requires React 19, Tailwind CSS 4 and `cn`.
+
+## Examples
+
+### Invoices
+
+Wrap the table in your own overflow container (here `overflow-x-auto` with a rounded border) so wide tables scroll inside the page. Row headers use `TableHead scope="row"`; the caption is visually hidden but still names the table.
+
+<ComponentPreview name="table-demo" title="table-demo.tsx">
+  <TableDemo />
+</ComponentPreview>
+
+## Behavior & Accessibility
+
+- Native table semantics are preserved: screen readers announce rows, columns and headers. `TableHead` defaults to `scope="col"`; pass `scope="row"` for row headers.
+- Name every table with `TableCaption` (visible or `sr-only`) or `aria-label` on `Table`.
+- Table never clips or scrolls content itself. Overflow, sticky headers and responsive layouts stay with the consumer.
+
+## Storybook Stories (Optional)
+
+Install Table first, then add its portable stories to your existing React Storybook:
+
+```bash
+npx shadcn@latest add https://vandor-ui.vercel.app/r/table-stories.json
+```
+
+This adds only `table.stories.tsx` beside Table in your configured UI directory. It does not reinstall Table, add packages, or modify `.storybook/`. Review overwrite prompts for existing stories. Supply `@storybook/react` matching your Storybook version and React; stories are typechecked and composed against Storybook React 10.6.9. No extra example dependencies are required.
+
+Include `../components/ui/**/*.stories.@(js|jsx|mjs|ts|tsx)` in `.storybook/main.ts`, adjusted for your UI directory. Import your application's Tailwind/global stylesheet in `.storybook/preview.ts` and include the UI/stories directory in Tailwind source scanning. Stories inherit your theme and decorators.

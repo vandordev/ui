@@ -1,0 +1,14 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "json-view-stories",
+  "title": "JSON View Stories",
+  "description": "Optional portable JSON View stories. Install JSON View first; no component or Storybook configuration is overwritten.",
+  "files": [
+    {
+      "path": "registry/new-york/json-view.stories.tsx",
+      "content": "import type { Meta, StoryObj } from \"@storybook/react\";\n\nimport { JsonView } from \"./json-view\";\n\nconst meta = {\n  args: {\n    label: \"Webhook payload\",\n    value: {\n      amount: \"125000000\",\n      currency: \"IDR\",\n      id: \"evt_01\",\n      metadata: null,\n      type: \"payment.succeeded\",\n    },\n  },\n  component: JsonView,\n  decorators: [\n    (Story) => (\n      <div className=\"w-[28rem] max-w-full\">\n        <Story />\n      </div>\n    ),\n  ],\n  parameters: { layout: \"centered\" },\n  title: \"Vandor UI/JSON View\",\n} satisfies Meta<typeof JsonView>;\nexport default meta;\ntype Story = StoryObj<typeof meta>;\n\nexport const Short: Story = {};\nexport const LongCollapsed: Story = {\n  args: {\n    value: {\n      items: Array.from({ length: 30 }, (_, index) => ({\n        amount: String(index * 1000),\n        index,\n        name: `Item ${index + 1}`,\n      })),\n    },\n  },\n};\nexport const WideLine: Story = {\n  args: { value: { description: \"x\".repeat(200) } },\n};\nexport const Primitive: Story = { args: { value: null } };\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:item"
+}

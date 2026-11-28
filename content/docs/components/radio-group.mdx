@@ -1,0 +1,57 @@
+---
+title: Radio Group
+description: A Base UI radio group with an animated indicator that respects reduced motion.
+component: radio-group
+---
+
+import { ComponentPreview } from "@/components/component-preview";
+import { RadioGroupDemo } from "@/examples/radio-group-demo";
+
+## Usage
+
+```tsx
+"use client";
+
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+
+<RadioGroup aria-label="Payment method" defaultValue="qris">
+  <label className="flex items-center gap-3 text-sm">
+    <RadioGroupItem value="bank" />
+    Bank transfer
+  </label>
+  <label className="flex items-center gap-3 text-sm">
+    <RadioGroupItem value="qris" />
+    QRIS
+  </label>
+</RadioGroup>;
+```
+
+Built on Base UI RadioGroup and Radio. Installs the `motion-tokens` item as a registry dependency; also requires Base UI 1.8+, Motion 12 and `cn`.
+
+## Examples
+
+### Controlled selection
+
+Use `value` with `onValueChange` to control the selection. Wrap each item and its text in a `label` so the whole row is clickable.
+
+<ComponentPreview name="radio-group-demo" title="radio-group-demo.tsx">
+  <RadioGroupDemo />
+</ComponentPreview>
+
+## Behavior & Accessibility
+
+- Arrow keys move and select within the group; Tab moves focus into and out of it. Name the group with `aria-label` or a visible legend.
+- The dot fades and scales over the shared fast motion token. `animated={false}` or a reduced-motion preference makes it immediate.
+- `disabled`, `readOnly`, `required` and `name` follow Base UI semantics, including native form submission. The invisible hit area extends beyond the 16px control.
+
+## Storybook Stories (Optional)
+
+Install Radio Group first, then add its portable stories to your existing React Storybook:
+
+```bash
+npx shadcn@latest add https://vandor-ui.vercel.app/r/radio-group-stories.json
+```
+
+This adds only `radio-group.stories.tsx` beside Radio Group in your configured UI directory. It does not reinstall Radio Group, add packages, or modify `.storybook/`. Review overwrite prompts for existing stories. Supply `@storybook/react` matching your Storybook version and React; stories are typechecked and composed against Storybook React 10.6.9. No extra example dependencies are required.
+
+Include `../components/ui/**/*.stories.@(js|jsx|mjs|ts|tsx)` in `.storybook/main.ts`, adjusted for your UI directory. Import your application's Tailwind/global stylesheet in `.storybook/preview.ts` and include the UI/stories directory in Tailwind source scanning. Stories inherit your theme and decorators.

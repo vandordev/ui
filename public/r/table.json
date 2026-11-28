@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "table",
+  "title": "Table",
+  "description": "Semantic table primitives with quiet dividers; consumers own data, links and overflow.",
+  "dependencies": [
+    "cn"
+  ],
+  "files": [
+    {
+      "path": "registry/new-york/table.tsx",
+      "content": "import { cn } from \"cn\";\nimport type { ComponentProps } from \"react\";\n\n/** Semantic table primitives; consumers own data, links and overflow containers. */\nexport const Table = ({ className, ...props }: ComponentProps<\"table\">) => (\n  <table\n    data-slot=\"table\"\n    className={cn(\"w-full text-left text-sm\", className)}\n    {...props}\n  />\n);\nexport const TableCaption = ({\n  className,\n  ...props\n}: ComponentProps<\"caption\">) => (\n  <caption\n    data-slot=\"table-caption\"\n    className={cn(\"text-sm text-muted-foreground\", className)}\n    {...props}\n  />\n);\nexport const TableHeader = ({\n  className,\n  ...props\n}: ComponentProps<\"thead\">) => (\n  <thead\n    data-slot=\"table-header\"\n    className={cn(\"border-b border-border text-muted-foreground\", className)}\n    {...props}\n  />\n);\nexport const TableBody = (props: ComponentProps<\"tbody\">) => (\n  <tbody data-slot=\"table-body\" {...props} />\n);\nexport const TableFooter = ({\n  className,\n  ...props\n}: ComponentProps<\"tfoot\">) => (\n  <tfoot\n    data-slot=\"table-footer\"\n    className={cn(\"border-t border-border font-medium\", className)}\n    {...props}\n  />\n);\nexport const TableRow = ({ className, ...props }: ComponentProps<\"tr\">) => (\n  <tr\n    data-slot=\"table-row\"\n    className={cn(\"border-b border-border last:border-0\", className)}\n    {...props}\n  />\n);\nexport const TableHead = ({\n  className,\n  scope = \"col\",\n  ...props\n}: ComponentProps<\"th\">) => (\n  <th\n    data-slot=\"table-head\"\n    scope={scope}\n    className={cn(\"p-4\", className)}\n    {...props}\n  />\n);\nexport const TableCell = ({ className, ...props }: ComponentProps<\"td\">) => (\n  <td data-slot=\"table-cell\" className={cn(\"p-4\", className)} {...props} />\n);\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

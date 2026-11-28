@@ -1,0 +1,48 @@
+---
+title: JSON View
+description: A read-only, copyable JSON block that collapses long payloads behind a Show all toggle.
+component: json-view
+---
+
+import { ComponentPreview } from "@/components/component-preview";
+import { JsonViewDemo } from "@/examples/json-view-demo";
+
+## Usage
+
+```tsx
+"use client";
+
+import { JsonView } from "@/components/ui/json-view";
+
+<JsonView value={payload} label="Webhook payload" />;
+```
+
+JsonView pretty-prints any JSON-serializable value and adds a copy button for the formatted text. It installs [Button](/docs/components/button) and [Copyable ID](/docs/components/copyable-id) as registry dependencies. It is a viewer, not an editor or tree explorer.
+
+## Examples
+
+### Long payloads
+
+Content taller than `maxHeight` (240px by default) is clipped with a fade and a Show all toggle; shorter content shows neither. The copy button always copies the full text.
+
+<ComponentPreview name="json-view-demo" title="json-view-demo.tsx">
+  <JsonViewDemo />
+</ComponentPreview>
+
+## Behavior & Accessibility
+
+- The block is a labeled `group` and the `pre` is focusable, so keyboard users can scroll wide or clipped content. The toggle exposes `aria-expanded`.
+- Circular or otherwise non-serializable values render an em dash (—) instead of throwing. `undefined` renders `null`.
+- Pass `labels={{ expand, collapse, copy, copied }}` to localize the toggle and the copy button. Do not render secrets or personal data you would not show elsewhere.
+
+## Storybook Stories (Optional)
+
+Install JSON View first, then add its portable stories to your existing React Storybook:
+
+```bash
+npx shadcn@latest add https://vandor-ui.vercel.app/r/json-view-stories.json
+```
+
+This adds only `json-view.stories.tsx` beside JSON View in your configured UI directory. It does not reinstall JSON View, add packages, or modify `.storybook/`. Review overwrite prompts for existing stories. Supply `@storybook/react` matching your Storybook version and React; stories are typechecked and composed against Storybook React 10.6.9. No extra example dependencies are required.
+
+Include `../components/ui/**/*.stories.@(js|jsx|mjs|ts|tsx)` in `.storybook/main.ts`, adjusted for your UI directory. Import your application's Tailwind/global stylesheet in `.storybook/preview.ts` and include the UI/stories directory in Tailwind source scanning. Stories inherit your theme and decorators.

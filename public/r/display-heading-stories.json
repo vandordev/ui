@@ -1,0 +1,14 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "display-heading-stories",
+  "title": "Display Heading Stories",
+  "description": "Optional portable Display Heading stories. Install Display Heading first; no component or Storybook configuration is overwritten.",
+  "files": [
+    {
+      "path": "registry/new-york/display-heading.stories.tsx",
+      "content": "import type { Meta, StoryObj } from \"@storybook/react\";\n\nimport { DisplayHeading } from \"./display-heading\";\n\nconst meta = {\n  argTypes: { as: { control: \"inline-radio\", options: [\"h1\", \"h2\"] } },\n  args: { children: \"Sign in to your workspace\" },\n  component: DisplayHeading,\n  parameters: { layout: \"padded\" },\n  title: \"Vandor UI/Display Heading\",\n} satisfies Meta<typeof DisplayHeading>;\nexport default meta;\ntype Story = StoryObj<typeof meta>;\n\nexport const Playground: Story = {};\nexport const SecondLevel: Story = { args: { as: \"h2\" } };\nexport const LongContent: Story = {\n  args: {\n    children:\n      \"A very long heading that must never overflow a narrow screen, including averyveryverylongunbrokenwordwithoutanyspaces\",\n  },\n  decorators: [\n    (Story) => (\n      <div className=\"max-w-md\">\n        <Story />\n      </div>\n    ),\n  ],\n};\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:item"
+}

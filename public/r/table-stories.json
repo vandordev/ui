@@ -1,0 +1,14 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "table-stories",
+  "title": "Table Stories",
+  "description": "Optional portable Table stories. Install Table first; no component or Storybook configuration is overwritten.",
+  "files": [
+    {
+      "path": "registry/new-york/table.stories.tsx",
+      "content": "import type { Meta, StoryObj } from \"@storybook/react\";\n\nimport {\n  Table,\n  TableBody,\n  TableCaption,\n  TableCell,\n  TableFooter,\n  TableHead,\n  TableHeader,\n  TableRow,\n} from \"./table\";\n\nconst meta = { component: Table, title: \"Vandor UI/Table\" } satisfies Meta<\n  typeof Table\n>;\nexport default meta;\ntype Story = StoryObj<typeof meta>;\nexport const Default: Story = {\n  render: () => (\n    <div className=\"max-w-full overflow-x-auto rounded-xl border border-border\">\n      <Table className=\"min-w-[560px]\">\n        <TableCaption>Local document fixtures</TableCaption>\n        <TableHeader>\n          <TableRow>\n            <TableHead>Name</TableHead>\n            <TableHead>Status</TableHead>\n          </TableRow>\n        </TableHeader>\n        <TableBody>\n          <TableRow>\n            <TableHead scope=\"row\">Quarterly report.txt</TableHead>\n            <TableCell>COMPLETED</TableCell>\n          </TableRow>\n          <TableRow>\n            <TableHead scope=\"row\">\n              A long document filename for responsive table inspection.md\n            </TableHead>\n            <TableCell>QUEUED</TableCell>\n          </TableRow>\n        </TableBody>\n        <TableFooter>\n          <TableRow>\n            <TableCell colSpan={2}>\n              2 local fixtures, no live processing\n            </TableCell>\n          </TableRow>\n        </TableFooter>\n      </Table>\n    </div>\n  ),\n};\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:item"
+}
