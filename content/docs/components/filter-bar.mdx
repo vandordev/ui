@@ -1,0 +1,63 @@
+---
+title: Filter Bar
+description: "A toolbar for collections: search, single-choice filters as removable chips, optional sort, and a drawer when narrow."
+component: filter-bar
+---
+
+import { ComponentPreview } from "@/components/component-preview";
+import { FilterBarDemo } from "@/examples/filter-bar-demo";
+
+## Usage
+
+```tsx
+"use client";
+
+import { FilterBar } from "@/components/ui/filter-bar";
+
+<FilterBar
+  search={{ value: query, onChange: setQuery, placeholder: "Search payments…" }}
+  filters={[
+    {
+      id: "status",
+      label: "Status",
+      options: statusOptions,
+      value: status,
+      onChange: setStatus,
+    },
+  ]}
+  onClear={() => {
+    setQuery("");
+    setStatus("");
+  }}
+/>;
+```
+
+Every value is controlled: FilterBar renders search, filters and sort, and you decide what they match. It installs [Badge](/docs/components/badge), [Button](/docs/components/button), [Drawer](/docs/components/drawer), [Dropdown](/docs/components/dropdown), [Input Search](/docs/components/input-search) and [Select](/docs/components/select) as registry dependencies.
+
+## Examples
+
+### Search, filter and sort
+
+The Filter menu adds single-choice filters; each active filter becomes a chip that changes or removes it. `""` means no filter. Offer sort options only for orders your data source supports. When the bar is narrow, filters and sort move into a drawer.
+
+<ComponentPreview name="filter-bar-demo" title="filter-bar-demo.tsx">
+  <FilterBarDemo />
+</ComponentPreview>
+
+## Behavior & Accessibility
+
+- Search has an accessible name from `search.label` or its placeholder. Chips have separate change and remove buttons named by `labels.change(field)` and `labels.remove(field)`.
+- Debounce search in your own state; FilterBar calls `onChange` on every keystroke.
+- All visible text comes from `labels`, so the bar can be fully localized.
+
+## Storybook Stories (Optional)
+
+Install Filter Bar first, then add its portable stories to your existing React Storybook:
+
+```bash
+npx shadcn@latest add https://vandor-ui.vercel.app/r/filter-bar-stories.json
+```
+
+This adds only `filter-bar.stories.tsx` beside Filter Bar in your configured UI directory. It does not reinstall Filter Bar, add packages, or modify `.storybook/`. Review overwrite prompts for existing stories. Supply `@storybook/react` matching your Storybook version and React; stories are typechecked and composed against Storybook React 10.6.9. No extra example dependencies are required.
+
+Include `../components/ui/**/*.stories.@(js|jsx|mjs|ts|tsx)` in `.storybook/main.ts`, adjusted for your UI directory. Import your application's Tailwind/global stylesheet in `.storybook/preview.ts` and include the UI/stories directory in Tailwind source scanning. Stories inherit your theme and decorators.

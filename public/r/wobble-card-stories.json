@@ -1,0 +1,14 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "wobble-card-stories",
+  "title": "Wobble Card Stories",
+  "description": "Optional portable Wobble Card stories. Install Wobble Card first; no component or Storybook configuration is overwritten.",
+  "files": [
+    {
+      "path": "registry/new-york/wobble-card.stories.tsx",
+      "content": "import type { Meta, StoryObj } from \"@storybook/react\";\nimport { Building2, CreditCard, Wallet } from \"lucide-react\";\n\nimport { WobbleCard } from \"./wobble-card\";\n\nconst meta = {\n  args: { children: null },\n  component: WobbleCard,\n  parameters: { layout: \"padded\" },\n  title: \"Vandor UI/Wobble Card\",\n} satisfies Meta<typeof WobbleCard>;\n\nexport default meta;\nexport const PointerTracking: StoryObj<typeof meta> = {\n  render: (args) => (\n    <div className=\"mx-auto grid max-w-6xl gap-4 lg:grid-cols-3\">\n      <WobbleCard {...args} containerClassName=\"min-h-56 lg:col-span-2\">\n        <h2 className=\"relative text-2xl font-semibold\">Payments</h2>\n        <CreditCard\n          aria-hidden=\"true\"\n          strokeWidth={1}\n          className=\"absolute -right-5 -bottom-8 size-48 opacity-20\"\n        />\n      </WobbleCard>\n      <WobbleCard {...args} containerClassName=\"min-h-56\">\n        <h2 className=\"relative text-2xl font-semibold\">Payouts</h2>\n        <Wallet\n          aria-hidden=\"true\"\n          strokeWidth={1}\n          className=\"absolute -right-5 -bottom-8 size-48 opacity-20\"\n        />\n      </WobbleCard>\n      <WobbleCard {...args} containerClassName=\"min-h-56 lg:col-span-3\">\n        <h2 className=\"relative text-2xl font-semibold\">Clinics</h2>\n        <Building2\n          aria-hidden=\"true\"\n          strokeWidth={1}\n          className=\"absolute -right-5 -bottom-8 size-48 opacity-20\"\n        />\n      </WobbleCard>\n    </div>\n  ),\n};\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:item"
+}

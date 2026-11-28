@@ -32,10 +32,25 @@ import {
   getButtonDefaults,
 } from "@/lib/button-playground";
 import {
+  chartProps,
+  getChartCode,
+  getChartDefaults,
+} from "@/lib/chart-playground";
+import {
   checkboxProps,
   getCheckboxCode,
   getCheckboxDefaults,
 } from "@/lib/checkbox-playground";
+import {
+  collectionProps,
+  getCollectionCode,
+  getCollectionDefaults,
+} from "@/lib/collection-playground";
+import {
+  commandPaletteProps,
+  getCommandPaletteCode,
+  getCommandPaletteDefaults,
+} from "@/lib/command-palette-playground";
 import {
   copyableIdProps,
   getCopyableIdCode,
@@ -81,6 +96,11 @@ import {
   getErrorStateCode,
   getErrorStateDefaults,
 } from "@/lib/error-state-playground";
+import {
+  filterBarProps,
+  getFilterBarCode,
+  getFilterBarDefaults,
+} from "@/lib/filter-bar-playground";
 import {
   frameProps,
   getFrameCode,
@@ -162,6 +182,11 @@ import {
   getTooltipDefaults,
   tooltipProps,
 } from "@/lib/tooltip-playground";
+import {
+  wobbleCardProps,
+  getWobbleCardCode,
+  getWobbleCardDefaults,
+} from "@/lib/wobble-card-playground";
 import registry from "@/registry.json";
 
 interface ComponentDocDefinition {
@@ -226,9 +251,21 @@ export const componentDocDefinitions: Record<string, ComponentDocDefinition> = {
     },
     props: buttonProps,
   },
+  chart: {
+    playground: { code: getChartCode(getChartDefaults()) },
+    props: chartProps,
+  },
   checkbox: {
     playground: { code: getCheckboxCode(getCheckboxDefaults()) },
     props: checkboxProps,
+  },
+  collection: {
+    playground: { code: getCollectionCode(getCollectionDefaults()) },
+    props: collectionProps,
+  },
+  "command-palette": {
+    playground: { code: getCommandPaletteCode(getCommandPaletteDefaults()) },
+    props: commandPaletteProps,
   },
   "copyable-id": {
     playground: { code: getCopyableIdCode(getCopyableIdDefaults()) },
@@ -281,6 +318,10 @@ export const componentDocDefinitions: Record<string, ComponentDocDefinition> = {
   "error-state": {
     playground: { code: getErrorStateCode(getErrorStateDefaults()) },
     props: errorStateProps,
+  },
+  "filter-bar": {
+    playground: { code: getFilterBarCode(getFilterBarDefaults()) },
+    props: filterBarProps,
   },
   frame: {
     nativePropsDescription:
@@ -357,6 +398,10 @@ export const componentDocDefinitions: Record<string, ComponentDocDefinition> = {
       "Tooltip and TooltipProvider inherit Base UI root/provider props and do not render DOM nodes. TooltipTrigger inherits Base UI Trigger props. TooltipContent forwards Popup props and only the listed Positioner options, retaining custom render elements, refs, and event handlers. TooltipTrigger.disabled disables the tooltip, not the button action.",
     playground: { code: getTooltipCode(getTooltipDefaults()) },
     props: tooltipProps,
+  },
+  "wobble-card": {
+    playground: { code: getWobbleCardCode(getWobbleCardDefaults()) },
+    props: wobbleCardProps,
   },
 };
 

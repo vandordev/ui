@@ -1,0 +1,14 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "command-palette-stories",
+  "title": "Command Palette Stories",
+  "description": "Optional portable Command Palette stories. Install Command Palette first; no component or Storybook configuration is overwritten.",
+  "files": [
+    {
+      "path": "registry/new-york/command-palette.stories.tsx",
+      "content": "import type { Meta, StoryObj } from \"@storybook/react\";\nimport { CreditCard, LayoutDashboard, Package, Settings } from \"lucide-react\";\nimport { useState } from \"react\";\nimport { fn } from \"storybook/test\";\n\nimport { Button } from \"./button\";\nimport { CommandPalette } from \"./command-palette\";\nimport type { CommandPaletteItem } from \"./command-palette\";\n\nconst items: CommandPaletteItem[] = [\n  {\n    group: \"Pages\",\n    icon: <LayoutDashboard />,\n    id: \"overview\",\n    label: \"Overview\",\n  },\n  { group: \"Pages\", icon: <CreditCard />, id: \"payments\", label: \"Payments\" },\n  { group: \"Pages\", icon: <Package />, id: \"products\", label: \"Products\" },\n  {\n    group: \"Settings\",\n    hint: \"Settings\",\n    icon: <Settings />,\n    id: \"settings\",\n    label: \"Workspace settings\",\n  },\n  ...Array.from({ length: 12 }, (_, index) => ({\n    group: \"Switch organization\",\n    id: `org-${index}`,\n    label: `Organization ${index + 1}`,\n  })),\n];\n\nconst Preview = ({\n  defaultOpen = true,\n  list = items,\n}: {\n  defaultOpen?: boolean;\n  list?: CommandPaletteItem[];\n}) => {\n  const [open, setOpen] = useState(defaultOpen);\n  const [selected, setSelected] = useState<string>();\n  return (\n    <div className=\"flex flex-col items-start gap-3 p-6\">\n      <Button variant=\"outline\" onClick={() => setOpen(true)}>\n        Open palette\n      </Button>\n      <p className=\"text-sm text-muted-foreground\" aria-live=\"polite\">\n        {selected ? `Selected: ${selected}` : \"Nothing selected\"}\n      </p>\n      <CommandPalette\n        open={open}\n        onOpenChange={setOpen}\n        items={list}\n        onSelect={(item) => setSelected(item.label)}\n      />\n    </div>\n  );\n};\n\nconst meta = {\n  argTypes: {\n    items: { control: false },\n    onOpenChange: { control: false },\n    onSelect: { control: false },\n  },\n  args: {\n    items,\n    onOpenChange: fn(),\n    onSelect: fn(),\n    open: true,\n  },\n  component: CommandPalette,\n  parameters: { layout: \"fullscreen\" },\n  render: () => <Preview />,\n  title: \"Vandor UI/Command Palette\",\n} satisfies Meta<typeof CommandPalette>;\nexport default meta;\ntype Story = StoryObj<typeof meta>;\n\nexport const Default: Story = {};\nexport const Closed: Story = { render: () => <Preview defaultOpen={false} /> };\nexport const Empty: Story = { render: () => <Preview list={[]} /> };\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:item"
+}

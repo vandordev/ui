@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "wobble-card",
+  "title": "Wobble Card",
+  "description": "A card that tilts and shifts toward the pointer with a noise texture, inert under reduced motion.",
+  "dependencies": [
+    "cn",
+    "motion@^12.38.0"
+  ],
+  "files": [
+    {
+      "path": "registry/new-york/wobble-card.tsx",
+      "content": "\"use client\";\n\nimport { cn } from \"cn\";\nimport { motion, useReducedMotion } from \"motion/react\";\nimport { useState } from \"react\";\nimport type { ReactNode } from \"react\";\n\nconst transition = \"transform 0.1s ease-out\";\nconst noiseTexture =\n  \"url(\\\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='128' height='128'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E\\\")\";\n\nexport const WobbleCard = ({\n  children,\n  className,\n  containerClassName,\n}: {\n  children: ReactNode;\n  className?: string;\n  containerClassName?: string;\n}) => {\n  const reducedMotion = useReducedMotion();\n  const [offset, setOffset] = useState<{ x: number; y: number } | null>(null);\n  const hover = reducedMotion ? null : offset;\n\n  return (\n    <motion.section\n      data-slot=\"wobble-card\"\n      className={cn(\n        \"relative isolate grid min-w-0 overflow-hidden rounded-2xl border border-border bg-secondary text-secondary-foreground shadow-sm\",\n        \"motion-reduce:transform-none!\",\n        containerClassName\n      )}\n      onPointerMove={(event) => {\n        if (reducedMotion || event.pointerType !== \"mouse\") {\n          return;\n        }\n        const { left, top, width, height } =\n          event.currentTarget.getBoundingClientRect();\n        setOffset({\n          x: (event.clientX - left - width / 2) / 20,\n          y: (event.clientY - top - height / 2) / 20,\n        });\n      }}\n      onPointerLeave={() => setOffset(null)}\n      style={{\n        transform: hover\n          ? `translate3d(${hover.x}px, ${hover.y}px, 0)`\n          : undefined,\n        transition,\n      }}\n    >\n      <motion.div\n        className={cn(\n          \"relative grid px-4 py-20 sm:px-10 motion-reduce:transform-none!\",\n          className\n        )}\n        style={{\n          transform: hover\n            ? `translate3d(${-hover.x}px, ${-hover.y}px, 0) scale(1.03)`\n            : undefined,\n          transition,\n        }}\n      >\n        <div\n          aria-hidden=\"true\"\n          className=\"pointer-events-none absolute inset-0 opacity-10 [mask-image:radial-gradient(black,transparent_75%)]\"\n          style={{ backgroundImage: noiseTexture }}\n        />\n        {children}\n      </motion.div>\n    </motion.section>\n  );\n};\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

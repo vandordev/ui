@@ -10,7 +10,10 @@
     "boring-avatar",
     "button",
     "calendar",
+    "chart",
     "checkbox",
+    "collection",
+    "command-palette",
     "copyable-id",
     "data-grid",
     "date-picker",
@@ -24,6 +27,7 @@
     "dropdown",
     "empty",
     "error-state",
+    "filter-bar",
     "frame",
     "input",
     "input-amount",
@@ -48,6 +52,7 @@
     "tabs",
     "textarea",
     "toast",
-    "tooltip"
+    "tooltip",
+    "wobble-card"
   ]
 }

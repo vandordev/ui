@@ -1,0 +1,62 @@
+---
+title: Collection
+description: A responsive record list that is a sortable table when wide and stacked rows or cards when narrow, with whole-row links.
+component: collection
+---
+
+import { ComponentPreview } from "@/components/component-preview";
+import { CollectionDemo } from "@/examples/collection-demo";
+
+## Usage
+
+```tsx
+"use client";
+
+import { Collection } from "@/components/ui/collection";
+
+<Collection
+  label="Payments"
+  items={payments}
+  columns={[
+    { id: "buyer", header: "Buyer", cell: (payment) => payment.buyer },
+    {
+      id: "amount",
+      header: "Amount",
+      align: "end",
+      cell: (payment) => payment.total,
+    },
+  ]}
+  getKey={(payment) => payment.id}
+  getLink={(payment) => <Link href={`/payments/${payment.id}`} />}
+/>;
+```
+
+Collection lays out records, not data operations: you own fetching, filtering and sorting. Pair it with [Filter Bar](/docs/components/filter-bar) above and [Empty](/docs/components/empty) when there are no records. For server-driven pagination and selection use [DataGrid](/docs/components/data-grid). Requires Base UI 1.8+, `lucide-react` and `cn`.
+
+## Examples
+
+### Payments table
+
+The layout responds to the collection's own width (a 42rem container query), not the viewport, so a narrow side pane behaves like a phone. Wide, it is a table with sortable headers; narrow, each record becomes a stacked row with its title, trailing value and meta. `getLink` makes the whole row a link while nested buttons stay independently clickable.
+
+<ComponentPreview name="collection-demo" title="collection-demo.tsx">
+  <CollectionDemo />
+</ComponentPreview>
+
+## Behavior & Accessibility
+
+- The table has a visually hidden caption from `label`; stacked rows and cards are a list with the same name. Sortable headers are buttons named `{header}, sort ascending` (or descending) and the column carries `aria-sort`.
+- Collection never sorts: `onSortChange` reports the next sort and you reorder `items` (or ask the server). Without `onSortChange`, `sortable` has no effect.
+- Missing values render as an em dash in the table and are omitted in stacked rows and cards. Interactive content inside a linked row (buttons, inputs, links) is raised above the row link and keeps its own focus and click.
+
+## Storybook Stories (Optional)
+
+Install Collection first, then add its portable stories to your existing React Storybook:
+
+```bash
+npx shadcn@latest add https://vandor-ui.vercel.app/r/collection-stories.json
+```
+
+This adds only `collection.stories.tsx` beside Collection in your configured UI directory. It does not reinstall Collection, add packages, or modify `.storybook/`. Review overwrite prompts for existing stories. Supply `@storybook/react` matching your Storybook version and React; stories are typechecked and composed against Storybook React 10.6.9. The stories also use Badge, BoringAvatar and Button; install them first.
+
+Include `../components/ui/**/*.stories.@(js|jsx|mjs|ts|tsx)` in `.storybook/main.ts`, adjusted for your UI directory. Import your application's Tailwind/global stylesheet in `.storybook/preview.ts` and include the UI/stories directory in Tailwind source scanning. Stories inherit your theme and decorators.

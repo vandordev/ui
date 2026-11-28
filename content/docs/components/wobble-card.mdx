@@ -1,0 +1,52 @@
+---
+title: Wobble Card
+description: A card that tilts and shifts toward the pointer with a noise texture, inert under reduced motion.
+component: wobble-card
+credits:
+  - name: Aceternity UI
+    url: https://ui.aceternity.com/components/wobble-card
+    contribution: Adapted the Wobble Card pointer motion and noise texture onto shadcn secondary tokens.
+---
+
+import { ComponentPreview } from "@/components/component-preview";
+import { WobbleCardDemo } from "@/examples/wobble-card-demo";
+
+## Usage
+
+```tsx
+import { WobbleCard } from "@/components/ui/wobble-card";
+
+<WobbleCard containerClassName="min-h-56">
+  <h2 className="relative text-2xl font-semibold">Payments</h2>
+</WobbleCard>;
+```
+
+A decorative surface for landing and overview pages. Requires Motion and `cn`.
+
+## Examples
+
+### Overview tiles
+
+Use `containerClassName` for size and grid spans and give text `relative` so it sits above decorative art.
+
+<ComponentPreview name="wobble-card-demo" title="wobble-card-demo.tsx">
+  <WobbleCardDemo />
+</ComponentPreview>
+
+## Behavior & Accessibility
+
+- The motion is decorative only: the card is a plain `section` with no interactive role. Put links or buttons inside it if it should do something.
+- Under reduced motion the card does not move.
+- Keep text contrast in mind over decorative art; the default uses the `secondary` surface.
+
+## Storybook Stories (Optional)
+
+Install Wobble Card first, then add its portable stories to your existing React Storybook:
+
+```bash
+npx shadcn@latest add https://vandor-ui.vercel.app/r/wobble-card-stories.json
+```
+
+This adds only `wobble-card.stories.tsx` beside Wobble Card in your configured UI directory. It does not reinstall Wobble Card, add packages, or modify `.storybook/`. Review overwrite prompts for existing stories. Supply `@storybook/react` matching your Storybook version and React; stories are typechecked and composed against Storybook React 10.6.9. The stories use `lucide-react` icons.
+
+Include `../components/ui/**/*.stories.@(js|jsx|mjs|ts|tsx)` in `.storybook/main.ts`, adjusted for your UI directory. Import your application's Tailwind/global stylesheet in `.storybook/preview.ts` and include the UI/stories directory in Tailwind source scanning. Stories inherit your theme and decorators.

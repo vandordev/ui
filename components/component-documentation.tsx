@@ -6,8 +6,11 @@ import { BadgePlayground } from "@/components/badge-playground";
 import { BlobatarPlayground } from "@/components/blobatar-playground";
 import { BoringAvatarPlayground } from "@/components/boring-avatar-playground";
 import { ButtonPlayground } from "@/components/button-playground";
+import { ChartPlayground } from "@/components/chart-playground";
 import { CheckboxPlayground } from "@/components/checkbox-playground";
 import { CodeCollapsibleWrapper } from "@/components/code-collapsible-wrapper";
+import { CollectionPlayground } from "@/components/collection-playground";
+import { CommandPalettePlayground } from "@/components/command-palette-playground";
 import { ComponentDependencies } from "@/components/component-dependencies";
 import { CopyableIdPlayground } from "@/components/copyable-id-playground";
 import { DataGridPlayground } from "@/components/data-grid-playground";
@@ -18,6 +21,7 @@ import { DrawerPlayground } from "@/components/drawer-playground";
 import { DropdownPlayground } from "@/components/dropdown-playground";
 import { EmptyPlayground } from "@/components/empty-playground";
 import { ErrorStatePlayground } from "@/components/error-state-playground";
+import { FilterBarPlayground } from "@/components/filter-bar-playground";
 import { FramePlayground } from "@/components/frame-playground";
 import { InputFamilyPlayground } from "@/components/input-family-playground";
 import { JsonViewPlayground } from "@/components/json-view-playground";
@@ -36,6 +40,7 @@ import { TablePlayground } from "@/components/table-playground";
 import { TabsPlayground } from "@/components/tabs-playground";
 import { ToastPlayground } from "@/components/toast-playground";
 import { TooltipPlayground } from "@/components/tooltip-playground";
+import { WobbleCardPlayground } from "@/components/wobble-card-playground";
 import { componentDocDefinitions } from "@/lib/component-docs";
 
 const playgrounds: Record<string, () => ReactNode> = {
@@ -46,7 +51,10 @@ const playgrounds: Record<string, () => ReactNode> = {
   "boring-avatar": BoringAvatarPlayground,
   button: ButtonPlayground,
   calendar: () => <InputFamilyPlayground component="calendar" />,
+  chart: ChartPlayground,
   checkbox: CheckboxPlayground,
+  collection: CollectionPlayground,
+  "command-palette": CommandPalettePlayground,
   "copyable-id": CopyableIdPlayground,
   "data-grid": DataGridPlayground,
   "date-picker": () => <InputFamilyPlayground component="date-picker" />,
@@ -66,6 +74,7 @@ const playgrounds: Record<string, () => ReactNode> = {
   dropdown: DropdownPlayground,
   empty: EmptyPlayground,
   "error-state": ErrorStatePlayground,
+  "filter-bar": FilterBarPlayground,
   frame: FramePlayground,
   input: () => <InputFamilyPlayground component="input" />,
   "input-amount": () => <InputFamilyPlayground component="input-amount" />,
@@ -91,6 +100,7 @@ const playgrounds: Record<string, () => ReactNode> = {
   textarea: () => <InputFamilyPlayground component="textarea" />,
   toast: ToastPlayground,
   tooltip: TooltipPlayground,
+  "wobble-card": WobbleCardPlayground,
 };
 
 export const ComponentDocumentation = ({

@@ -1840,6 +1840,165 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "collection",
+      "type": "registry:ui",
+      "title": "Collection",
+      "description": "A responsive record list that is a sortable table when wide and stacked rows or cards when narrow, with whole-row links.",
+      "dependencies": ["@base-ui/react@^1.8.0", "cn", "lucide-react@1.11.0"],
+      "files": [
+        {
+          "path": "registry/new-york/collection.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "collection-stories",
+      "type": "registry:item",
+      "title": "Collection Stories",
+      "description": "Optional portable Collection stories. Install Collection first; no component or Storybook configuration is overwritten.",
+      "files": [
+        {
+          "path": "registry/new-york/collection.stories.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "filter-bar",
+      "type": "registry:ui",
+      "title": "Filter Bar",
+      "description": "A toolbar for collections: search, single-choice filters as removable chips, optional sort, and a drawer when narrow.",
+      "registryDependencies": [
+        "https://vandor-ui.vercel.app/r/badge.json",
+        "https://vandor-ui.vercel.app/r/button.json",
+        "https://vandor-ui.vercel.app/r/drawer.json",
+        "https://vandor-ui.vercel.app/r/dropdown.json",
+        "https://vandor-ui.vercel.app/r/input-search.json",
+        "https://vandor-ui.vercel.app/r/select.json"
+      ],
+      "dependencies": ["cn", "lucide-react@1.11.0"],
+      "files": [
+        {
+          "path": "registry/new-york/filter-bar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "filter-bar-stories",
+      "type": "registry:item",
+      "title": "Filter Bar Stories",
+      "description": "Optional portable Filter Bar stories. Install Filter Bar first; no component or Storybook configuration is overwritten.",
+      "files": [
+        {
+          "path": "registry/new-york/filter-bar.stories.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "command-palette",
+      "type": "registry:ui",
+      "registryDependencies": [
+        "https://vandor-ui.vercel.app/r/motion-tokens.json"
+      ],
+      "title": "Command Palette",
+      "description": "A Base UI dialog and autocomplete composed into a grouped, keyboard-first command palette.",
+      "dependencies": ["@base-ui/react@^1.8.0", "cn", "lucide-react@1.11.0"],
+      "files": [
+        {
+          "path": "registry/new-york/command-palette.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "command-palette-stories",
+      "type": "registry:item",
+      "title": "Command Palette Stories",
+      "description": "Optional portable Command Palette stories. Install Command Palette first; no component or Storybook configuration is overwritten.",
+      "files": [
+        {
+          "path": "registry/new-york/command-palette.stories.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "chart",
+      "type": "registry:ui",
+      "title": "Chart",
+      "description": "Recharts-based AreaTrend, BarList, Donut and StackedColumns with a validated categorical palette and accessible data tables.",
+      "cssVars": {
+        "theme": {
+          "color-viz-1": "var(--viz-1)",
+          "color-viz-2": "var(--viz-2)",
+          "color-viz-3": "var(--viz-3)",
+          "color-viz-4": "var(--viz-4)",
+          "color-viz-5": "var(--viz-5)"
+        },
+        "light": {
+          "viz-1": "#2a78d6",
+          "viz-2": "#eb6834",
+          "viz-3": "#1baf7a",
+          "viz-4": "#eda100",
+          "viz-5": "#e87ba4"
+        },
+        "dark": {
+          "viz-1": "#3987e5",
+          "viz-2": "#d95926",
+          "viz-3": "#199e70",
+          "viz-4": "#c98500",
+          "viz-5": "#d55181"
+        }
+      },
+      "dependencies": ["cn", "motion@^12.38.0", "recharts@3.11.1"],
+      "files": [
+        {
+          "path": "registry/new-york/chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "chart-stories",
+      "type": "registry:item",
+      "title": "Chart Stories",
+      "description": "Optional portable Chart stories. Install Chart first; no component or Storybook configuration is overwritten.",
+      "files": [
+        {
+          "path": "registry/new-york/chart.stories.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "wobble-card",
+      "type": "registry:ui",
+      "title": "Wobble Card",
+      "description": "A card that tilts and shifts toward the pointer with a noise texture, inert under reduced motion.",
+      "dependencies": ["cn", "motion@^12.38.0"],
+      "files": [
+        {
+          "path": "registry/new-york/wobble-card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "wobble-card-stories",
+      "type": "registry:item",
+      "title": "Wobble Card Stories",
+      "description": "Optional portable Wobble Card stories. Install Wobble Card first; no component or Storybook configuration is overwritten.",
+      "files": [
+        {
+          "path": "registry/new-york/wobble-card.stories.tsx",
+          "type": "registry:ui"
+        }
+      ]
     }
   ]
 }

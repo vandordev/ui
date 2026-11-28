@@ -1,0 +1,57 @@
+---
+title: Command Palette
+description: A Base UI dialog and autocomplete composed into a grouped, keyboard-first command palette.
+component: command-palette
+credits:
+  - name: Base UI
+    url: https://base-ui.com/react/components/autocomplete
+    contribution: Composed from Base UI's Autocomplete command palette example inside a Base UI Dialog.
+---
+
+import { ComponentPreview } from "@/components/component-preview";
+import { CommandPaletteDemo } from "@/examples/command-palette-demo";
+
+## Usage
+
+```tsx
+"use client";
+
+import { CommandPalette } from "@/components/ui/command-palette";
+
+<CommandPalette
+  open={open}
+  onOpenChange={setOpen}
+  items={[{ id: "payments", label: "Payments", group: "Pages" }]}
+  onSelect={(item) => router.push(`/${item.id}`)}
+/>;
+```
+
+The palette is controlled: bind Cmd/Ctrl+K (or [AppShell](/docs/components/app-shell)'s `onSearch`) to open it, and navigate in `onSelect`. Requires Base UI 1.8+, `lucide-react`, `cn` and the shared `motion-tokens` item.
+
+## Examples
+
+### Pages and settings
+
+Items render under group headings in the order groups first appear. Typing a group name matches its items too. `hint` adds trailing text such as a shortcut.
+
+<ComponentPreview name="command-palette-demo" title="command-palette-demo.tsx">
+  <CommandPaletteDemo />
+</ComponentPreview>
+
+## Behavior & Accessibility
+
+- The dialog is labelled by `labels.title`; the input is described by keyboard instructions. Arrow keys move the highlight, Enter selects, Escape closes and returns focus to the trigger.
+- `onSelect` runs after the palette closes itself. The query resets every time it opens; use `onQueryChange` to build items from typed text, such as an ID lookup.
+- The open and close transition uses the shared motion tokens and is disabled under reduced motion.
+
+## Storybook Stories (Optional)
+
+Install Command Palette first, then add its portable stories to your existing React Storybook:
+
+```bash
+npx shadcn@latest add https://vandor-ui.vercel.app/r/command-palette-stories.json
+```
+
+This adds only `command-palette.stories.tsx` beside Command Palette in your configured UI directory. It does not reinstall Command Palette, add packages, or modify `.storybook/`. Review overwrite prompts for existing stories. Supply `@storybook/react` matching your Storybook version and React; stories are typechecked and composed against Storybook React 10.6.9. The stories also use Button and `storybook/test` from your `storybook` package.
+
+Include `../components/ui/**/*.stories.@(js|jsx|mjs|ts|tsx)` in `.storybook/main.ts`, adjusted for your UI directory. Import your application's Tailwind/global stylesheet in `.storybook/preview.ts` and include the UI/stories directory in Tailwind source scanning. Stories inherit your theme and decorators.

@@ -1,0 +1,46 @@
+---
+title: Chart
+description: Recharts-based AreaTrend, BarList, Donut and StackedColumns with a validated categorical palette and accessible data tables.
+component: chart
+---
+
+import { ComponentPreview } from "@/components/component-preview";
+import { ChartDemo } from "@/examples/chart-demo";
+
+## Usage
+
+```tsx
+import { AreaTrend } from "@/components/ui/chart";
+
+<AreaTrend data={days} label="Daily revenue" formatValue={formatUsd} />;
+```
+
+Four charts share one look: AreaTrend for a single series over time, BarList for ranked categories, Donut for shares of a whole, and StackedColumns for series over time. Requires `recharts`, Motion and `cn`. The registry adds `--viz-1` to `--viz-5` to your theme.
+
+## Examples
+
+### Transactions and method share
+
+Pass exact values and a `formatValue` for tooltips and tables; `formatTick` or `formatLabel` give compact axis text. Semantic series colors (success, destructive) always come with a legend label.
+
+<ComponentPreview name="chart-demo" title="chart-demo.tsx">
+  <ChartDemo />
+</ComponentPreview>
+
+## Behavior & Accessibility
+
+- Each chart is a `figure` named by `label` with a visually hidden data table, so screen readers get the exact numbers instead of the drawing.
+- `chartRamp` lists the five categorical hues in a validated order (distinct for common color-vision deficiencies); keep the order and fold extra categories into an "Other" slice rather than cycling colors.
+- Tooltips never catch the pointer and snap instead of sliding. Entry animations are skipped under reduced motion.
+
+## Storybook Stories (Optional)
+
+Install Chart first, then add its portable stories to your existing React Storybook:
+
+```bash
+npx shadcn@latest add https://vandor-ui.vercel.app/r/chart-stories.json
+```
+
+This adds only `chart.stories.tsx` beside Chart in your configured UI directory. It does not reinstall Chart, add packages, or modify `.storybook/`. Review overwrite prompts for existing stories. Supply `@storybook/react` matching your Storybook version and React; stories are typechecked and composed against Storybook React 10.6.9. No extra example dependencies are required.
+
+Include `../components/ui/**/*.stories.@(js|jsx|mjs|ts|tsx)` in `.storybook/main.ts`, adjusted for your UI directory. Import your application's Tailwind/global stylesheet in `.storybook/preview.ts` and include the UI/stories directory in Tailwind source scanning. Stories inherit your theme and decorators.
