@@ -32,7 +32,9 @@ export default function IndexPage() {
         </section>
 
         <section className="container-wrapper pb-8 lg:pb-12">
-          <HomePreviews />
+          <div className="container">
+            <HomePreviews />
+          </div>
         </section>
       </PageTransition>
     </>
