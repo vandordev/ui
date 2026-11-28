@@ -37,12 +37,14 @@ test("motionTokens mirrors the CSS variables in seconds", () => {
 test("every item using motion tokens declares the registry dependency", () => {
   const usesTokens = (file) =>
     /from "\.\/motion-tokens"|\(--(motion|ease)-/.test(
-      fs.readFileSync(path.join(process.cwd(), file.path), "utf8")
+      fs.readFileSync(path.join(process.cwd(), file.path), "utf-8")
     );
   for (const item of registry.items) {
-    if (item.name === "motion-tokens" || item.name.endsWith("-stories"))
+    const skipped =
+      item.name === "motion-tokens" || item.name.endsWith("-stories");
+    if (skipped || !(item.files ?? []).some(usesTokens)) {
       continue;
-    if (!(item.files ?? []).some(usesTokens)) continue;
+    }
     assert.ok(
       item.registryDependencies?.includes(MOTION_TOKENS_URL),
       `${item.name} uses motion tokens without depending on motion-tokens`

@@ -75,7 +75,7 @@ test("QrCode encodes UTF-8 locally into a labelled, quiet-zoned square SVG", () 
   assert.match(html, /fill="#fff"/);
   assert.match(html, /<path d="M\d+ \d+h1v1h-1z/);
   const qrcode = require("qrcode-generator");
-  assert.deepEqual(qrcode.stringToBytes("é"), [0xC3, 0xA9]);
+  assert.deepEqual(qrcode.stringToBytes("é"), [195, 169]);
 });
 
 test("JsonView pretty-prints values, survives circular input and toggles long content", async () => {

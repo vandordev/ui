@@ -33,6 +33,12 @@ test("Switch artifacts and generated demos compile in an isolated consumer", () 
         artifact.files[0].content
       );
     }
+    // Registry dependency installed next to Switch by the CLI.
+    writeFileSync(
+      path.join(ui, "motion-tokens.ts"),
+      JSON.parse(readFileSync("public/r/motion-tokens.json", "utf-8")).files[0]
+        .content
+    );
     const { getSwitchCode, getSwitchDefaults } = createJiti(__filename, {
       alias: { "@": project },
       fsCache: false,
