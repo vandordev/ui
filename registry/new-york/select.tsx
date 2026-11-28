@@ -433,7 +433,7 @@ const Select = <
           className={cn(
             "w-full",
             labelStyle === "floating" &&
-              "before:border-transparent before:shadow-none focus-visible:ring-0",
+              "before:border-transparent before:shadow-none dark:before:shadow-none focus-visible:ring-0",
             triggerProps?.className
           )}
           size={size}

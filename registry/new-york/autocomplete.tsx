@@ -524,7 +524,7 @@ const Assembly = <Item,>({ props }: { props: AutocompleteProps<Item> }) => {
     <AutocompleteInput
       id={id}
       className={cn(
-        "h-7 min-h-7 min-w-16 flex-1 rounded-none border-0 bg-transparent bg-none px-0 shadow-none focus-within:ring-0 dark:bg-transparent",
+        "h-7 min-h-7 min-w-16 flex-1 rounded-none border-0 bg-transparent bg-none px-0 shadow-none focus-within:ring-0 dark:bg-transparent dark:shadow-none",
         floating && !raised && "placeholder:text-transparent"
       )}
     />
@@ -560,7 +560,7 @@ const Assembly = <Item,>({ props }: { props: AutocompleteProps<Item> }) => {
             surface,
             "flex items-center gap-1",
             floating &&
-              "border-transparent shadow-none focus-within:border-transparent focus-within:ring-0 data-invalid:border-transparent data-invalid:ring-0",
+              "border-transparent shadow-none dark:shadow-none focus-within:border-transparent focus-within:ring-0 data-invalid:border-transparent data-invalid:ring-0",
             props.size === "sm" && "min-h-8"
           )}
           onFocus={() => {

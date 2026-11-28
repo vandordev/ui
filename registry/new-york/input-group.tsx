@@ -26,7 +26,7 @@ export const InputGroupInput = ({ className, ...props }: InputProps) => (
     data-slot="input-group-control"
     containerClassName="min-w-px flex-1 basis-0 [&>[data-slot=input-outline]]:-top-[7px] [&>[data-slot=input-outline]]:rounded-none [&>[data-slot=input-outline]]:border-x-0 [&>[data-slot=input-outline]]:border-b-0 group-not-has-[[data-align=inline-start]]/input-group:group-not-has-[[data-align=block-start]]/input-group:[&>[data-slot=input-outline]]:rounded-tl-md group-not-has-[[data-align=inline-end]]/input-group:group-not-has-[[data-align=block-start]]/input-group:[&>[data-slot=input-outline]]:rounded-tr-md group-focus-within/input-group:[&>[data-slot=input-outline]]:border-ring group-has-[[aria-invalid=true]]/input-group:[&>[data-slot=input-outline]]:border-destructive"
     className={cn(
-      "min-w-0 flex-1 basis-0 rounded-none border-0 bg-transparent bg-none shadow-none focus-visible:ring-0 disabled:opacity-100 dark:bg-transparent",
+      "min-w-0 flex-1 basis-0 rounded-none border-0 bg-transparent bg-none shadow-none focus-visible:ring-0 disabled:opacity-100 dark:bg-transparent dark:shadow-none",
       props.label && props.labelStyle !== "static" && "h-[38px]",
       className
     )}
