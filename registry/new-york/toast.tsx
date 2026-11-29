@@ -656,7 +656,7 @@ const ToastCard = ({
               type="button"
               aria-label="Dismiss all notifications"
               onClick={() => toast.dismiss()}
-              className="pointer-events-auto flex size-8 items-center justify-center rounded-full bg-neutral-950 text-neutral-300 dark:bg-neutral-50 dark:text-neutral-600 focus-visible:outline-2 focus-visible:outline-ring"
+              className="pointer-events-auto flex size-8 cursor-pointer items-center justify-center rounded-full bg-neutral-950 text-neutral-300 dark:bg-neutral-50 dark:text-neutral-600 focus-visible:outline-2 focus-visible:outline-ring"
             >
               <XIcon aria-hidden="true" className="size-4" />
             </button>
@@ -686,7 +686,7 @@ const ToastCard = ({
           aria-label="Dismiss notification"
           onClick={() => toast.dismiss(item.id)}
           className={cn(
-            "pointer-events-auto absolute z-20 flex size-7 items-center justify-center rounded-full text-neutral-400 hover:bg-white/10 hover:text-white dark:text-neutral-500 dark:hover:bg-black/5 dark:hover:text-neutral-950 focus-visible:outline-2 focus-visible:outline-ring",
+            "pointer-events-auto absolute z-20 flex size-7 cursor-pointer items-center justify-center rounded-full text-neutral-400 hover:bg-white/10 hover:text-white dark:text-neutral-500 dark:hover:bg-black/5 dark:hover:text-neutral-950 focus-visible:outline-2 focus-visible:outline-ring",
             isTop ? "top-2.5" : "bottom-2.5",
             !isCenter && (position.endsWith("left") ? "left-3" : "right-3")
           )}

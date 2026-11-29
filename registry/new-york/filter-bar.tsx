@@ -242,7 +242,7 @@ export const FilterBar = ({
                   <button
                     type="button"
                     aria-label={labels.change(field.label)}
-                    className="inline-flex h-full min-w-0 items-center gap-1 ps-2 pe-1.5 outline-none hover:bg-accent focus-visible:bg-accent"
+                    className="inline-flex h-full min-w-0 cursor-pointer items-center gap-1 ps-2 pe-1.5 outline-none hover:bg-accent focus-visible:bg-accent"
                   >
                     <span className="text-muted-foreground">{field.label}</span>
                     <span className="truncate font-medium">
@@ -257,7 +257,7 @@ export const FilterBar = ({
                 type="button"
                 aria-label={labels.remove(field.label)}
                 onClick={() => field.onChange("")}
-                className="inline-flex h-full items-center border-s border-border px-1.5 text-muted-foreground outline-none hover:bg-accent hover:text-foreground focus-visible:bg-accent"
+                className="inline-flex h-full cursor-pointer items-center border-s border-border px-1.5 text-muted-foreground outline-none hover:bg-accent hover:text-foreground focus-visible:bg-accent"
               >
                 <X aria-hidden="true" className="size-3.5" />
               </button>

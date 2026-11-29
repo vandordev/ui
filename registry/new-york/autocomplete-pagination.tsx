@@ -55,7 +55,7 @@ export const AutocompletePagination = ({
           c.loading ||
           Boolean(c.error || c.hintMessage)
         }
-        className="shrink-0 rounded-sm px-2 py-1 outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50"
+        className="shrink-0 cursor-pointer rounded-sm px-2 py-1 outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50"
         onClick={() => {
           void a.loadPage(Boolean(page.error)).catch(() => undefined);
         }}

@@ -48,7 +48,7 @@ export const AutocompleteFeedback = ({
         <button
           type="button"
           disabled={c.disabled || c.readOnly || c.loading}
-          className="shrink-0 rounded-sm px-2 py-1 text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="shrink-0 cursor-pointer rounded-sm px-2 py-1 text-foreground outline-none disabled:cursor-not-allowed focus-visible:ring-2 focus-visible:ring-ring"
           onClick={async () => {
             if (a.open && !c.disabled && !c.readOnly) {
               try {

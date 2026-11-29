@@ -102,7 +102,7 @@ const triggerClasses = (
   size: "default" | "sm" = "default"
 ) =>
   cn(
-    "relative inline-flex shrink-0 items-center justify-center gap-2 font-medium whitespace-nowrap text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50 data-active:text-foreground data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
+    "relative inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 font-medium whitespace-nowrap text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50 data-active:text-foreground data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
     size === "sm"
       ? "min-h-7 px-2.5 py-1 text-xs [&_svg]:size-3.5"
       : "min-h-9 px-3 py-2 text-sm",

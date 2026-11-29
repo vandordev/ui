@@ -187,7 +187,7 @@ const SortButton = ({
       }
       aria-label={`${column.header}, ${active === "asc" ? labels.sortDescending : labels.sortAscending}`}
       className={cn(
-        "-mx-1.5 inline-flex h-7 items-center gap-1 rounded-md px-1.5 transition-colors outline-none hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/50 motion-reduce:transition-none",
+        "-mx-1.5 inline-flex h-7 cursor-pointer items-center gap-1 rounded-md px-1.5 transition-colors outline-none hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/50 motion-reduce:transition-none",
         active && "text-foreground",
         column.align === "end" && "flex-row-reverse"
       )}

@@ -130,7 +130,7 @@ export const CommandPalette = <Item extends CommandPaletteItem>({
                               onSelect(item);
                             }}
                             className={cn(
-                              "flex h-9 cursor-default items-center gap-2.5 rounded-md px-2 text-sm outline-none select-none [scroll-margin-block:0.375rem]",
+                              "flex h-9 cursor-pointer items-center gap-2.5 rounded-md px-2 text-sm outline-none select-none [scroll-margin-block:0.375rem]",
                               "data-highlighted:bg-accent data-highlighted:text-accent-foreground"
                             )}
                           >

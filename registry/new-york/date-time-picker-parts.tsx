@@ -160,7 +160,7 @@ const TimeColumn = ({
               onSelect(option.value);
             }
           }}
-          className="flex h-8 w-full items-center justify-center rounded-md text-sm tabular-nums outline-none hover:bg-accent hover:text-accent-foreground aria-selected:bg-primary aria-selected:text-primary-foreground aria-selected:hover:bg-primary/90"
+          className="flex h-8 w-full cursor-pointer items-center justify-center rounded-md text-sm tabular-nums disabled:cursor-not-allowed outline-none hover:bg-accent hover:text-accent-foreground aria-selected:bg-primary aria-selected:text-primary-foreground aria-selected:hover:bg-primary/90"
         >
           {option.label}
         </button>
