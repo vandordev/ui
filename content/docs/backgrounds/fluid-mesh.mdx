@@ -1,0 +1,79 @@
+---
+title: FluidMesh
+description: Flowing, warping gradient mesh.
+component: fluid-mesh
+---
+
+import { ComponentPreview } from "@/components/component-preview";
+import { FluidMeshDemo } from "@/examples/fluid-mesh-demo";
+import { FluidMeshSurfacesDemo } from "@/examples/fluid-mesh-surfaces-demo";
+
+## Usage
+
+```tsx
+import { FluidMesh } from "@/components/ui/fluid-mesh";
+
+export function AuroraSection() {
+  return (
+    <FluidMesh className="min-h-64 rounded-xl border border-border">
+      <div className="flex min-h-64 items-center justify-center p-6">
+        <h2 className="text-2xl font-semibold">Fluid Mesh Aurora</h2>
+      </div>
+    </FluidMesh>
+  );
+}
+```
+
+Use `FluidMesh` for soft, slow-moving atmospheric gradients across monochrome surfaces without visible 8-bit color banding. When `surface="auto"`, your stylesheet must supply the `--background`, `--foreground`, `--border`, and `--muted-foreground` CSS tokens (plus `.dark` or `data-theme="dark"` for dark mode); `"use client"` is already declared so Next.js Server Components can render it directly.
+
+## Examples
+
+### Theme-synced monochrome surface
+
+By default, `surface="auto"` resolves Vandor UI's monochrome palette and updates live when toggling between light and dark mode.
+
+<ComponentPreview name="fluid-mesh-demo" title="fluid-mesh-demo.tsx">
+  <FluidMeshDemo />
+</ComponentPreview>
+
+### Locked light and dark surfaces
+
+Lock `surface="light"` or `surface="dark"` for explicit white-on-black or black-on-white contrast in mixed sections.
+
+<ComponentPreview
+  name="fluid-mesh-surfaces-demo"
+  title="fluid-mesh-surfaces-demo.tsx"
+>
+  <FluidMeshSurfacesDemo />
+</ComponentPreview>
+
+## Storybook Stories (Optional)
+
+Install FluidMesh first, then add its portable stories to your existing React Storybook:
+
+```bash
+npx shadcn@latest add https://vandor-ui.vercel.app/r/fluid-mesh-stories.json
+```
+
+Or install both the component and stories together:
+
+```bash
+npx shadcn@latest add https://vandor-ui.vercel.app/r/fluid-mesh.json https://vandor-ui.vercel.app/r/fluid-mesh-stories.json
+```
+
+The stories-only item adds `fluid-mesh.stories.tsx` beside `fluid-mesh.tsx` in your configured UI directory without modifying existing components, packages, or `.storybook/`. Supply `@storybook/react` matching your Storybook version and React; stories are typechecked and composed against Storybook React 10.6.9. Canvas stories and Controls require no extra Storybook addons (`MonochromeSurfaces` disables controls for its locked comparison).
+
+Include your UI directory in `.storybook/main.ts` (`"../components/ui/**/*.stories.@(js|jsx|mjs|ts|tsx)"`), import your global Tailwind/theme stylesheet in `.storybook/preview.ts` (`import "../styles/globals.css";`), include the UI/stories directory in Tailwind source scanning, and toggle `.dark` inside the preview iframe to preview `surface="auto"` in dark mode.
+
+## Behavior & Accessibility
+
+- **Reduced motion (`prefers-reduced-motion`):** Stops the continuous `requestAnimationFrame` loop, resets pointer drift to `(0.5, 0.5)` (`u_interactive = 0`), and renders a static fallback mesh frame.
+- **Offscreen pause (`IntersectionObserver`):** Suspends rendering whenever the mesh container scrolls outside the viewport and resumes when visible.
+- **1× DPR rendering cap (`maxDpr: 1`):** Caps canvas backing resolution at `1×` device pixel ratio so multi-octave domain-warped FBM folds stay lightweight on high-DPI displays.
+- **WebGL fallback and context loss:** Handles `webglcontextlost` (`preventDefault()`) and `webglcontextrestored` (rebuilding shaders, uniform locations, and rendering), and renders foreground children cleanly when WebGL is unavailable.
+- **Unmount cleanup:** Cancels pending `requestAnimationFrame` frames, disconnects observers, removes `resize`, `pointermove`, context-loss, and media-query listeners, and disposes WebGL buffers, shaders, and programs.
+- **Foreground clickability (`pointer-events: none`):** The WebGL `<canvas>` carries `pointer-events-none` and `aria-hidden="true"`, keeping overlaid links, buttons, and controls clickable and accessible.
+
+## Origin
+
+Contributed directly by the author under the MIT license and integrated with Vandor UI's monochrome token system (`surface="auto" | "light" | "dark"`), shared `shader-surface.ts` WebGL runtime, two-stage domain-warped 3D Simplex FBM shader with screen-space dithering, and React 19 `div` prop and `ref` forwarding.

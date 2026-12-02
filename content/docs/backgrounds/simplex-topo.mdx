@@ -1,0 +1,88 @@
+---
+title: SimplexTopo
+description: Animated topographic contour lines driven by simplex noise.
+component: simplex-topo
+---
+
+import { ComponentPreview } from "@/components/component-preview";
+import { SimplexTopoDemo } from "@/examples/simplex-topo-demo";
+import { SimplexTopoSurfacesDemo } from "@/examples/simplex-topo-surfaces-demo";
+
+## Usage
+
+```tsx
+import { SimplexTopo } from "@/components/ui/simplex-topo";
+
+export function HeroBackdrop() {
+  return (
+    <SimplexTopo className="min-h-64 rounded-xl border border-border">
+      <div className="flex min-h-64 items-center justify-center p-6">
+        <h2 className="text-2xl font-semibold">Simplex Contours</h2>
+      </div>
+    </SimplexTopo>
+  );
+}
+```
+
+Use `SimplexTopo` for subtle monochrome elevation lines behind hero banners, editorial sections, or full-viewport backdrops (`position="fixed"`). When `surface="auto"`, your stylesheet must supply the `--background`, `--foreground`, `--border`, and `--muted-foreground` CSS tokens (plus `.dark` or `data-theme="dark"` for dark mode); `"use client"` is already declared so Next.js Server Components can import it directly.
+
+## Examples
+
+### Theme-synced monochrome surface
+
+By default, `surface="auto"` tracks Vandor UI's black-and-white theme tokens and updates live when toggling light and dark mode.
+
+<ComponentPreview name="simplex-topo-demo" title="simplex-topo-demo.tsx">
+  <SimplexTopoDemo />
+</ComponentPreview>
+
+### Locked light and dark surfaces
+
+Pass `surface="light"` or `surface="dark"` when a section should keep fixed black-and-white contrast regardless of the surrounding page theme.
+
+<ComponentPreview
+  name="simplex-topo-surfaces-demo"
+  title="simplex-topo-surfaces-demo.tsx"
+>
+  <SimplexTopoSurfacesDemo />
+</ComponentPreview>
+
+### Full-viewport backdrop
+
+Set `position="fixed"` on a full-page shell wrapper so the contour grid stays anchored to the viewport while content scrolls above it:
+
+```tsx
+<SimplexTopo position="fixed" className="min-h-screen">
+  <main className="mx-auto max-w-4xl px-6 py-20">Page content</main>
+</SimplexTopo>
+```
+
+## Storybook Stories (Optional)
+
+Install SimplexTopo first, then add its portable stories to your existing React Storybook:
+
+```bash
+npx shadcn@latest add https://vandor-ui.vercel.app/r/simplex-topo-stories.json
+```
+
+Or install both the component and stories together:
+
+```bash
+npx shadcn@latest add https://vandor-ui.vercel.app/r/simplex-topo.json https://vandor-ui.vercel.app/r/simplex-topo-stories.json
+```
+
+The stories-only item adds `simplex-topo.stories.tsx` beside `simplex-topo.tsx` in your configured UI directory without reinstalling SimplexTopo, adding packages, or modifying `.storybook/`. Supply `@storybook/react` matching your Storybook version and React; stories are typechecked and composed against Storybook React 10.6.9. Canvas stories and Controls require no extra Storybook addons (`MonochromeSurfaces` disables controls for its locked comparison).
+
+Include your UI directory in `.storybook/main.ts` (`"../components/ui/**/*.stories.@(js|jsx|mjs|ts|tsx)"`), import your global Tailwind/theme stylesheet in `.storybook/preview.ts` (`import "../styles/globals.css";`), include the UI/stories directory in Tailwind source scanning, and toggle `.dark` inside the preview iframe to preview `surface="auto"` in dark mode.
+
+## Behavior & Accessibility
+
+- **Reduced motion (`prefers-reduced-motion`):** Stops the continuous `requestAnimationFrame` loop, resets pointer offsets to `(0.5, 0.5)` (`u_interactive = 0`), renders a single static contour frame, and does not redraw on scroll.
+- **Offscreen pause (`IntersectionObserver`):** Pauses rendering automatically while the canvas is outside the viewport and resumes when visible.
+- **WebGL fallback and context loss:** Handles `webglcontextlost` (`preventDefault()`) and `webglcontextrestored` (rebuilding shaders, uniform locations, and rendering), and renders foreground children cleanly when WebGL is unavailable.
+- **Unmount cleanup:** Cancels any queued `requestAnimationFrame` callback, disconnects `ResizeObserver`, `IntersectionObserver`, and `MutationObserver`, removes `resize`, `pointermove`, `scroll`, context-loss, and media-query listeners, and deletes WebGL buffers, shaders, and programs.
+- **Foreground clickability (`pointer-events: none`):** The `<canvas>` renders with `pointer-events-none` and `aria-hidden="true"`, keeping buttons, links, and text placed inside `SimplexTopo` clickable and accessible.
+
+## Origin
+
+Contributed directly by the author under the MIT license and integrated with Vandor UI's monochrome token system (`surface="auto" | "light" | "dark"`), shared `shader-surface.ts` WebGL runtime, `OES_standard_derivatives` (`fwidth`) contour anti-aliasing with analytical fallback, cached bounding-rect offset tracking, and React 19 `div` prop and `ref` forwarding.
