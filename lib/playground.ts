@@ -3,6 +3,12 @@ export type PlaygroundValues = Record<string, string | boolean | number>;
 export type ControlDefinition =
   | { kind: "text"; initialValue: string; label: string }
   | {
+      kind: "color";
+      initialValue: string;
+      fallbackHex: { light: string; dark: string };
+      label: string;
+    }
+  | {
       kind: "select";
       initialValue: string;
       label: string;

@@ -77,6 +77,11 @@ import {
   getDisplayHeadingDefaults,
 } from "@/lib/display-heading-playground";
 import {
+  dotMatrixProps,
+  getDotMatrixCode,
+  getDotMatrixDefaults,
+} from "@/lib/dot-matrix-playground";
+import {
   drawerProps,
   getDrawerCode,
   getDrawerDefaults,
@@ -101,6 +106,11 @@ import {
   getFilterBarCode,
   getFilterBarDefaults,
 } from "@/lib/filter-bar-playground";
+import {
+  fluidMeshProps,
+  getFluidMeshCode,
+  getFluidMeshDefaults,
+} from "@/lib/fluid-mesh-playground";
 import {
   frameProps,
   getFrameCode,
@@ -156,6 +166,11 @@ import {
   getSelectDefaults,
   selectProps,
 } from "@/lib/select-playground";
+import {
+  getSimplexTopoCode,
+  getSimplexTopoDefaults,
+  simplexTopoProps,
+} from "@/lib/simplex-topo-playground";
 import {
   getStatsCardCode,
   getStatsCardDefaults,
@@ -303,6 +318,12 @@ export const componentDocDefinitions: Record<string, ComponentDocDefinition> = {
     playground: { code: getDisplayHeadingCode(getDisplayHeadingDefaults()) },
     props: displayHeadingProps,
   },
+  "dot-matrix": {
+    nativePropsDescription:
+      "DotMatrix forwards native div attributes, handlers, and React 19 refs to its outer container. The WebGL canvas is decorative (aria-hidden) and ignores pointer hit-testing. Headline in the playground configures demo children, not a component prop.",
+    playground: { code: getDotMatrixCode(getDotMatrixDefaults()) },
+    props: dotMatrixProps,
+  },
   drawer: {
     playground: { code: getDrawerCode(getDrawerDefaults()) },
     props: drawerProps,
@@ -322,6 +343,12 @@ export const componentDocDefinitions: Record<string, ComponentDocDefinition> = {
   "filter-bar": {
     playground: { code: getFilterBarCode(getFilterBarDefaults()) },
     props: filterBarProps,
+  },
+  "fluid-mesh": {
+    nativePropsDescription:
+      "FluidMesh forwards native div attributes, handlers, and React 19 refs to its outer container. The WebGL canvas is decorative (aria-hidden) and ignores pointer hit-testing. Headline in the playground configures demo children, not a component prop.",
+    playground: { code: getFluidMeshCode(getFluidMeshDefaults()) },
+    props: fluidMeshProps,
   },
   frame: {
     nativePropsDescription:
@@ -366,6 +393,12 @@ export const componentDocDefinitions: Record<string, ComponentDocDefinition> = {
   select: {
     playground: { code: getSelectCode(getSelectDefaults()) },
     props: selectProps,
+  },
+  "simplex-topo": {
+    nativePropsDescription:
+      "SimplexTopo forwards native div attributes, handlers, and React 19 refs to its outer container. The WebGL canvas is decorative (aria-hidden) and ignores pointer hit-testing. Headline in the playground configures demo children, not a component prop.",
+    playground: { code: getSimplexTopoCode(getSimplexTopoDefaults()) },
+    props: simplexTopoProps,
   },
   "stats-card": {
     nativePropsDescription:
