@@ -69,6 +69,10 @@ const parseDocPageUrl = (url: string): DocUrlKind => {
   if (themesIdx !== -1 && parts[themesIdx + 1]) {
     return { kind: "theme", slug: parts[themesIdx + 1] };
   }
+  const backgroundsIdx = parts.indexOf("backgrounds");
+  if (backgroundsIdx !== -1 && parts[backgroundsIdx + 1]) {
+    return { kind: "component", slug: parts.at(-1) ?? "" };
+  }
   const componentsIdx = parts.indexOf("components");
   if (componentsIdx !== -1 && parts[componentsIdx + 1]) {
     return { kind: "component", slug: parts.at(-1) ?? "" };

@@ -949,6 +949,18 @@
       ]
     },
     {
+      "name": "shader-surface",
+      "type": "registry:item",
+      "title": "Shader Surface",
+      "description": "Shared WebGL 1 lifecycle, 3D Simplex GLSL noise, reduced-motion, and monochrome CSS token resolution for motion background components.",
+      "files": [
+        {
+          "path": "registry/new-york/shader-surface.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "button",
       "type": "registry:ui",
       "registryDependencies": [
@@ -1996,6 +2008,90 @@
       "files": [
         {
           "path": "registry/new-york/wobble-card.stories.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "simplex-topo",
+      "type": "registry:ui",
+      "title": "Simplex Topo",
+      "description": "WebGL 3D Simplex topographic contour background with derivative anti-aliasing, scroll drift, and monochrome theme tokens.",
+      "dependencies": ["cn@^0.4.0"],
+      "registryDependencies": [
+        "https://vandor-ui.vercel.app/r/shader-surface.json"
+      ],
+      "files": [
+        {
+          "path": "registry/new-york/simplex-topo.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "simplex-topo-stories",
+      "type": "registry:item",
+      "title": "Simplex Topo Stories",
+      "description": "Optional portable Simplex Topo stories. Install Simplex Topo first; no component or Storybook configuration is overwritten.",
+      "files": [
+        {
+          "path": "registry/new-york/simplex-topo.stories.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "fluid-mesh",
+      "type": "registry:ui",
+      "title": "Fluid Mesh",
+      "description": "WebGL domain-warped 3D Simplex fluid mesh background producing atmospheric monochrome silk folds with dithering.",
+      "dependencies": ["cn@^0.4.0"],
+      "registryDependencies": [
+        "https://vandor-ui.vercel.app/r/shader-surface.json"
+      ],
+      "files": [
+        {
+          "path": "registry/new-york/fluid-mesh.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "fluid-mesh-stories",
+      "type": "registry:item",
+      "title": "Fluid Mesh Stories",
+      "description": "Optional portable Fluid Mesh stories. Install Fluid Mesh first; no component or Storybook configuration is overwritten.",
+      "files": [
+        {
+          "path": "registry/new-york/fluid-mesh.stories.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "dot-matrix",
+      "type": "registry:ui",
+      "title": "Dot Matrix",
+      "description": "WebGL signed-distance-field dot-matrix background modulated by 3D Simplex waves and a damped cursor pulse.",
+      "dependencies": ["cn@^0.4.0"],
+      "registryDependencies": [
+        "https://vandor-ui.vercel.app/r/shader-surface.json"
+      ],
+      "files": [
+        {
+          "path": "registry/new-york/dot-matrix.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "dot-matrix-stories",
+      "type": "registry:item",
+      "title": "Dot Matrix Stories",
+      "description": "Optional portable Dot Matrix stories. Install Dot Matrix first; no component or Storybook configuration is overwritten.",
+      "files": [
+        {
+          "path": "registry/new-york/dot-matrix.stories.tsx",
           "type": "registry:ui"
         }
       ]

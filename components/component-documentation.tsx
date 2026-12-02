@@ -17,11 +17,13 @@ import { DataGridPlayground } from "@/components/data-grid-playground";
 import { DateTimePlayground } from "@/components/date-time-playground";
 import { DialogPlayground } from "@/components/dialog-playground";
 import { DisplayHeadingPlayground } from "@/components/display-heading-playground";
+import { DotMatrixPlayground } from "@/components/dot-matrix-playground";
 import { DrawerPlayground } from "@/components/drawer-playground";
 import { DropdownPlayground } from "@/components/dropdown-playground";
 import { EmptyPlayground } from "@/components/empty-playground";
 import { ErrorStatePlayground } from "@/components/error-state-playground";
 import { FilterBarPlayground } from "@/components/filter-bar-playground";
+import { FluidMeshPlayground } from "@/components/fluid-mesh-playground";
 import { FramePlayground } from "@/components/frame-playground";
 import { InputFamilyPlayground } from "@/components/input-family-playground";
 import { JsonViewPlayground } from "@/components/json-view-playground";
@@ -34,6 +36,7 @@ import { PropsReference } from "@/components/props-reference";
 import { QrCodePlayground } from "@/components/qr-code-playground";
 import { RadioGroupPlayground } from "@/components/radio-group-playground";
 import { SelectPlayground } from "@/components/select-playground";
+import { SimplexTopoPlayground } from "@/components/simplex-topo-playground";
 import { StatsCardPlayground } from "@/components/stats-card-playground";
 import { SwitchPlayground } from "@/components/switch-playground";
 import { TablePlayground } from "@/components/table-playground";
@@ -70,11 +73,13 @@ const playgrounds: Record<string, () => ReactNode> = {
   ),
   dialog: DialogPlayground,
   "display-heading": DisplayHeadingPlayground,
+  "dot-matrix": DotMatrixPlayground,
   drawer: DrawerPlayground,
   dropdown: DropdownPlayground,
   empty: EmptyPlayground,
   "error-state": ErrorStatePlayground,
   "filter-bar": FilterBarPlayground,
+  "fluid-mesh": FluidMeshPlayground,
   frame: FramePlayground,
   input: () => <InputFamilyPlayground component="input" />,
   "input-amount": () => <InputFamilyPlayground component="input-amount" />,
@@ -93,6 +98,7 @@ const playgrounds: Record<string, () => ReactNode> = {
   "qr-code": QrCodePlayground,
   "radio-group": RadioGroupPlayground,
   select: SelectPlayground,
+  "simplex-topo": SimplexTopoPlayground,
   "stats-card": StatsCardPlayground,
   switch: SwitchPlayground,
   table: TablePlayground,

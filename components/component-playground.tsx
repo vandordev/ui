@@ -1,6 +1,7 @@
 "use client";
 
 import { RotateCcwIcon } from "lucide-react";
+import { useTheme } from "next-themes";
 import type { ReactNode } from "react";
 import { useId, useState } from "react";
 
@@ -16,6 +17,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Switch } from "@/components/ui/switch";
+import { useMounted } from "@/hooks/use-mounted";
 import type { PlaygroundValues, PropDefinition } from "@/lib/playground";
 
 export const ComponentPlayground = <T extends PlaygroundValues>({
@@ -26,6 +28,7 @@ export const ComponentPlayground = <T extends PlaygroundValues>({
   getCode,
   hint,
   onReset,
+  flushPreview = false,
 }: {
   title: string;
   definitions: Record<string, PropDefinition>;
@@ -34,10 +37,18 @@ export const ComponentPlayground = <T extends PlaygroundValues>({
   getCode: (values: T) => string;
   hint?: string;
   onReset?: () => void;
+  flushPreview?: boolean;
 }) => {
   const id = useId();
+  const mounted = useMounted();
+  const { resolvedTheme } = useTheme();
   const [values, setValues] = useState<T>(() => ({ ...initialValues }));
   const [previewReset, setPreviewReset] = useState(0);
+  const siteMode = mounted && resolvedTheme === "dark" ? "dark" : "light";
+  const surfaceMode =
+    values.surface === "light" || values.surface === "dark"
+      ? values.surface
+      : siteMode;
   const code = getCode(values);
   const updateValue = (name: string, value: string | boolean | number) => {
     setValues((previous) => ({ ...previous, [name]: value }));
@@ -54,7 +65,11 @@ export const ComponentPlayground = <T extends PlaygroundValues>({
             Live preview
           </div>
           <div
-            className="flex min-h-56 min-w-0 flex-1 items-center justify-center overflow-x-auto p-8"
+            className={
+              flushPreview
+                ? "relative flex min-h-72 min-w-0 flex-1 items-stretch overflow-hidden p-0"
+                : "flex min-h-56 min-w-0 flex-1 items-center justify-center overflow-x-auto p-8"
+            }
             data-slot="playground-preview"
             style={{
               backgroundImage:
@@ -123,6 +138,47 @@ export const ComponentPlayground = <T extends PlaygroundValues>({
                     onChange={(event) =>
                       updateValue(name, event.target.valueAsNumber)
                     }
+                  />
+                </div>
+              );
+            }
+            if (control.kind === "color") {
+              const current = String(values[name]);
+              const isAuto = current === control.initialValue;
+              const pickerValue = /^#[0-9a-fA-F]{6}$/.test(current)
+                ? current
+                : control.fallbackHex[surfaceMode];
+              return (
+                <div className="flex flex-col gap-2 text-sm" key={name}>
+                  <div className="flex items-center justify-between gap-3">
+                    <label htmlFor={controlId}>{control.label}</label>
+                    <div className="flex items-center gap-2">
+                      <output
+                        htmlFor={controlId}
+                        className="font-mono text-xs text-muted-foreground"
+                      >
+                        {current}
+                      </output>
+                      {isAuto ? null : (
+                        <button
+                          type="button"
+                          aria-label={`Reset ${control.label} to ${control.initialValue}`}
+                          className="cursor-pointer rounded border border-input px-1.5 py-0.5 font-mono text-[11px] leading-none text-muted-foreground transition-colors outline-none hover:bg-accent hover:text-accent-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50"
+                          onClick={() =>
+                            updateValue(name, control.initialValue)
+                          }
+                        >
+                          {control.initialValue}
+                        </button>
+                      )}
+                    </div>
+                  </div>
+                  <input
+                    id={controlId}
+                    type="color"
+                    className="h-9 w-full cursor-pointer rounded-md border border-input bg-transparent p-1"
+                    value={pickerValue}
+                    onChange={(event) => updateValue(name, event.target.value)}
                   />
                 </div>
               );
